@@ -11,4 +11,4 @@
 | Barlow, Barlow Condensed | Fonts | OFL-1.1 |
 
 Frame geometries are facts published by the makers; each file in `data/bikes/` links to its page.
-Brand and model names belong to their owners. bAIkeFit is not affiliated with any of them.
+Brand and model names belong to their owners. Fit My Bike is not affiliated with any of them.

@@ -63,7 +63,7 @@ export function ResultStep({ s, d, lang, go }: { s: State; d: Derived; lang: Lan
       </section>}
 
       {getKey() && <Ask advice={advice} lang={lang} d={d} />}
-      <p className="fine">{tr('bAIkeFit ist kein Medizinprodukt und ersetzt keine Untersuchung. Dass Bikefitting Verletzungen verhindert, ist nicht belegt. Bei Schmerzen, die nach zwei bis drei Wochen nicht besser werden, geh zu Arzt, Physiotherapie oder einem Bikefitter vor Ort.', 'bAIkeFit is not a medical device and does not replace an examination. There is no proof that bike fitting prevents injuries. If pain does not improve within two to three weeks, see a doctor, a physiotherapist or a bike fitter in person.')}</p>
+      <p className="fine">{tr('Fit My Bike ist kein Medizinprodukt und ersetzt keine Untersuchung. Dass Bikefitting Verletzungen verhindert, ist nicht belegt. Bei Schmerzen, die nach zwei bis drei Wochen nicht besser werden, geh zu Arzt, Physiotherapie oder einem Bikefitter vor Ort.', 'Fit My Bike is not a medical device and does not replace an examination. There is no proof that bike fitting prevents injuries. If pain does not improve within two to three weeks, see a doctor, a physiotherapist or a bike fitter in person.')}</p>
       <button onClick={() => print()}>{tr('Drucken oder als PDF sichern', 'Print or save as PDF')}</button>
     </>
   )

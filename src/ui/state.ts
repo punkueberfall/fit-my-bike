@@ -17,7 +17,7 @@ export const EMPTY: State = {
   frame: null, bike: null, setup: {}, video: {},
 }
 
-const KEY = 'baikefit.v1'
+const KEY = 'fitmybike.v1'
 export function load(): State {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')

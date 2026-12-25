@@ -1,4 +1,4 @@
-# bAIkeFit
+# Fit My Bike
 
 Bike fitting for road, gravel and triathlon bikes, in the browser. Free, open source, no account.
 In German and English.
@@ -40,7 +40,7 @@ The model beside it shows your position in 2D with dimensions, or in 3D.
 - Many fitting ranges are practitioner experience, not research. The app marks each one with a grade from A to D.
 - No study shows that bike fitting prevents injuries, so the app does not claim it.
 
-bAIkeFit is not a medical device. With warning signs such as lasting numbness it shows no numbers and sends you
+Fit My Bike is not a medical device. With warning signs such as lasting numbness it shows no numbers and sends you
 to a doctor.
 
 ## Bike database

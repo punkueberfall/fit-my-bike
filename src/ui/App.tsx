@@ -7,7 +7,7 @@ import { Stage } from './Stage.tsx'
 import { derive, EMPTY, load, save, type State } from './state.ts'
 import { VideoStep } from './VideoStep.tsx'
 
-const LANG = 'baikefit.lang'
+const LANG = 'fitmybike.lang'
 
 export function App() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem(LANG) ?? navigator.language.slice(0, 2)) === 'de' ? 'de' : 'en')
@@ -24,7 +24,7 @@ export function App() {
   return (
     <LangContext value={lang}>
       <header>
-        <p className="brand">bAIkeFit</p>
+        <p className="brand">Fit My Bike</p>
         <nav aria-label={de ? 'Schritte' : 'Steps'}>
           {names.map((n, i) => <button key={n} aria-current={i === step ? 'step' : undefined} onClick={() => go(i)}>{n}</button>)}
         </nav>

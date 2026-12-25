@@ -1,7 +1,7 @@
 import type { FrameSize } from '../core/bike.ts'
 
 // Optional features. They run only with the user's own API key, which stays in this browser.
-const KEY = 'baikefit.anthropicKey'
+const KEY = 'fitmybike.anthropicKey'
 export const getKey = () => localStorage.getItem(KEY) ?? ''
 export const setKey = (k: string) => (k ? localStorage.setItem(KEY, k.trim()) : localStorage.removeItem(KEY))
 

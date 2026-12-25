@@ -1,4 +1,4 @@
-# bAIkeFit plan
+# Fit My Bike plan
 
 Browser app for fitting road, gravel and triathlon bikes. Static site, no backend, no account.
 Every recommendation says what to change, why it matters, how sure we are, and which source backs it.
