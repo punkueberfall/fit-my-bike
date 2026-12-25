@@ -12,6 +12,9 @@ export interface State {
   video: { side?: SideResult; front?: FrontalResult; rear?: FrontalResult }
 }
 
+/** Slow work passes a function, so it merges into the state at the end and not the one it started with. */
+export type SetState = (p: Partial<State> | ((now: State) => Partial<State>)) => void
+
 export const EMPTY: State = {
   rider: { discipline: 'road', goal: 'comfort', hamstrings: 'normal', hips: 'free', ankles: 'free', pains: [], redFlag: false },
   frame: null, bike: null, setup: {}, video: {},

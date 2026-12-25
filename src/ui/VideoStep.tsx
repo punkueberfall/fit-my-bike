@@ -3,7 +3,7 @@ import type { Text } from '../core/fit.ts'
 import { MAX_SECONDS, trackVideo } from '../video/pose.ts'
 import { analyseFrontal, analyseSide, type Frame, type Measured, type VideoProblem } from '../video/signal.ts'
 import { useTr } from './i18n.ts'
-import type { Derived, State } from './state.ts'
+import type { Derived, SetState, State } from './state.ts'
 
 type View = 'side' | 'front' | 'rear'
 
@@ -16,7 +16,7 @@ const PROBLEMS: Record<VideoProblem | 'unreadable', Text> = {
   unreadable: { de: 'Der Browser kann dieses Video nicht öffnen. MP4 (H.264) funktioniert überall.', en: 'The browser cannot open this video. MP4 (H.264) works everywhere.' },
 }
 
-export function VideoStep({ s, d, set }: { s: State; d: Derived; set: (p: Partial<State>) => void }) {
+export function VideoStep({ s, d, set }: { s: State; d: Derived; set: SetState }) {
   const tr = useTr()
   const views: [View, string, string][] = [
     ['side', tr('Von der Seite', 'From the side'), tr('Das wichtigste Video. Kamera genau im rechten Winkel zum Rad, Höhe zwischen Knie und Hüfte, etwa 4 m entfernt, Rad in der Bildmitte.', 'The most important clip. Camera exactly square to the bike, between knee and hip height, about 4 m away, bike in the middle.')],
@@ -37,7 +37,7 @@ export function VideoStep({ s, d, set }: { s: State; d: Derived; set: (p: Partia
   )
 }
 
-function Clip({ view, name, how, s, d, set }: { view: View; name: string; how: string; s: State; d: Derived; set: (p: Partial<State>) => void }) {
+function Clip({ view, name, how, s, d, set }: { view: View; name: string; how: string; s: State; d: Derived; set: SetState }) {
   const tr = useTr()
   const canvas = useRef<HTMLCanvasElement>(null)
   const abort = useRef<AbortController>(null)
@@ -71,8 +71,8 @@ function Clip({ view, name, how, s, d, set }: { view: View; name: string; how: s
     try {
       const frames = await trackVideo(file, { start: 0, signal: control.signal, onProgress: (p, v, f) => { setProgress(p); draw(v, f) } })
       const result = view === 'side' ? analyseSide(frames, d.setup.crank) : analyseFrontal(frames, d.rider.body.height)
-      if ('problem' in result) { setProblem(PROBLEMS[result.problem]); set({ video: { ...s.video, [view]: undefined } }) }
-      else set({ video: { ...s.video, [view]: result } })
+      if ('problem' in result) { setProblem(PROBLEMS[result.problem]); set((now) => ({ video: { ...now.video, [view]: undefined } })) }
+      else set((now) => ({ video: { ...now.video, [view]: result } }))
     } catch (e) {
       if (!control.signal.aborted) { console.error(e); setProblem(PROBLEMS.unreadable) }
     } finally {

@@ -4,7 +4,7 @@ import { LangContext, type Lang } from './i18n.ts'
 import { ResultStep } from './ResultStep.tsx'
 import { RiderStep } from './RiderStep.tsx'
 import { Stage } from './Stage.tsx'
-import { derive, EMPTY, load, save, type State } from './state.ts'
+import { derive, EMPTY, load, save, type SetState, type State } from './state.ts'
 import { VideoStep } from './VideoStep.tsx'
 
 const LANG = 'fitmybike.lang'
@@ -14,7 +14,7 @@ export function App() {
   const [s, setState] = useState<State>(load)
   const [step, setStep] = useState(0)
   const d = useMemo(() => derive(s), [s])
-  const set = (p: Partial<State>) => setState((x) => ({ ...x, ...p }))
+  const set: SetState = (p) => setState((x) => ({ ...x, ...(typeof p === 'function' ? p(x) : p) }))
   useEffect(() => save(s), [s])
   useEffect(() => { document.documentElement.lang = lang; localStorage.setItem(LANG, lang) }, [lang])
   const go = (n: number) => { setStep(n); scrollTo({ top: 0 }) }
