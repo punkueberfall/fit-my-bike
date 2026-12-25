@@ -1,0 +1,15 @@
+{
+  "brand": "Canyon",
+  "model": "Speedmax CF",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4137&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 482, "reach": 374, "headAngle": 72, "seatAngle": 80.5, "headTube": 113, "seatTube": 480, "topTube": 454, "chainstay": 410, "bbDrop": 52, "wheelbase": 956},
+    {"label": "S", "stack": 519, "reach": 402, "headAngle": 73, "seatAngle": 80.5, "headTube": 115, "seatTube": 518, "topTube": 489, "chainstay": 420, "bbDrop": 72, "wheelbase": 988},
+    {"label": "M", "stack": 544, "reach": 420, "headAngle": 73, "seatAngle": 80.5, "headTube": 140, "seatTube": 543, "topTube": 511, "chainstay": 420, "bbDrop": 72, "wheelbase": 1014},
+    {"label": "L", "stack": 578, "reach": 443, "headAngle": 73, "seatAngle": 80.5, "headTube": 176, "seatTube": 577, "topTube": 540, "chainstay": 420, "bbDrop": 72, "wheelbase": 1046},
+    {"label": "XL", "stack": 608, "reach": 468, "headAngle": 73, "seatAngle": 80.5, "headTube": 207, "seatTube": 607, "topTube": 570, "chainstay": 420, "bbDrop": 72, "wheelbase": 1081}
+  ]
+}

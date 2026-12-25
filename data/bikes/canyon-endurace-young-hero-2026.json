@@ -1,0 +1,12 @@
+{
+  "brand": "Canyon",
+  "model": "Endurace Young Hero",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4285&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "3XS", "stack": 510, "reach": 350, "headAngle": 70.5, "seatAngle": 73.5, "headTube": 122, "seatTube": 402, "topTube": 501, "chainstay": 405, "bbDrop": 60, "wheelbase": 957},
+    {"label": "2XS", "stack": 529, "reach": 354, "headAngle": 71.5, "seatAngle": 73.5, "headTube": 139, "seatTube": 432, "topTube": 511, "chainstay": 405, "bbDrop": 60, "wheelbase": 958}
+  ]
+}

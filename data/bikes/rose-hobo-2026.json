@@ -1,0 +1,14 @@
+{
+  "brand": "Rose",
+  "model": "Hobo",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.rosebikes.com/document/HOBO_Frame_Details_V202605_1.pdf",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "S", "stack": 578, "reach": 398, "headAngle": 70, "seatAngle": 75, "headTube": 140, "seatTube": 460, "topTube": 553, "chainstay": 420, "bbDrop": 70, "wheelbase": 1047},
+    {"label": "M", "stack": 607, "reach": 417, "headAngle": 70, "seatAngle": 74.5, "headTube": 170, "seatTube": 510, "topTube": 585, "chainstay": 420, "bbDrop": 70, "wheelbase": 1076},
+    {"label": "L", "stack": 634, "reach": 438, "headAngle": 70, "seatAngle": 74, "headTube": 200, "seatTube": 560, "topTube": 620, "chainstay": 420, "bbDrop": 70, "wheelbase": 1108},
+    {"label": "XL", "stack": 663, "reach": 454, "headAngle": 70, "seatAngle": 73.5, "headTube": 230, "seatTube": 610, "topTube": 650, "chainstay": 420, "bbDrop": 70, "wheelbase": 1134}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Specialized",
+  "model": "Diverge 4",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.specialized.com/us/en/s-works-diverge-4-sram-red-xplr/p/4298775",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "49", "stack": 563, "reach": 365, "headAngle": 70, "seatAngle": 74.5, "headTube": 90, "seatTube": 400, "topTube": 521, "chainstay": 430, "bbDrop": 85, "wheelbase": 1019, "forkLength": 391, "forkRake": 55, "stem": 75, "barWidth": 380, "crank": 165},
+    {"label": "52", "stack": 578, "reach": 374, "headAngle": 70.5, "seatAngle": 74, "headTube": 104, "seatTube": 430, "topTube": 537, "chainstay": 430, "bbDrop": 85, "wheelbase": 1031, "forkLength": 391, "forkRake": 55, "stem": 90, "barWidth": 380, "crank": 170},
+    {"label": "54", "stack": 592, "reach": 387, "headAngle": 71, "seatAngle": 74, "headTube": 116, "seatTube": 470, "topTube": 556, "chainstay": 430, "bbDrop": 85, "wheelbase": 1041, "forkLength": 391, "forkRake": 55, "stem": 90, "barWidth": 400, "crank": 172.5},
+    {"label": "56", "stack": 610, "reach": 400, "headAngle": 71, "seatAngle": 74, "headTube": 135, "seatTube": 500, "topTube": 575, "chainstay": 430, "bbDrop": 85, "wheelbase": 1060, "forkLength": 391, "forkRake": 55, "stem": 90, "barWidth": 420, "crank": 172.5},
+    {"label": "58", "stack": 634, "reach": 412, "headAngle": 71, "seatAngle": 74, "headTube": 161, "seatTube": 530, "topTube": 593, "chainstay": 430, "bbDrop": 85, "wheelbase": 1081, "forkLength": 391, "forkRake": 55, "stem": 90, "barWidth": 420, "crank": 175},
+    {"label": "61", "stack": 659, "reach": 425, "headAngle": 71, "seatAngle": 74, "headTube": 187, "seatTube": 560, "topTube": 613, "chainstay": 430, "bbDrop": 85, "wheelbase": 1102, "forkLength": 391, "forkRake": 55, "stem": 90, "barWidth": 420, "crank": 175}
+  ]
+}

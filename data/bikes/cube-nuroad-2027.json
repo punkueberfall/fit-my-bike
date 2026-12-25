@@ -1,0 +1,17 @@
+{
+  "brand": "Cube",
+  "model": "Nuroad",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.cube.eu/cube-nuroad-pro-taiga-n-blue/1135200",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XXS", "stack": 492, "reach": 375, "headAngle": 69, "seatAngle": 75.7, "headTube": 100, "seatTube": 430, "topTube": 500, "chainstay": 421, "wheelbase": 1005},
+    {"label": "XS", "stack": 527, "reach": 385, "headAngle": 69, "seatAngle": 75.7, "headTube": 110, "seatTube": 430, "topTube": 519, "chainstay": 440, "wheelbase": 1043},
+    {"label": "S", "stack": 555, "reach": 385, "headAngle": 70, "seatAngle": 74.7, "headTube": 135, "seatTube": 460, "topTube": 537, "chainstay": 440, "wheelbase": 1045},
+    {"label": "M", "stack": 589, "reach": 390, "headAngle": 71.5, "seatAngle": 73.9, "headTube": 165, "seatTube": 490, "topTube": 560, "chainstay": 440, "wheelbase": 1046},
+    {"label": "L", "stack": 610, "reach": 389, "headAngle": 72, "seatAngle": 73, "headTube": 185, "seatTube": 510, "topTube": 575, "chainstay": 442, "wheelbase": 1048},
+    {"label": "XL", "stack": 631, "reach": 397, "headAngle": 72.5, "seatAngle": 73, "headTube": 205, "seatTube": 540, "topTube": 590, "chainstay": 442, "wheelbase": 1058},
+    {"label": "XXL", "stack": 652, "reach": 406, "headAngle": 73, "seatAngle": 73, "headTube": 225, "seatTube": 560, "topTube": 605, "chainstay": 442, "wheelbase": 1068}
+  ]
+}

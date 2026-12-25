@@ -1,0 +1,17 @@
+{
+  "brand": "Specialized",
+  "model": "Diverge 3 Alloy",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.specialized.com/us/en/diverge-3-alloy-shimano-cues/p/4223510",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "44", "stack": 529, "reach": 357, "headAngle": 69.5, "seatAngle": 74.5, "headTube": 110, "seatTube": 363, "topTube": 504, "chainstay": 432, "bbDrop": 80, "wheelbase": 1008, "forkLength": 390, "forkRake": 55, "stem": 60, "barWidth": 360, "crank": 165},
+    {"label": "49", "stack": 545, "reach": 365, "headAngle": 70, "seatAngle": 74, "headTube": 125, "seatTube": 390, "topTube": 521, "chainstay": 432, "bbDrop": 80, "wheelbase": 1017, "forkLength": 390, "forkRake": 55, "stem": 60, "barWidth": 380, "crank": 165},
+    {"label": "52", "stack": 561, "reach": 374, "headAngle": 70.5, "seatAngle": 73.75, "headTube": 140, "seatTube": 430, "topTube": 538, "chainstay": 432, "bbDrop": 80, "wheelbase": 1027, "forkLength": 390, "forkRake": 55, "stem": 70, "barWidth": 400, "crank": 170},
+    {"label": "54", "stack": 578, "reach": 383, "headAngle": 71.25, "seatAngle": 73.5, "headTube": 155, "seatTube": 470, "topTube": 554, "chainstay": 432, "bbDrop": 80, "wheelbase": 1035, "forkLength": 390, "forkRake": 55, "stem": 80, "barWidth": 420, "crank": 172.5},
+    {"label": "56", "stack": 599, "reach": 392, "headAngle": 71.75, "seatAngle": 73.5, "headTube": 175, "seatTube": 500, "topTube": 570, "chainstay": 432, "bbDrop": 80, "wheelbase": 1046, "forkLength": 390, "forkRake": 55, "stem": 90, "barWidth": 420, "crank": 172.5},
+    {"label": "58", "stack": 618, "reach": 401, "headAngle": 71.75, "seatAngle": 73.5, "headTube": 195, "seatTube": 530, "topTube": 584, "chainstay": 432, "bbDrop": 80, "wheelbase": 1061, "forkLength": 390, "forkRake": 55, "stem": 100, "barWidth": 440, "crank": 175},
+    {"label": "61", "stack": 635, "reach": 410, "headAngle": 71.75, "seatAngle": 73.5, "headTube": 213, "seatTube": 560, "topTube": 598, "chainstay": 432, "bbDrop": 80, "wheelbase": 1076, "forkLength": 390, "forkRake": 55, "stem": 100, "barWidth": 440, "crank": 175}
+  ]
+}

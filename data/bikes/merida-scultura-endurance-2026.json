@@ -1,0 +1,16 @@
+{
+  "brand": "Merida",
+  "model": "Scultura Endurance",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.merida-bikes.com/en/bike/6571/scultura-endurance-5000",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XXS", "stack": 539, "reach": 360, "headAngle": 70.5, "seatAngle": 74, "headTube": 140, "seatTube": 440, "topTube": 515, "chainstay": 418, "bbDrop": 66, "wheelbase": 992, "forkLength": 380},
+    {"label": "XS", "stack": 552, "reach": 366, "headAngle": 71, "seatAngle": 74, "headTube": 152, "seatTube": 470, "topTube": 524, "chainstay": 418, "bbDrop": 66, "wheelbase": 997, "forkLength": 380},
+    {"label": "S", "stack": 565, "reach": 376, "headAngle": 72, "seatAngle": 74, "headTube": 161, "seatTube": 490, "topTube": 538, "chainstay": 418, "bbDrop": 66, "wheelbase": 1001, "forkLength": 380},
+    {"label": "M", "stack": 584, "reach": 380, "headAngle": 73, "seatAngle": 73.5, "headTube": 177, "seatTube": 510, "topTube": 553, "chainstay": 418, "bbDrop": 66, "wheelbase": 1001, "forkLength": 380},
+    {"label": "L", "stack": 603, "reach": 389, "headAngle": 73, "seatAngle": 73.5, "headTube": 197, "seatTube": 530, "topTube": 568, "chainstay": 418, "bbDrop": 66, "wheelbase": 1017, "forkLength": 380},
+    {"label": "XL", "stack": 629, "reach": 397, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 222, "seatTube": 560, "topTube": 583, "chainstay": 418, "bbDrop": 66, "wheelbase": 1026, "forkLength": 380}
+  ]
+}

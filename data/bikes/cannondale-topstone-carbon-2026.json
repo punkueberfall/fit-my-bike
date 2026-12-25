@@ -1,0 +1,16 @@
+{
+  "brand": "Cannondale",
+  "model": "Topstone Carbon",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.cannondale.com/de-de/bikes/road/gravel/topstone-carbon/topstone-carbon-4-cues-1x-smu",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "47", "stack": 554, "reach": 364, "headAngle": 69.9, "seatAngle": 73.1, "headTube": 97, "seatTube": 410, "topTube": 532, "chainstay": 420, "bbDrop": 79, "wheelbase": 1009, "forkLength": 429, "forkRake": 55},
+    {"label": "51", "stack": 561, "reach": 373, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 101, "seatTube": 446, "topTube": 543, "chainstay": 420, "bbDrop": 79, "wheelbase": 1012, "forkLength": 429, "forkRake": 55},
+    {"label": "54", "stack": 579, "reach": 378, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 123, "seatTube": 482, "topTube": 554, "chainstay": 420, "bbDrop": 76, "wheelbase": 1026, "forkLength": 429, "forkRake": 55},
+    {"label": "56", "stack": 597, "reach": 383, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 142, "seatTube": 518, "topTube": 564, "chainstay": 420, "bbDrop": 76, "wheelbase": 1036, "forkLength": 429, "forkRake": 55},
+    {"label": "58", "stack": 615, "reach": 389, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 164, "seatTube": 554, "topTube": 576, "chainstay": 420, "bbDrop": 74, "wheelbase": 1050, "forkLength": 429, "forkRake": 55},
+    {"label": "61", "stack": 646, "reach": 397, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 196, "seatTube": 590, "topTube": 593, "chainstay": 420, "bbDrop": 74, "wheelbase": 1069, "forkLength": 429, "forkRake": 55}
+  ]
+}

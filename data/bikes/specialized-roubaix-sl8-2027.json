@@ -1,0 +1,18 @@
+{
+  "brand": "Specialized",
+  "model": "Roubaix SL8",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.specialized.com/us/en/roubaix-sl8-comp-shimano-105-di2/p/4296285",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "44", "stack": 543, "reach": 353, "headAngle": 69.3, "seatAngle": 75, "headTube": 90, "seatTube": 365, "topTube": 503, "chainstay": 418, "bbDrop": 80, "wheelbase": 994, "forkLength": 375, "forkRake": 52, "stem": 70, "barWidth": 360, "crank": 165},
+    {"label": "49", "stack": 549, "reach": 363, "headAngle": 70.8, "seatAngle": 74, "headTube": 90, "seatTube": 410, "topTube": 523, "chainstay": 418, "bbDrop": 80, "wheelbase": 992, "forkLength": 375, "forkRake": 52, "stem": 80, "barWidth": 380, "crank": 165},
+    {"label": "52", "stack": 566, "reach": 370, "headAngle": 71.5, "seatAngle": 74, "headTube": 105, "seatTube": 446, "topTube": 534, "chainstay": 418, "bbDrop": 80, "wheelbase": 998, "forkLength": 375, "forkRake": 52, "stem": 90, "barWidth": 400, "crank": 170},
+    {"label": "54", "stack": 585, "reach": 381, "headAngle": 72.3, "seatAngle": 74, "headTube": 122, "seatTube": 465, "topTube": 550, "chainstay": 420, "bbDrop": 78, "wheelbase": 1005, "forkLength": 375, "forkRake": 47, "stem": 100, "barWidth": 420, "crank": 172.5},
+    {"label": "56", "stack": 605, "reach": 389, "headAngle": 73, "seatAngle": 73.5, "headTube": 140, "seatTube": 485, "topTube": 569, "chainstay": 420, "bbDrop": 78, "wheelbase": 1012, "forkLength": 375, "forkRake": 47, "stem": 100, "barWidth": 420, "crank": 172.5},
+    {"label": "58", "stack": 630, "reach": 397, "headAngle": 73, "seatAngle": 73.5, "headTube": 168, "seatTube": 505, "topTube": 584, "chainstay": 423, "bbDrop": 78, "wheelbase": 1031, "forkLength": 375, "forkRake": 47, "stem": 110, "barWidth": 440, "crank": 175},
+    {"label": "61", "stack": 665, "reach": 403, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 202, "seatTube": 545, "topTube": 600, "chainstay": 423, "bbDrop": 78, "wheelbase": 1042, "forkLength": 375, "forkRake": 47, "stem": 110, "barWidth": 440, "crank": 175},
+    {"label": "64", "stack": 685, "reach": 409, "headAngle": 73.5, "seatAngle": 73, "headTube": 222, "seatTube": 581, "topTube": 618, "chainstay": 423, "bbDrop": 78, "wheelbase": 1054, "forkLength": 375, "forkRake": 47, "stem": 120, "barWidth": 440, "crank": 175}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "brand": "Focus",
+  "model": "Atlas",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.focus-bikes.com/int/atlas-6-9",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 556, "reach": 365, "headAngle": 70, "seatAngle": 74.5, "headTube": 105, "seatTube": 440, "topTube": 506, "chainstay": 425, "bbDrop": 75, "wheelbase": 1015, "forkLength": 425, "forkRake": 53, "stem": 70, "barWidth": 380, "crank": 165},
+    {"label": "S", "stack": 572, "reach": 380, "headAngle": 70.5, "seatAngle": 74, "headTube": 120, "seatTube": 470, "topTube": 531, "chainstay": 425, "bbDrop": 75, "wheelbase": 1031, "forkLength": 425, "forkRake": 53, "stem": 70, "barWidth": 400, "crank": 170},
+    {"label": "M", "stack": 591, "reach": 385, "headAngle": 70.5, "seatAngle": 73.5, "headTube": 140, "seatTube": 500, "topTube": 548, "chainstay": 425, "bbDrop": 75, "wheelbase": 1042, "forkLength": 425, "forkRake": 53, "stem": 80, "barWidth": 420, "crank": 172.5},
+    {"label": "L", "stack": 610, "reach": 395, "headAngle": 70.5, "seatAngle": 73.5, "headTube": 160, "seatTube": 530, "topTube": 564, "chainstay": 425, "bbDrop": 75, "wheelbase": 1059, "forkLength": 425, "forkRake": 53, "stem": 90, "barWidth": 440, "crank": 172.5},
+    {"label": "XL", "stack": 638, "reach": 410, "headAngle": 70.5, "seatAngle": 73, "headTube": 190, "seatTube": 560, "topTube": 593, "chainstay": 425, "bbDrop": 75, "wheelbase": 1084, "forkLength": 425, "forkRake": 53, "stem": 100, "barWidth": 440, "crank": 175}
+  ]
+}

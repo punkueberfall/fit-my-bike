@@ -1,0 +1,17 @@
+{
+  "brand": "Cube",
+  "model": "Attain",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.cube.eu/cube-attain-pro-surfblue-n-black/1130200",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "47", "stack": 525, "reach": 375, "headAngle": 70.6, "seatAngle": 74.6, "headTube": 120, "seatTube": 410, "topTube": 510, "chainstay": 420, "wheelbase": 1000},
+    {"label": "50", "stack": 538, "reach": 378, "headAngle": 71.5, "seatAngle": 74.6, "headTube": 130, "seatTube": 440, "topTube": 517, "chainstay": 420, "wheelbase": 1000},
+    {"label": "53", "stack": 561, "reach": 384, "headAngle": 72, "seatAngle": 74, "headTube": 152, "seatTube": 470, "topTube": 537, "chainstay": 420, "wheelbase": 1008},
+    {"label": "56", "stack": 591, "reach": 391, "headAngle": 72.5, "seatAngle": 73.5, "headTube": 182, "seatTube": 500, "topTube": 560, "chainstay": 420, "wheelbase": 1020},
+    {"label": "58", "stack": 610, "reach": 394, "headAngle": 72.5, "seatAngle": 73, "headTube": 202, "seatTube": 520, "topTube": 575, "chainstay": 420, "wheelbase": 1020},
+    {"label": "60", "stack": 630, "reach": 396, "headAngle": 72.5, "seatAngle": 72.5, "headTube": 222, "seatTube": 540, "topTube": 590, "chainstay": 420, "wheelbase": 1028},
+    {"label": "62", "stack": 648, "reach": 393, "headAngle": 72.5, "seatAngle": 72.5, "headTube": 242, "seatTube": 560, "topTube": 595, "chainstay": 420, "wheelbase": 1036}
+  ]
+}

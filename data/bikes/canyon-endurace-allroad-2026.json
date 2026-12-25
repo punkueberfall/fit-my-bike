@@ -1,0 +1,17 @@
+{
+  "brand": "Canyon",
+  "model": "Endurace AllRoad",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4477&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "2XS", "stack": 552, "reach": 371, "headAngle": 70, "seatAngle": 73.5, "headTube": 130, "seatTube": 432, "topTube": 534, "chainstay": 425, "bbDrop": 74, "wheelbase": 1019},
+    {"label": "XS", "stack": 554, "reach": 377, "headAngle": 70, "seatAngle": 73.5, "headTube": 133, "seatTube": 462, "topTube": 541, "chainstay": 425, "bbDrop": 74, "wheelbase": 1026},
+    {"label": "S", "stack": 570, "reach": 391, "headAngle": 71, "seatAngle": 73.5, "headTube": 145, "seatTube": 492, "topTube": 560, "chainstay": 425, "bbDrop": 74, "wheelbase": 1036},
+    {"label": "M", "stack": 594, "reach": 397, "headAngle": 72, "seatAngle": 73.5, "headTube": 166, "seatTube": 522, "topTube": 573, "chainstay": 425, "bbDrop": 74, "wheelbase": 1040},
+    {"label": "L", "stack": 616, "reach": 407, "headAngle": 72, "seatAngle": 73.5, "headTube": 189, "seatTube": 552, "topTube": 589, "chainstay": 425, "bbDrop": 74, "wheelbase": 1057},
+    {"label": "XL", "stack": 640, "reach": 425, "headAngle": 72, "seatAngle": 73.5, "headTube": 215, "seatTube": 582, "topTube": 615, "chainstay": 425, "bbDrop": 74, "wheelbase": 1083},
+    {"label": "2XL", "stack": 660, "reach": 438, "headAngle": 72, "seatAngle": 73.5, "headTube": 235, "seatTube": 612, "topTube": 633, "chainstay": 425, "bbDrop": 74, "wheelbase": 1103}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Merida",
+  "model": "Silex",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.merida-bikes.com/en/bike/6590-8834/silex-700",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XXS", "stack": 549, "reach": 378, "headAngle": 69.5, "seatAngle": 74.5, "headTube": 110, "seatTube": 430, "topTube": 530, "chainstay": 430, "bbDrop": 75, "wheelbase": 1031, "forkLength": 415},
+    {"label": "XS", "stack": 570, "reach": 392, "headAngle": 69.5, "seatAngle": 74.5, "headTube": 130, "seatTube": 460, "topTube": 550, "chainstay": 430, "bbDrop": 75, "wheelbase": 1048, "forkLength": 415},
+    {"label": "S", "stack": 588, "reach": 402, "headAngle": 69.5, "seatAngle": 74.5, "headTube": 150, "seatTube": 490, "topTube": 565, "chainstay": 430, "bbDrop": 75, "wheelbase": 1065, "forkLength": 415},
+    {"label": "M", "stack": 607, "reach": 412, "headAngle": 69.5, "seatAngle": 74.5, "headTube": 170, "seatTube": 520, "topTube": 580, "chainstay": 430, "bbDrop": 75, "wheelbase": 1082, "forkLength": 415},
+    {"label": "L", "stack": 626, "reach": 426, "headAngle": 69.5, "seatAngle": 74.5, "headTube": 190, "seatTube": 550, "topTube": 600, "chainstay": 430, "bbDrop": 75, "wheelbase": 1104, "forkLength": 415},
+    {"label": "XL", "stack": 645, "reach": 441, "headAngle": 69.5, "seatAngle": 74.5, "headTube": 210, "seatTube": 580, "topTube": 620, "chainstay": 430, "bbDrop": 75, "wheelbase": 1126, "forkLength": 415}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "brand": "Canyon",
+  "model": "Grail CF / CF SLX / CFR",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4508&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "2XS", "stack": 525, "reach": 372, "headAngle": 68.5, "seatAngle": 74.1, "headTube": 98, "seatTube": 432, "topTube": 522, "chainstay": 435, "bbDrop": 75, "wheelbase": 1034},
+    {"label": "XS", "stack": 537, "reach": 385, "headAngle": 70, "seatAngle": 73.6, "headTube": 103, "seatTube": 462, "topTube": 543, "chainstay": 435, "bbDrop": 75, "wheelbase": 1037},
+    {"label": "S", "stack": 558, "reach": 394, "headAngle": 71.5, "seatAngle": 73.9, "headTube": 120, "seatTube": 492, "topTube": 556, "chainstay": 435, "bbDrop": 75, "wheelbase": 1039},
+    {"label": "M", "stack": 575, "reach": 411, "headAngle": 71.5, "seatAngle": 73.8, "headTube": 138, "seatTube": 522, "topTube": 578, "chainstay": 435, "bbDrop": 75, "wheelbase": 1062},
+    {"label": "L", "stack": 598, "reach": 427, "headAngle": 71.5, "seatAngle": 73.8, "headTube": 162, "seatTube": 552, "topTube": 600, "chainstay": 435, "bbDrop": 75, "wheelbase": 1085},
+    {"label": "XL", "stack": 618, "reach": 435, "headAngle": 71.8, "seatAngle": 73.8, "headTube": 182, "seatTube": 582, "topTube": 614, "chainstay": 435, "bbDrop": 75, "wheelbase": 1097},
+    {"label": "2XL", "stack": 640, "reach": 454, "headAngle": 71.8, "seatAngle": 73.8, "headTube": 205, "seatTube": 612, "topTube": 640, "chainstay": 435, "bbDrop": 75, "wheelbase": 1123}
+  ]
+}

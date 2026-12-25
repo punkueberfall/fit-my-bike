@@ -1,0 +1,14 @@
+{
+  "brand": "Trek",
+  "model": "Speed Concept SLR",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/triathlon-bikes/speed-concept/f/F231/speed-concept-slr-9-axs/86500/5355351",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "S", "stack": 492, "reach": 390, "headAngle": 72.2, "seatAngle": 78, "headTube": 65, "seatTube": 499, "topTube": 495, "chainstay": 410, "bbDrop": 80, "wheelbase": 967, "forkRake": 45},
+    {"label": "M", "stack": 517, "reach": 416, "headAngle": 72.5, "seatAngle": 78, "headTube": 90, "seatTube": 525, "topTube": 518, "chainstay": 410, "bbDrop": 80, "wheelbase": 995, "forkRake": 45},
+    {"label": "L", "stack": 541, "reach": 426, "headAngle": 72.5, "seatAngle": 78, "headTube": 115, "seatTube": 549, "topTube": 541, "chainstay": 410, "bbDrop": 80, "wheelbase": 1020, "forkRake": 45},
+    {"label": "XL", "stack": 565, "reach": 445, "headAngle": 72.5, "seatAngle": 78, "headTube": 140, "seatTube": 574, "topTube": 565, "chainstay": 410, "bbDrop": 80, "wheelbase": 1047, "forkRake": 45}
+  ]
+}

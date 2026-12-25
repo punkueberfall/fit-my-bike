@@ -1,0 +1,18 @@
+{
+  "brand": "Rose",
+  "model": "Backroad AL",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.rosebikes.com/document/Backroad_AL_2025_Frame_Details_V202604.pdf",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XXS", "stack": 541, "reach": 365, "headAngle": 70, "seatAngle": 75, "headTube": 100, "seatTube": 440, "topTube": 510, "chainstay": 430, "bbDrop": 78, "wheelbase": 1008, "forkLength": 410, "forkRake": 48},
+    {"label": "XS", "stack": 552, "reach": 375, "headAngle": 70.5, "seatAngle": 74.8, "headTube": 110, "seatTube": 460, "topTube": 525, "chainstay": 430, "bbDrop": 78, "wheelbase": 1016, "forkLength": 410, "forkRake": 48},
+    {"label": "S", "stack": 568, "reach": 387, "headAngle": 71, "seatAngle": 74.5, "headTube": 125, "seatTube": 480, "topTube": 545, "chainstay": 430, "bbDrop": 78, "wheelbase": 1030, "forkLength": 410, "forkRake": 48},
+    {"label": "M", "stack": 583, "reach": 396, "headAngle": 71.25, "seatAngle": 74.3, "headTube": 140, "seatTube": 490, "topTube": 560, "chainstay": 430, "bbDrop": 78, "wheelbase": 1041, "forkLength": 410, "forkRake": 48},
+    {"label": "M/L", "stack": 602, "reach": 402, "headAngle": 71.25, "seatAngle": 74, "headTube": 160, "seatTube": 510, "topTube": 575, "chainstay": 430, "bbDrop": 78, "wheelbase": 1054, "forkLength": 410, "forkRake": 48},
+    {"label": "L", "stack": 613, "reach": 411, "headAngle": 71.5, "seatAngle": 73.8, "headTube": 170, "seatTube": 530, "topTube": 590, "chainstay": 430, "bbDrop": 78, "wheelbase": 1064, "forkLength": 410, "forkRake": 48},
+    {"label": "XL", "stack": 627, "reach": 429, "headAngle": 71.5, "seatAngle": 73.5, "headTube": 185, "seatTube": 555, "topTube": 615, "chainstay": 430, "bbDrop": 78, "wheelbase": 1087, "forkLength": 410, "forkRake": 48},
+    {"label": "XXL", "stack": 642, "reach": 438, "headAngle": 71.75, "seatAngle": 73.5, "headTube": 200, "seatTube": 580, "topTube": 628, "chainstay": 430, "bbDrop": 78, "wheelbase": 1097, "forkLength": 410, "forkRake": 48}
+  ]
+}

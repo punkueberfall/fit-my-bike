@@ -1,0 +1,15 @@
+{
+  "brand": "Giant",
+  "model": "Revolt Advanced",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.giant-bicycles.com/gb/revolt-advanced-0",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "S", "stack": 570, "reach": 381, "headAngle": 71, "seatAngle": 73.5, "headTube": 135, "seatTube": 450, "topTube": 550, "forkRake": 50, "stem": 60, "barWidth": 420, "crank": 170},
+    {"label": "M", "stack": 586, "reach": 387, "headAngle": 71.5, "seatAngle": 73.5, "headTube": 150, "seatTube": 470, "topTube": 560, "forkRake": 50, "stem": 70, "barWidth": 440, "crank": 172.5},
+    {"label": "ML", "stack": 602, "reach": 391, "headAngle": 72, "seatAngle": 73, "headTube": 165, "seatTube": 490, "topTube": 575, "forkRake": 50, "stem": 80, "barWidth": 440, "crank": 172.5},
+    {"label": "L", "stack": 616, "reach": 397, "headAngle": 72, "seatAngle": 73, "headTube": 180, "seatTube": 510, "topTube": 585, "forkRake": 50, "stem": 80, "barWidth": 460, "crank": 175},
+    {"label": "XL", "stack": 630, "reach": 407, "headAngle": 72, "seatAngle": 73, "headTube": 195, "seatTube": 530, "topTube": 600, "forkRake": 50, "stem": 90, "barWidth": 460, "crank": 175}
+  ]
+}

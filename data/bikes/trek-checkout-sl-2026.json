@@ -1,0 +1,15 @@
+{
+  "brand": "Trek",
+  "model": "CheckOUT SL",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/gravel-bikes/check-out/f/F226/check-out-sl-7-axs/57828/5339754",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "S", "stack": 580, "reach": 395, "headAngle": 68.8, "seatAngle": 74.6, "headTube": 94, "seatTube": 440, "topTube": 564, "chainstay": 442, "bbDrop": 70, "wheelbase": 1081, "forkRake": 45},
+    {"label": "M", "stack": 617, "reach": 407, "headAngle": 69, "seatAngle": 74.2, "headTube": 133, "seatTube": 470, "topTube": 589, "chainstay": 442, "bbDrop": 70, "wheelbase": 1105, "forkRake": 45},
+    {"label": "ML", "stack": 634, "reach": 417, "headAngle": 69.4, "seatAngle": 73.7, "headTube": 149, "seatTube": 520, "topTube": 597, "chainstay": 442, "bbDrop": 70, "wheelbase": 1117, "forkRake": 45},
+    {"label": "L", "stack": 652, "reach": 427, "headAngle": 69.5, "seatAngle": 73, "headTube": 170, "seatTube": 540, "topTube": 613, "chainstay": 442, "bbDrop": 68, "wheelbase": 1135, "forkRake": 45},
+    {"label": "XL", "stack": 673, "reach": 435, "headAngle": 69.4, "seatAngle": 72.6, "headTube": 193, "seatTube": 560, "topTube": 628, "chainstay": 442, "bbDrop": 68, "wheelbase": 1150, "forkRake": 45}
+  ]
+}

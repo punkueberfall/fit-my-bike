@@ -1,0 +1,16 @@
+{
+  "brand": "Cannondale",
+  "model": "CAAD14",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.cannondale.com/de-de/bikes/road/race/caad14/caad14-1",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "48", "stack": 505, "reach": 377, "headAngle": 71.2, "seatAngle": 74.1, "headTube": 98, "seatTube": 490, "topTube": 521, "chainstay": 415, "bbDrop": 74, "wheelbase": 990, "forkLength": 376, "forkRake": 55},
+    {"label": "51", "stack": 520, "reach": 381, "headAngle": 71.2, "seatAngle": 73.7, "headTube": 117, "seatTube": 525, "topTube": 533, "chainstay": 415, "bbDrop": 72, "wheelbase": 1001, "forkLength": 376, "forkRake": 55},
+    {"label": "54", "stack": 540, "reach": 386, "headAngle": 71.2, "seatAngle": 73.3, "headTube": 138, "seatTube": 555, "topTube": 548, "chainstay": 415, "bbDrop": 72, "wheelbase": 1012, "forkLength": 376, "forkRake": 55},
+    {"label": "56", "stack": 560, "reach": 392, "headAngle": 73, "seatAngle": 72.9, "headTube": 151, "seatTube": 580, "topTube": 564, "chainstay": 415, "bbDrop": 69, "wheelbase": 998, "forkLength": 376, "forkRake": 45},
+    {"label": "58", "stack": 580, "reach": 398, "headAngle": 73, "seatAngle": 72.5, "headTube": 172, "seatTube": 600, "topTube": 581, "chainstay": 415, "bbDrop": 69, "wheelbase": 1011, "forkLength": 376, "forkRake": 45},
+    {"label": "61", "stack": 610, "reach": 407, "headAngle": 73, "seatAngle": 72.1, "headTube": 203, "seatTube": 620, "topTube": 604, "chainstay": 415, "bbDrop": 69, "wheelbase": 1029, "forkLength": 376, "forkRake": 45}
+  ]
+}

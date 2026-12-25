@@ -1,0 +1,13 @@
+{
+  "brand": "Trek",
+  "model": "Speed Concept TT",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/triathlon-bikes/speed-concept/speed-concept-tt-frameset/p/35746/",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "S", "stack": 484, "reach": 398, "headAngle": 72, "seatAngle": 76, "headTube": 65, "seatTube": 499, "topTube": 518, "chainstay": 410, "bbDrop": 72, "wheelbase": 982, "forkRake": 45},
+    {"label": "M", "stack": 509, "reach": 417, "headAngle": 72, "seatAngle": 76, "headTube": 90, "seatTube": 525, "topTube": 544, "chainstay": 410, "bbDrop": 72, "wheelbase": 1010, "forkRake": 45},
+    {"label": "L", "stack": 533, "reach": 434, "headAngle": 72, "seatAngle": 76, "headTube": 115, "seatTube": 549, "topTube": 566, "chainstay": 410, "bbDrop": 72, "wheelbase": 1034, "forkRake": 45}
+  ]
+}

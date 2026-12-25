@@ -1,0 +1,14 @@
+{
+  "brand": "Canyon",
+  "model": "Speedmax CFR",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4524&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "S", "stack": 470, "reach": 419, "headAngle": 73, "seatAngle": 81, "headTube": 62, "seatTube": 480, "topTube": 516, "chainstay": 420, "bbDrop": 75, "wheelbase": 989},
+    {"label": "M", "stack": 481, "reach": 440, "headAngle": 73, "seatAngle": 81, "headTube": 73, "seatTube": 513, "topTube": 537, "chainstay": 420, "bbDrop": 75, "wheelbase": 1013},
+    {"label": "L", "stack": 511, "reach": 463, "headAngle": 73, "seatAngle": 81, "headTube": 105, "seatTube": 550, "topTube": 565, "chainstay": 420, "bbDrop": 75, "wheelbase": 1046},
+    {"label": "XL", "stack": 542, "reach": 486, "headAngle": 73, "seatAngle": 81, "headTube": 137, "seatTube": 585, "topTube": 593, "chainstay": 420, "bbDrop": 75, "wheelbase": 1078}
+  ]
+}

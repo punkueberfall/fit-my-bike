@@ -1,0 +1,15 @@
+{
+  "brand": "Cannondale",
+  "model": "Topstone Alloy",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.cannondale.com/de-de/bikes/road/gravel/topstone-alloy/topstone-1-c15395u",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 518, "reach": 368, "headAngle": 70, "seatAngle": 73.1, "headTube": 86, "seatTube": 410, "topTube": 533, "chainstay": 435, "bbDrop": 75, "wheelbase": 1016, "forkRake": 55},
+    {"label": "SM", "stack": 549, "reach": 377, "headAngle": 71, "seatAngle": 73.1, "headTube": 115, "seatTube": 458, "topTube": 544, "chainstay": 435, "bbDrop": 75, "wheelbase": 1027, "forkRake": 55},
+    {"label": "MD", "stack": 579, "reach": 385, "headAngle": 71, "seatAngle": 73.1, "headTube": 147, "seatTube": 505, "topTube": 557, "chainstay": 435, "bbDrop": 75, "wheelbase": 1045, "forkRake": 55},
+    {"label": "LG", "stack": 610, "reach": 394, "headAngle": 71, "seatAngle": 73.1, "headTube": 180, "seatTube": 553, "topTube": 572, "chainstay": 435, "bbDrop": 75, "wheelbase": 1065, "forkRake": 55},
+    {"label": "XL", "stack": 640, "reach": 402, "headAngle": 71, "seatAngle": 73.1, "headTube": 212, "seatTube": 600, "topTube": 587, "chainstay": 435, "bbDrop": 75, "wheelbase": 1083, "forkRake": 55}
+  ]
+}

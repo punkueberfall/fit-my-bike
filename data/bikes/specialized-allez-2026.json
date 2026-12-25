@@ -1,0 +1,17 @@
+{
+  "brand": "Specialized",
+  "model": "Allez",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.specialized.com/us/en/allez-comp-shimano-105/p/4221810",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "44", "stack": 519, "reach": 356, "headAngle": 69.5, "seatAngle": 75.25, "headTube": 110, "seatTube": 430, "topTube": 493, "chainstay": 420, "bbDrop": 77, "wheelbase": 984, "forkLength": 378, "forkRake": 47, "stem": 70, "barWidth": 360, "crank": 165},
+    {"label": "49", "stack": 536, "reach": 359, "headAngle": 70.5, "seatAngle": 75.25, "headTube": 125, "seatTube": 460, "topTube": 500, "chainstay": 420, "bbDrop": 77, "wheelbase": 984, "forkLength": 378, "forkRake": 47, "stem": 80, "barWidth": 380, "crank": 165},
+    {"label": "52", "stack": 552, "reach": 364, "headAngle": 71, "seatAngle": 73.25, "headTube": 140, "seatTube": 490, "topTube": 530, "chainstay": 425, "bbDrop": 77, "wheelbase": 995, "forkLength": 378, "forkRake": 47, "stem": 90, "barWidth": 400, "crank": 170},
+    {"label": "54", "stack": 569, "reach": 370, "headAngle": 72, "seatAngle": 73.25, "headTube": 155, "seatTube": 510, "topTube": 541, "chainstay": 425, "bbDrop": 76, "wheelbase": 998, "forkLength": 378, "forkRake": 47, "stem": 100, "barWidth": 420, "crank": 172.5},
+    {"label": "56", "stack": 590, "reach": 378, "headAngle": 72.5, "seatAngle": 73.25, "headTube": 175, "seatTube": 530, "topTube": 556, "chainstay": 425, "bbDrop": 76, "wheelbase": 1008, "forkLength": 378, "forkRake": 47, "stem": 100, "barWidth": 420, "crank": 172.5},
+    {"label": "58", "stack": 610, "reach": 386, "headAngle": 73, "seatAngle": 73.25, "headTube": 195, "seatTube": 550, "topTube": 569, "chainstay": 425, "bbDrop": 74.5, "wheelbase": 1017, "forkLength": 378, "forkRake": 47, "stem": 110, "barWidth": 440, "crank": 175},
+    {"label": "61", "stack": 643, "reach": 392, "headAngle": 73, "seatAngle": 73.25, "headTube": 230, "seatTube": 580, "topTube": 586, "chainstay": 425, "bbDrop": 74.5, "wheelbase": 1033, "forkLength": 378, "forkRake": 47, "stem": 110, "barWidth": 440, "crank": 175}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Specialized",
+  "model": "Allez Sprint",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.specialized.com/us/en/allez-sprint-frameset-daluisio-smartweld-alloy/p/4263277",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "49", "stack": 508, "reach": 378, "headAngle": 71.75, "seatAngle": 75.5, "headTube": 105, "seatTube": 470, "topTube": 509, "chainstay": 410, "bbDrop": 74, "wheelbase": 974, "forkLength": 366, "forkRake": 47},
+    {"label": "52", "stack": 520, "reach": 383, "headAngle": 72.5, "seatAngle": 74, "headTube": 115, "seatTube": 495, "topTube": 532, "chainstay": 410, "bbDrop": 74, "wheelbase": 976, "forkLength": 366, "forkRake": 47},
+    {"label": "54", "stack": 537, "reach": 387, "headAngle": 73, "seatAngle": 74, "headTube": 133, "seatTube": 510, "topTube": 541, "chainstay": 410, "bbDrop": 72, "wheelbase": 979, "forkLength": 366, "forkRake": 44},
+    {"label": "56", "stack": 558, "reach": 398, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 153, "seatTube": 530, "topTube": 563, "chainstay": 410, "bbDrop": 72, "wheelbase": 992, "forkLength": 366, "forkRake": 44},
+    {"label": "58", "stack": 584, "reach": 405, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 180, "seatTube": 550, "topTube": 578, "chainstay": 410, "bbDrop": 72, "wheelbase": 1006, "forkLength": 366, "forkRake": 44},
+    {"label": "61", "stack": 605, "reach": 411, "headAngle": 74, "seatAngle": 73, "headTube": 200, "seatTube": 570, "topTube": 596, "chainstay": 410, "bbDrop": 72, "wheelbase": 1013, "forkLength": 366, "forkRake": 44}
+  ]
+}

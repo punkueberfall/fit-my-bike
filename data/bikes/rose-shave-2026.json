@@ -1,0 +1,16 @@
+{
+  "brand": "Rose",
+  "model": "Shave",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.rosebikes.com/document/ROSE_Shave_Frame_Details_V202604.pdf",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 544, "reach": 360, "headAngle": 71, "seatAngle": 75, "headTube": 123, "seatTube": 435, "topTube": 505, "chainstay": 412, "bbDrop": 73, "wheelbase": 975, "forkLength": 386, "forkRake": 45},
+    {"label": "S", "stack": 562, "reach": 370, "headAngle": 72, "seatAngle": 74.5, "headTube": 138, "seatTube": 470, "topTube": 525, "chainstay": 412, "bbDrop": 73, "wheelbase": 982, "forkLength": 386, "forkRake": 45},
+    {"label": "M", "stack": 584, "reach": 378, "headAngle": 73, "seatAngle": 74, "headTube": 157, "seatTube": 492, "topTube": 545, "chainstay": 414, "bbDrop": 73, "wheelbase": 989, "forkLength": 386, "forkRake": 45},
+    {"label": "ML", "stack": 602, "reach": 388, "headAngle": 73.25, "seatAngle": 73.5, "headTube": 175, "seatTube": 512, "topTube": 566, "chainstay": 414, "bbDrop": 73, "wheelbase": 1002, "forkLength": 386, "forkRake": 45},
+    {"label": "L", "stack": 622, "reach": 398, "headAngle": 73.25, "seatAngle": 73.5, "headTube": 196, "seatTube": 537, "topTube": 582, "chainstay": 416, "bbDrop": 73, "wheelbase": 1020, "forkLength": 386, "forkRake": 45},
+    {"label": "XL", "stack": 648, "reach": 410, "headAngle": 73.25, "seatAngle": 73.5, "headTube": 223, "seatTube": 575, "topTube": 602, "chainstay": 416, "bbDrop": 73, "wheelbase": 1039, "forkLength": 386, "forkRake": 45}
+  ]
+}

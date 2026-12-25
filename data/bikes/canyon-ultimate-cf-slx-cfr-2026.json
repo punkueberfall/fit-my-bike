@@ -1,0 +1,17 @@
+{
+  "brand": "Canyon",
+  "model": "Ultimate CF SLX / CFR",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4370&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "2XS", "stack": 498, "reach": 372, "headAngle": 70, "seatAngle": 73.5, "headTube": 88, "seatTube": 420, "topTube": 516, "chainstay": 410, "bbDrop": 73, "wheelbase": 975},
+    {"label": "XS", "stack": 520, "reach": 378, "headAngle": 71.2, "seatAngle": 73.5, "headTube": 107, "seatTube": 450, "topTube": 529, "chainstay": 410, "bbDrop": 73, "wheelbase": 979},
+    {"label": "S", "stack": 539, "reach": 390, "headAngle": 72.8, "seatAngle": 73.5, "headTube": 121, "seatTube": 480, "topTube": 546, "chainstay": 410, "bbDrop": 73, "wheelbase": 982},
+    {"label": "M", "stack": 560, "reach": 393, "headAngle": 73.25, "seatAngle": 73.5, "headTube": 142, "seatTube": 510, "topTube": 555, "chainstay": 410, "bbDrop": 73, "wheelbase": 988},
+    {"label": "L", "stack": 580, "reach": 401, "headAngle": 73.3, "seatAngle": 73.5, "headTube": 162, "seatTube": 540, "topTube": 569, "chainstay": 413, "bbDrop": 73, "wheelbase": 1003},
+    {"label": "XL", "stack": 606, "reach": 419, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 188, "seatTube": 570, "topTube": 594, "chainstay": 415, "bbDrop": 73, "wheelbase": 1029},
+    {"label": "2XL", "stack": 624, "reach": 429, "headAngle": 73.8, "seatAngle": 73.5, "headTube": 206, "seatTube": 600, "topTube": 609, "chainstay": 415, "bbDrop": 73, "wheelbase": 1042}
+  ]
+}

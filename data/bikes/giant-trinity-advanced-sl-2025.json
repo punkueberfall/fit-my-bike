@@ -1,0 +1,14 @@
+{
+  "brand": "Giant",
+  "model": "Trinity Advanced SL",
+  "year": 2025,
+  "type": "tri",
+  "source": "https://www.giant-bicycles.com/us/trinity-advanced-sl-2-2025",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 490, "reach": 397, "headAngle": 72, "seatAngle": 77, "headTube": 85, "seatTube": 477, "topTube": 510, "chainstay": 405, "bbDrop": 70, "wheelbase": 974, "forkRake": 40, "barWidth": 400, "crank": 160},
+    {"label": "S", "stack": 513, "reach": 412, "headAngle": 73, "seatAngle": 77, "headTube": 105, "seatTube": 508, "topTube": 530, "chainstay": 405, "bbDrop": 70, "wheelbase": 988, "forkRake": 40, "barWidth": 400, "crank": 165},
+    {"label": "M", "stack": 532, "reach": 432, "headAngle": 73, "seatAngle": 77, "headTube": 125, "seatTube": 539, "topTube": 554, "chainstay": 405, "bbDrop": 70, "wheelbase": 1013, "forkRake": 40, "barWidth": 400, "crank": 170},
+    {"label": "L", "stack": 551, "reach": 452, "headAngle": 73, "seatAngle": 77, "headTube": 145, "seatTube": 565, "topTube": 579, "chainstay": 405, "bbDrop": 70, "wheelbase": 1039, "forkRake": 40, "barWidth": 400, "crank": 172.5}
+  ]
+}

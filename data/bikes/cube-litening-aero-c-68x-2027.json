@@ -1,0 +1,17 @@
+{
+  "brand": "Cube",
+  "model": "Litening AERO C:68X",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.cube.eu/cube-litening-aero-c-68x-race-carbon-n-chrome/1133300",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "50", "stack": 514, "reach": 389, "headAngle": 72.2, "seatAngle": 75, "headTube": 110, "seatTube": 460, "topTube": 527, "chainstay": 410, "wheelbase": 981},
+    {"label": "52", "stack": 524, "reach": 389, "headAngle": 74.2, "seatAngle": 74.2, "headTube": 120, "seatTube": 480, "topTube": 537, "chainstay": 410, "wheelbase": 981},
+    {"label": "54", "stack": 542, "reach": 389, "headAngle": 73, "seatAngle": 73.5, "headTube": 140, "seatTube": 500, "topTube": 550, "chainstay": 410, "wheelbase": 984},
+    {"label": "56", "stack": 563, "reach": 398, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 160, "seatTube": 520, "topTube": 565, "chainstay": 410, "wheelbase": 995},
+    {"label": "58", "stack": 580, "reach": 403, "headAngle": 73.5, "seatAngle": 73, "headTube": 180, "seatTube": 540, "topTube": 580, "chainstay": 410, "wheelbase": 1005},
+    {"label": "60", "stack": 594, "reach": 405, "headAngle": 73.5, "seatAngle": 72.5, "headTube": 195, "seatTube": 560, "topTube": 592, "chainstay": 410, "wheelbase": 1011},
+    {"label": "62", "stack": 609, "reach": 412, "headAngle": 73.5, "seatAngle": 72.5, "headTube": 210, "seatTube": 580, "topTube": 604, "chainstay": 410, "wheelbase": 1023}
+  ]
+}

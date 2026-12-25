@@ -1,0 +1,18 @@
+{
+  "brand": "Trek",
+  "model": "Domane SL / SLR Gen 4",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/domane/domane-slr/domane-slr-7-gen-4/p/57892/",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "47", "stack": 527, "reach": 364, "headAngle": 71, "seatAngle": 74.6, "headTube": 110, "seatTube": 420, "topTube": 509, "chainstay": 420, "bbDrop": 80, "wheelbase": 986, "forkRake": 53},
+    {"label": "50", "stack": 546, "reach": 368, "headAngle": 71.1, "seatAngle": 74.6, "headTube": 130, "seatTube": 450, "topTube": 519, "chainstay": 420, "bbDrop": 80, "wheelbase": 996, "forkRake": 53},
+    {"label": "52", "stack": 561, "reach": 371, "headAngle": 71.3, "seatAngle": 74.2, "headTube": 145, "seatTube": 475, "topTube": 530, "chainstay": 420, "bbDrop": 80, "wheelbase": 1003, "forkRake": 53},
+    {"label": "54", "stack": 575, "reach": 374, "headAngle": 71.3, "seatAngle": 73.7, "headTube": 160, "seatTube": 500, "topTube": 542, "chainstay": 420, "bbDrop": 80, "wheelbase": 1010, "forkRake": 53},
+    {"label": "56", "stack": 591, "reach": 377, "headAngle": 71.9, "seatAngle": 73.3, "headTube": 175, "seatTube": 525, "topTube": 554, "chainstay": 420, "bbDrop": 78, "wheelbase": 1008, "forkRake": 48},
+    {"label": "58", "stack": 611, "reach": 380, "headAngle": 72, "seatAngle": 73, "headTube": 195, "seatTube": 548, "topTube": 567, "chainstay": 425, "bbDrop": 78, "wheelbase": 1022, "forkRake": 48},
+    {"label": "60", "stack": 632, "reach": 383, "headAngle": 72.1, "seatAngle": 72.8, "headTube": 220, "seatTube": 567, "topTube": 579, "chainstay": 425, "bbDrop": 75, "wheelbase": 1032, "forkRake": 48},
+    {"label": "62", "stack": 656, "reach": 386, "headAngle": 72.1, "seatAngle": 72.5, "headTube": 245, "seatTube": 586, "topTube": 593, "chainstay": 425, "bbDrop": 75, "wheelbase": 1042, "forkRake": 48}
+  ]
+}

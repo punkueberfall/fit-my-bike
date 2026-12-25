@@ -1,0 +1,16 @@
+{
+  "brand": "Canyon",
+  "model": "Endurace CFR",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4435&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "2XS", "stack": 499, "reach": 375, "headAngle": 69.5, "seatAngle": 72.5, "headTube": 88, "seatTube": 432, "topTube": 515, "chainstay": 413, "bbDrop": 73, "wheelbase": 985},
+    {"label": "XS", "stack": 523, "reach": 381, "headAngle": 71, "seatAngle": 73.5, "headTube": 107, "seatTube": 462, "topTube": 528, "chainstay": 413, "bbDrop": 73, "wheelbase": 986},
+    {"label": "S", "stack": 542, "reach": 390, "headAngle": 72.8, "seatAngle": 73.5, "headTube": 121, "seatTube": 492, "topTube": 550, "chainstay": 413, "bbDrop": 73, "wheelbase": 985},
+    {"label": "M", "stack": 563, "reach": 393, "headAngle": 73.25, "seatAngle": 73.5, "headTube": 142, "seatTube": 522, "topTube": 560, "chainstay": 413, "bbDrop": 73, "wheelbase": 990},
+    {"label": "L", "stack": 583, "reach": 401, "headAngle": 73.3, "seatAngle": 73.5, "headTube": 162, "seatTube": 552, "topTube": 573, "chainstay": 413, "bbDrop": 73, "wheelbase": 1003},
+    {"label": "XL", "stack": 609, "reach": 419, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 188, "seatTube": 582, "topTube": 599, "chainstay": 415, "bbDrop": 73, "wheelbase": 1029}
+  ]
+}

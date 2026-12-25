@@ -1,0 +1,17 @@
+{
+  "brand": "Cube",
+  "model": "Agree C:62",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.cube.eu/cube-agree-c-62-pro-carbon-n-black/1132200",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "47", "stack": 513, "reach": 376, "headAngle": 71, "seatAngle": 74.6, "headTube": 112, "seatTube": 410, "topTube": 517, "chainstay": 412, "wheelbase": 986},
+    {"label": "50", "stack": 523, "reach": 378, "headAngle": 71.5, "seatAngle": 74.6, "headTube": 120, "seatTube": 440, "topTube": 522, "chainstay": 412, "wheelbase": 987},
+    {"label": "53", "stack": 544, "reach": 383, "headAngle": 72, "seatAngle": 74, "headTube": 140, "seatTube": 470, "topTube": 539, "chainstay": 412, "wheelbase": 994},
+    {"label": "56", "stack": 572, "reach": 391, "headAngle": 72.5, "seatAngle": 73.5, "headTube": 170, "seatTube": 500, "topTube": 560, "chainstay": 412, "wheelbase": 1007},
+    {"label": "58", "stack": 591, "reach": 394, "headAngle": 72.5, "seatAngle": 73, "headTube": 190, "seatTube": 520, "topTube": 575, "chainstay": 412, "wheelbase": 1017},
+    {"label": "60", "stack": 606, "reach": 399, "headAngle": 72.5, "seatAngle": 72.5, "headTube": 208, "seatTube": 540, "topTube": 590, "chainstay": 412, "wheelbase": 1027},
+    {"label": "62", "stack": 628, "reach": 402, "headAngle": 72.5, "seatAngle": 72.5, "headTube": 231, "seatTube": 560, "topTube": 600, "chainstay": 412, "wheelbase": 1037}
+  ]
+}

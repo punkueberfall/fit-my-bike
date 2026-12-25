@@ -1,0 +1,14 @@
+{
+  "brand": "Specialized",
+  "model": "S-Works Shiv TT Disc",
+  "year": 2027,
+  "type": "tri",
+  "source": "https://www.specialized.com/us/en/s-works-shiv-tt-disc-module-fact-11r-carbon/p/4263273",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 485, "reach": 378, "headAngle": 71, "seatAngle": 74.5, "headTube": 90, "seatTube": 504, "topTube": 512, "chainstay": 410, "bbDrop": 70, "wheelbase": 972, "forkLength": 363, "forkRake": 45, "stem": 75, "barWidth": 340},
+    {"label": "S", "stack": 495, "reach": 390, "headAngle": 72, "seatAngle": 74.5, "headTube": 95, "seatTube": 564, "topTube": 527, "chainstay": 410, "bbDrop": 72, "wheelbase": 978, "forkLength": 363, "forkRake": 45, "stem": 75, "barWidth": 340},
+    {"label": "M", "stack": 495, "reach": 405, "headAngle": 72, "seatAngle": 75, "headTube": 95, "seatTube": 563, "topTube": 538, "chainstay": 410, "bbDrop": 72, "wheelbase": 993, "forkLength": 363, "forkRake": 45, "stem": 75, "barWidth": 400},
+    {"label": "L", "stack": 495, "reach": 420, "headAngle": 72, "seatAngle": 75.75, "headTube": 95, "seatTube": 562, "topTube": 546, "chainstay": 410, "bbDrop": 72, "wheelbase": 1008, "forkLength": 363, "forkRake": 45, "stem": 75, "barWidth": 400}
+  ]
+}

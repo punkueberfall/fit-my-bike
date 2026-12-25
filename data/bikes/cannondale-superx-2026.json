@@ -1,0 +1,16 @@
+{
+  "brand": "Cannondale",
+  "model": "SuperX",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.cannondale.com/de-de/bikes/road/gravel/superx/superx-3-smu",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "46", "stack": 515, "reach": 365, "headAngle": 70, "seatAngle": 74.3, "headTube": 86, "seatTube": 449, "topTube": 510, "chainstay": 422, "bbDrop": 77, "wheelbase": 998, "forkLength": 400, "forkRake": 55},
+    {"label": "51", "stack": 535, "reach": 371, "headAngle": 71, "seatAngle": 74.3, "headTube": 108, "seatTube": 488, "topTube": 521, "chainstay": 422, "bbDrop": 72, "wheelbase": 1005, "forkLength": 400, "forkRake": 55},
+    {"label": "54", "stack": 555, "reach": 378, "headAngle": 71, "seatAngle": 73.7, "headTube": 132, "seatTube": 524, "topTube": 540, "chainstay": 422, "bbDrop": 69, "wheelbase": 1020, "forkLength": 400, "forkRake": 55},
+    {"label": "56", "stack": 575, "reach": 385, "headAngle": 71, "seatAngle": 73.3, "headTube": 153, "seatTube": 546, "topTube": 558, "chainstay": 422, "bbDrop": 69, "wheelbase": 1034, "forkLength": 400, "forkRake": 55},
+    {"label": "58", "stack": 595, "reach": 392, "headAngle": 71, "seatAngle": 72.9, "headTube": 177, "seatTube": 566, "topTube": 575, "chainstay": 422, "bbDrop": 67, "wheelbase": 1049, "forkLength": 400, "forkRake": 55},
+    {"label": "61", "stack": 615, "reach": 398, "headAngle": 71, "seatAngle": 72.3, "headTube": 198, "seatTube": 589, "topTube": 594, "chainstay": 422, "bbDrop": 67, "wheelbase": 1062, "forkLength": 400, "forkRake": 55}
+  ]
+}

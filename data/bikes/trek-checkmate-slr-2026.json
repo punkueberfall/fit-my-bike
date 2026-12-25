@@ -1,0 +1,16 @@
+{
+  "brand": "Trek",
+  "model": "Checkmate SLR",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/gravel-bikes/drop-bar-gravel-bikes/checkmate/f/F225/checkmate-slr-7-axs/58668/5339985/",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 525, "reach": 380, "headAngle": 71, "seatAngle": 73.9, "headTube": 91, "seatTube": 373, "topTube": 532, "chainstay": 426, "bbDrop": 80, "wheelbase": 1003, "forkRake": 49},
+    {"label": "S", "stack": 540, "reach": 385, "headAngle": 71.3, "seatAngle": 73.9, "headTube": 106, "seatTube": 414, "topTube": 540, "chainstay": 426, "bbDrop": 80, "wheelbase": 1011, "forkRake": 49},
+    {"label": "M", "stack": 560, "reach": 392, "headAngle": 71.5, "seatAngle": 73.7, "headTube": 126, "seatTube": 455, "topTube": 555, "chainstay": 426, "bbDrop": 80, "wheelbase": 1022, "forkRake": 49},
+    {"label": "ML", "stack": 584, "reach": 399, "headAngle": 71.7, "seatAngle": 73.5, "headTube": 150, "seatTube": 500, "topTube": 570, "chainstay": 426, "bbDrop": 80, "wheelbase": 1035, "forkRake": 49},
+    {"label": "L", "stack": 608, "reach": 404, "headAngle": 72, "seatAngle": 73.6, "headTube": 174, "seatTube": 537, "topTube": 581, "chainstay": 426, "bbDrop": 80, "wheelbase": 1045, "forkRake": 49},
+    {"label": "XL", "stack": 633, "reach": 409, "headAngle": 72.4, "seatAngle": 73.7, "headTube": 199, "seatTube": 583, "topTube": 592, "chainstay": 426, "bbDrop": 80, "wheelbase": 1054, "forkRake": 49}
+  ]
+}

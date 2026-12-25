@@ -1,0 +1,16 @@
+{
+  "brand": "BMC",
+  "model": "Teammachine SLR",
+  "year": 2027,
+  "type": "road",
+  "source": "https://bmc-switzerland.com/products/teammachine-slr-two-bikes-bmc-27a-000023",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "47", "stack": 506, "reach": 367, "headAngle": 71.5, "seatAngle": 74, "headTube": 108, "seatTube": 422, "topTube": 515, "chainstay": 410, "bbDrop": 69, "wheelbase": 968, "forkLength": 369, "forkRake": 48, "stem": 70, "crank": 165},
+    {"label": "51", "stack": 530, "reach": 377, "headAngle": 71.5, "seatAngle": 74, "headTube": 133, "seatTube": 464, "topTube": 532, "chainstay": 410, "bbDrop": 69, "wheelbase": 986, "forkLength": 369, "forkRake": 48, "stem": 90, "crank": 170},
+    {"label": "54", "stack": 550, "reach": 386, "headAngle": 72.3, "seatAngle": 73.5, "headTube": 149, "seatTube": 491, "topTube": 552, "chainstay": 410, "bbDrop": 69, "wheelbase": 989, "forkLength": 369, "forkRake": 43, "stem": 90, "crank": 170},
+    {"label": "56", "stack": 565, "reach": 392, "headAngle": 72.3, "seatAngle": 73.5, "headTube": 165, "seatTube": 509, "topTube": 562, "chainstay": 410, "bbDrop": 69, "wheelbase": 1000, "forkLength": 369, "forkRake": 43, "stem": 100, "crank": 170},
+    {"label": "58", "stack": 584, "reach": 401, "headAngle": 72.3, "seatAngle": 73, "headTube": 184, "seatTube": 530, "topTube": 582, "chainstay": 410, "bbDrop": 69, "wheelbase": 1015, "forkLength": 369, "forkRake": 43, "stem": 110, "crank": 172.5},
+    {"label": "61", "stack": 608, "reach": 409, "headAngle": 72.3, "seatAngle": 73, "headTube": 211, "seatTube": 555, "topTube": 598, "chainstay": 410, "bbDrop": 69, "wheelbase": 1030, "forkLength": 369, "forkRake": 43, "stem": 110, "crank": 172.5}
+  ]
+}

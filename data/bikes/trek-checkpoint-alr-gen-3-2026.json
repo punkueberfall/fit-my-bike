@@ -1,0 +1,16 @@
+{
+  "brand": "Trek",
+  "model": "Checkpoint ALR Gen 3",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/bikepacking-touring-bikes/checkpoint/checkpoint-alr/f/F224-2/checkpoint-alr-4-gen-3/49973/",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 545, "reach": 380, "headAngle": 71.2, "seatAngle": 74.1, "headTube": 96, "seatTube": 445, "topTube": 536, "chainstay": 435, "bbDrop": 78, "wheelbase": 1025, "forkRake": 49},
+    {"label": "S", "stack": 566, "reach": 385, "headAngle": 71.6, "seatAngle": 73.7, "headTube": 117, "seatTube": 480, "topTube": 548, "chainstay": 435, "bbDrop": 78, "wheelbase": 1033, "forkRake": 49},
+    {"label": "M", "stack": 589, "reach": 391, "headAngle": 71.8, "seatAngle": 73.2, "headTube": 140, "seatTube": 505, "topTube": 568, "chainstay": 435, "bbDrop": 76, "wheelbase": 1041, "forkRake": 49},
+    {"label": "ML", "stack": 611, "reach": 397, "headAngle": 72.2, "seatAngle": 72.8, "headTube": 162, "seatTube": 530, "topTube": 580, "chainstay": 435, "bbDrop": 76, "wheelbase": 1048, "forkRake": 49},
+    {"label": "L", "stack": 630, "reach": 402, "headAngle": 72.3, "seatAngle": 72.5, "headTube": 181, "seatTube": 550, "topTube": 592, "chainstay": 435, "bbDrop": 74, "wheelbase": 1058, "forkRake": 49},
+    {"label": "XL", "stack": 650, "reach": 408, "headAngle": 72.6, "seatAngle": 72.1, "headTube": 201, "seatTube": 575, "topTube": 604, "chainstay": 435, "bbDrop": 74, "wheelbase": 1070, "forkRake": 49}
+  ]
+}

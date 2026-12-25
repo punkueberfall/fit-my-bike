@@ -1,0 +1,16 @@
+{
+  "brand": "Trek",
+  "model": "Émonda ALR",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/%C3%A9monda/%C3%A9monda-alr/f/F212/%C3%A9monda-alr-disc-frameset/48297/5328331",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "47", "stack": 507, "reach": 373, "headAngle": 72.1, "seatAngle": 74.6, "headTube": 100, "seatTube": 424, "topTube": 512, "chainstay": 410, "bbDrop": 72, "wheelbase": 972, "forkRake": 45},
+    {"label": "52", "stack": 533, "reach": 383, "headAngle": 72.8, "seatAngle": 74.2, "headTube": 121, "seatTube": 483, "topTube": 534, "chainstay": 410, "bbDrop": 72, "wheelbase": 977, "forkRake": 45},
+    {"label": "54", "stack": 541, "reach": 386, "headAngle": 73, "seatAngle": 73.7, "headTube": 131, "seatTube": 496, "topTube": 543, "chainstay": 410, "bbDrop": 70, "wheelbase": 981, "forkRake": 45},
+    {"label": "56", "stack": 563, "reach": 391, "headAngle": 73.5, "seatAngle": 73.3, "headTube": 151, "seatTube": 525, "topTube": 559, "chainstay": 410, "bbDrop": 70, "wheelbase": 983, "forkRake": 40},
+    {"label": "58", "stack": 581, "reach": 396, "headAngle": 73.8, "seatAngle": 73, "headTube": 171, "seatTube": 553, "topTube": 574, "chainstay": 411, "bbDrop": 68, "wheelbase": 992, "forkRake": 40},
+    {"label": "62", "stack": 620, "reach": 403, "headAngle": 73.9, "seatAngle": 72.5, "headTube": 211, "seatTube": 593, "topTube": 598, "chainstay": 412, "bbDrop": 68, "wheelbase": 1010, "forkRake": 40}
+  ]
+}

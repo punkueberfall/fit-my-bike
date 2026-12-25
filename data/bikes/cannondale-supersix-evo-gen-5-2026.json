@@ -1,0 +1,18 @@
+{
+  "brand": "Cannondale",
+  "model": "SuperSix EVO Gen 5",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.cannondale.com/de-de/bikes/road/race/supersix-evo/supersix-evo-5",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "44", "stack": 495, "reach": 373, "headAngle": 70.9, "seatAngle": 74.5, "headTube": 89, "seatTube": 400, "topTube": 510, "chainstay": 410, "bbDrop": 74, "wheelbase": 980, "forkLength": 376, "forkRake": 55},
+    {"label": "48", "stack": 508, "reach": 376, "headAngle": 71.2, "seatAngle": 74, "headTube": 101, "seatTube": 429, "topTube": 522, "chainstay": 410, "bbDrop": 74, "wheelbase": 985, "forkLength": 376, "forkRake": 55},
+    {"label": "50", "stack": 520, "reach": 379, "headAngle": 71.2, "seatAngle": 74, "headTube": 114, "seatTube": 448, "topTube": 529, "chainstay": 410, "bbDrop": 74, "wheelbase": 993, "forkLength": 376, "forkRake": 55},
+    {"label": "52", "stack": 532, "reach": 383, "headAngle": 71.2, "seatAngle": 74, "headTube": 130, "seatTube": 467, "topTube": 536, "chainstay": 410, "bbDrop": 72, "wheelbase": 1002, "forkLength": 376, "forkRake": 55},
+    {"label": "54", "stack": 545, "reach": 387, "headAngle": 71.2, "seatAngle": 74, "headTube": 143, "seatTube": 490, "topTube": 544, "chainstay": 410, "bbDrop": 72, "wheelbase": 1010, "forkLength": 376, "forkRake": 55},
+    {"label": "56", "stack": 565, "reach": 393, "headAngle": 73, "seatAngle": 73.5, "headTube": 154, "seatTube": 510, "topTube": 560, "chainstay": 410, "bbDrop": 72, "wheelbase": 995, "forkLength": 376, "forkRake": 45},
+    {"label": "58", "stack": 585, "reach": 398, "headAngle": 73, "seatAngle": 73, "headTube": 178, "seatTube": 532, "topTube": 577, "chainstay": 410, "bbDrop": 69, "wheelbase": 1007, "forkLength": 376, "forkRake": 45},
+    {"label": "61", "stack": 615, "reach": 406, "headAngle": 73, "seatAngle": 72.5, "headTube": 209, "seatTube": 570, "topTube": 600, "chainstay": 410, "bbDrop": 69, "wheelbase": 1024, "forkLength": 376, "forkRake": 45}
+  ]
+}

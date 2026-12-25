@@ -1,0 +1,17 @@
+{
+  "brand": "Specialized",
+  "model": "Tarmac SL9",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.specialized.com/us/en/tarmac-sl9-expert-shimano-ultegra-di2/p/4293531",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "44", "stack": 501, "reach": 366, "headAngle": 70.5, "seatAngle": 75.5, "headTube": 99, "seatTube": 433, "topTube": 496, "chainstay": 410, "bbDrop": 74, "wheelbase": 970, "forkLength": 370, "forkRake": 47, "stem": 80, "barWidth": 380, "crank": 165},
+    {"label": "49", "stack": 514, "reach": 375, "headAngle": 71.75, "seatAngle": 75.5, "headTube": 109, "seatTube": 445, "topTube": 509, "chainstay": 410, "bbDrop": 74, "wheelbase": 973, "forkLength": 370, "forkRake": 47, "stem": 80, "barWidth": 380, "crank": 165},
+    {"label": "52", "stack": 527, "reach": 380, "headAngle": 72.5, "seatAngle": 74, "headTube": 120, "seatTube": 456, "topTube": 531, "chainstay": 410, "bbDrop": 74, "wheelbase": 975, "forkLength": 370, "forkRake": 47, "stem": 90, "barWidth": 380, "crank": 165},
+    {"label": "54", "stack": 544, "reach": 384, "headAngle": 72.5, "seatAngle": 74, "headTube": 140, "seatTube": 473, "topTube": 540, "chainstay": 410, "bbDrop": 72, "wheelbase": 986, "forkLength": 370, "forkRake": 47, "stem": 100, "barWidth": 380, "crank": 170},
+    {"label": "56", "stack": 565, "reach": 395, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 157, "seatTube": 494, "topTube": 563, "chainstay": 410, "bbDrop": 72, "wheelbase": 991, "forkLength": 370, "forkRake": 44, "stem": 100, "barWidth": 400, "crank": 170},
+    {"label": "58", "stack": 591, "reach": 402, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 184, "seatTube": 515, "topTube": 577, "chainstay": 410, "bbDrop": 72, "wheelbase": 1006, "forkLength": 370, "forkRake": 44, "stem": 110, "barWidth": 420, "crank": 172.5},
+    {"label": "61", "stack": 612, "reach": 408, "headAngle": 74, "seatAngle": 73, "headTube": 204, "seatTube": 545, "topTube": 595, "chainstay": 410, "bbDrop": 72, "wheelbase": 1013, "forkLength": 370, "forkRake": 44, "stem": 110, "barWidth": 420, "crank": 172.5}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Cannondale",
+  "model": "Topstone CAAD",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.cannondale.com/de-de/bikes/road/gravel/topstone-caad/topstone-caad-2-cues-1x",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "47", "stack": 535, "reach": 365, "headAngle": 69.9, "seatAngle": 73.1, "headTube": 87, "seatTube": 410, "topTube": 527, "chainstay": 435, "bbDrop": 79, "wheelbase": 1018, "forkRake": 55},
+    {"label": "51", "stack": 560, "reach": 373, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 110, "seatTube": 446, "topTube": 543, "chainstay": 435, "bbDrop": 79, "wheelbase": 1028, "forkRake": 55},
+    {"label": "54", "stack": 579, "reach": 378, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 133, "seatTube": 482, "topTube": 554, "chainstay": 435, "bbDrop": 76, "wheelbase": 1041, "forkRake": 55},
+    {"label": "56", "stack": 597, "reach": 383, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 152, "seatTube": 518, "topTube": 564, "chainstay": 435, "bbDrop": 76, "wheelbase": 1052, "forkRake": 55},
+    {"label": "58", "stack": 615, "reach": 389, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 174, "seatTube": 554, "topTube": 576, "chainstay": 435, "bbDrop": 74, "wheelbase": 1066, "forkRake": 55},
+    {"label": "61", "stack": 645, "reach": 397, "headAngle": 70.7, "seatAngle": 73.1, "headTube": 206, "seatTube": 590, "topTube": 593, "chainstay": 435, "bbDrop": 74, "wheelbase": 1084, "forkRake": 55}
+  ]
+}

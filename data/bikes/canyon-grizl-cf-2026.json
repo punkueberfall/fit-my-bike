@@ -1,0 +1,17 @@
+{
+  "brand": "Canyon",
+  "model": "Grizl CF",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4552&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "2XS", "stack": 550, "reach": 369, "headAngle": 68.8, "seatAngle": 73.5, "headTube": 120, "seatTube": 432, "topTube": 532, "chainstay": 440, "bbDrop": 66, "wheelbase": 1047},
+    {"label": "XS", "stack": 559, "reach": 380, "headAngle": 69.5, "seatAngle": 73.5, "headTube": 126, "seatTube": 462, "topTube": 545, "chainstay": 440, "bbDrop": 75, "wheelbase": 1054},
+    {"label": "S", "stack": 578, "reach": 388, "headAngle": 70.5, "seatAngle": 73.5, "headTube": 141, "seatTube": 492, "topTube": 559, "chainstay": 440, "bbDrop": 75, "wheelbase": 1059},
+    {"label": "M", "stack": 596, "reach": 404, "headAngle": 71, "seatAngle": 73.5, "headTube": 158, "seatTube": 522, "topTube": 581, "chainstay": 440, "bbDrop": 75, "wheelbase": 1076},
+    {"label": "L", "stack": 619, "reach": 420, "headAngle": 71, "seatAngle": 73.5, "headTube": 183, "seatTube": 552, "topTube": 603, "chainstay": 440, "bbDrop": 75, "wheelbase": 1100},
+    {"label": "XL", "stack": 638, "reach": 429, "headAngle": 71, "seatAngle": 73.5, "headTube": 203, "seatTube": 582, "topTube": 618, "chainstay": 440, "bbDrop": 75, "wheelbase": 1115},
+    {"label": "2XL", "stack": 660, "reach": 448, "headAngle": 71, "seatAngle": 73.5, "headTube": 226, "seatTube": 612, "topTube": 643, "chainstay": 440, "bbDrop": 75, "wheelbase": 1142}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Specialized",
+  "model": "Crux 5",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.specialized.com/us/en/crux-5-expert-sram-force-xplr/p/4294830",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "49", "stack": 530, "reach": 375, "headAngle": 70.5, "seatAngle": 75.5, "headTube": 95, "seatTube": 445, "topTube": 512, "chainstay": 425, "bbDrop": 80, "wheelbase": 1008, "forkLength": 401, "forkRake": 51, "stem": 70, "barWidth": 380, "crank": 165},
+    {"label": "52", "stack": 547, "reach": 382, "headAngle": 70.75, "seatAngle": 74.5, "headTube": 110, "seatTube": 456, "topTube": 534, "chainstay": 425, "bbDrop": 80, "wheelbase": 1016, "forkLength": 401, "forkRake": 51, "stem": 80, "barWidth": 380, "crank": 165},
+    {"label": "54", "stack": 560, "reach": 388, "headAngle": 71, "seatAngle": 74.5, "headTube": 125, "seatTube": 473, "topTube": 543, "chainstay": 425, "bbDrop": 78, "wheelbase": 1026, "forkLength": 401, "forkRake": 51, "stem": 90, "barWidth": 400, "crank": 170},
+    {"label": "56", "stack": 578, "reach": 400, "headAngle": 71.5, "seatAngle": 74, "headTube": 142, "seatTube": 497, "topTube": 566, "chainstay": 425, "bbDrop": 78, "wheelbase": 1039, "forkLength": 401, "forkRake": 51, "stem": 100, "barWidth": 400, "crank": 170},
+    {"label": "58", "stack": 598, "reach": 412, "headAngle": 71.5, "seatAngle": 74, "headTube": 163, "seatTube": 515, "topTube": 583, "chainstay": 425, "bbDrop": 78, "wheelbase": 1057, "forkLength": 401, "forkRake": 51, "stem": 100, "barWidth": 420, "crank": 172.5},
+    {"label": "61", "stack": 621, "reach": 425, "headAngle": 71.5, "seatAngle": 74, "headTube": 188, "seatTube": 545, "topTube": 603, "chainstay": 425, "bbDrop": 78, "wheelbase": 1078, "forkLength": 401, "forkRake": 51, "stem": 100, "barWidth": 420, "crank": 172.5}
+  ]
+}

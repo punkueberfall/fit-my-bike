@@ -1,0 +1,17 @@
+{
+  "brand": "Cannondale",
+  "model": "Synapse Carbon",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.cannondale.com/de-de/bikes/road/endurance/synapse-carbon/synapse-carbon-4-smu",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "44", "stack": 510, "reach": 366, "headAngle": 69.8, "seatAngle": 73, "headTube": 91, "seatTube": 407, "topTube": 522, "chainstay": 425, "bbDrop": 75, "wheelbase": 1003, "forkLength": 393, "forkRake": 55},
+    {"label": "48", "stack": 530, "reach": 371, "headAngle": 70.9, "seatAngle": 73, "headTube": 108, "seatTube": 407, "topTube": 533, "chainstay": 425, "bbDrop": 75, "wheelbase": 1005, "forkLength": 393, "forkRake": 55},
+    {"label": "51", "stack": 550, "reach": 376, "headAngle": 71.3, "seatAngle": 73, "headTube": 127, "seatTube": 443, "topTube": 544, "chainstay": 425, "bbDrop": 75, "wheelbase": 1013, "forkLength": 393, "forkRake": 55},
+    {"label": "54", "stack": 570, "reach": 381, "headAngle": 71.3, "seatAngle": 73, "headTube": 150, "seatTube": 480, "topTube": 555, "chainstay": 425, "bbDrop": 73, "wheelbase": 1026, "forkLength": 393, "forkRake": 55},
+    {"label": "56", "stack": 590, "reach": 387, "headAngle": 71.3, "seatAngle": 73, "headTube": 171, "seatTube": 520, "topTube": 567, "chainstay": 430, "bbDrop": 73, "wheelbase": 1044, "forkLength": 393, "forkRake": 55},
+    {"label": "58", "stack": 610, "reach": 393, "headAngle": 71.3, "seatAngle": 73, "headTube": 196, "seatTube": 550, "topTube": 580, "chainstay": 430, "bbDrop": 70, "wheelbase": 1058, "forkLength": 393, "forkRake": 55},
+    {"label": "61", "stack": 640, "reach": 402, "headAngle": 71.3, "seatAngle": 73, "headTube": 227, "seatTube": 590, "topTube": 598, "chainstay": 430, "bbDrop": 70, "wheelbase": 1077, "forkLength": 393, "forkRake": 55}
+  ]
+}

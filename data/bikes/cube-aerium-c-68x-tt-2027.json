@@ -1,0 +1,14 @@
+{
+  "brand": "Cube",
+  "model": "Aerium C:68X TT",
+  "year": 2027,
+  "type": "tri",
+  "source": "https://www.cube.eu/cube-aerium-c-68x-tt-frameset-carbon-n-prism/131110",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 487, "reach": 396, "headAngle": 72, "seatAngle": 78, "headTube": 74, "seatTube": 535, "topTube": 499, "chainstay": 408, "wheelbase": 977},
+    {"label": "S", "stack": 498, "reach": 405, "headAngle": 72, "seatAngle": 78, "headTube": 85, "seatTube": 545, "topTube": 511, "chainstay": 408, "wheelbase": 990},
+    {"label": "M", "stack": 518, "reach": 421, "headAngle": 72, "seatAngle": 78, "headTube": 106, "seatTube": 566, "topTube": 531, "chainstay": 408, "wheelbase": 1013},
+    {"label": "L", "stack": 540, "reach": 442, "headAngle": 72, "seatAngle": 78, "headTube": 129, "seatTube": 588, "topTube": 557, "chainstay": 408, "wheelbase": 1041}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Cube",
+  "model": "Nuroad ONE",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.cube.eu/cube-nuroad-one-wood-n-grey/1135100",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XXS", "stack": 492, "reach": 375, "headAngle": 69, "seatAngle": 75.7, "headTube": 100, "seatTube": 430, "topTube": 500, "chainstay": 421, "wheelbase": 1005},
+    {"label": "XS", "stack": 537, "reach": 382, "headAngle": 69, "seatAngle": 75.7, "headTube": 120, "seatTube": 470, "topTube": 519, "chainstay": 440, "wheelbase": 1045},
+    {"label": "S", "stack": 564, "reach": 383, "headAngle": 70, "seatAngle": 74.7, "headTube": 145, "seatTube": 500, "topTube": 537, "chainstay": 440, "wheelbase": 1045},
+    {"label": "M", "stack": 598, "reach": 387, "headAngle": 71, "seatAngle": 73.9, "headTube": 177, "seatTube": 530, "topTube": 560, "chainstay": 440, "wheelbase": 1052},
+    {"label": "L", "stack": 619, "reach": 386, "headAngle": 71.5, "seatAngle": 73, "headTube": 197, "seatTube": 550, "topTube": 575, "chainstay": 442, "wheelbase": 1054},
+    {"label": "XL", "stack": 643, "reach": 396, "headAngle": 72, "seatAngle": 73, "headTube": 220, "seatTube": 580, "topTube": 592, "chainstay": 442, "wheelbase": 1066}
+  ]
+}

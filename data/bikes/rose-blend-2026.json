@@ -1,0 +1,17 @@
+{
+  "brand": "Rose",
+  "model": "Blend",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.rosebikes.com/document/ROSE_BLEND_Frame_Details_V202604.pdf",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XXS", "stack": 532, "reach": 360, "headAngle": 69.5, "seatAngle": 75, "headTube": 105, "seatTube": 425, "topTube": 502, "chainstay": 435, "bbDrop": 75, "wheelbase": 1008.9, "forkLength": 402, "forkRake": 47},
+    {"label": "XS", "stack": 552, "reach": 365, "headAngle": 70, "seatAngle": 74.5, "headTube": 125, "seatTube": 460, "topTube": 518, "chainstay": 435, "bbDrop": 75, "wheelbase": 1017, "forkLength": 402, "forkRake": 47},
+    {"label": "S", "stack": 577, "reach": 373, "headAngle": 71, "seatAngle": 74, "headTube": 150, "seatTube": 490, "topTube": 538, "chainstay": 435, "bbDrop": 72, "wheelbase": 1025.1, "forkLength": 402, "forkRake": 47},
+    {"label": "M", "stack": 598, "reach": 381, "headAngle": 71.5, "seatAngle": 73.5, "headTube": 170, "seatTube": 520, "topTube": 558, "chainstay": 435, "bbDrop": 72, "wheelbase": 1035.4, "forkLength": 402, "forkRake": 47},
+    {"label": "L", "stack": 613, "reach": 394, "headAngle": 71.5, "seatAngle": 73.5, "headTube": 186, "seatTube": 550, "topTube": 575, "chainstay": 435, "bbDrop": 72, "wheelbase": 1053, "forkLength": 402, "forkRake": 47},
+    {"label": "XL", "stack": 629, "reach": 403, "headAngle": 71.5, "seatAngle": 73, "headTube": 205, "seatTube": 580, "topTube": 595, "chainstay": 435, "bbDrop": 70, "wheelbase": 1068.6, "forkLength": 402, "forkRake": 47},
+    {"label": "XXL", "stack": 640, "reach": 411, "headAngle": 72, "seatAngle": 73, "headTube": 215, "seatTube": 600, "topTube": 607, "chainstay": 435, "bbDrop": 70, "wheelbase": 1075.3, "forkLength": 402, "forkRake": 47}
+  ]
+}

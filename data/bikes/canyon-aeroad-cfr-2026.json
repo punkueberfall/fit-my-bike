@@ -1,0 +1,17 @@
+{
+  "brand": "Canyon",
+  "model": "Aeroad CFR",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4478&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "2XS", "stack": 498, "reach": 372, "headAngle": 70, "seatAngle": 73.5, "headTube": 88, "seatTube": 432, "topTube": 512, "chainstay": 410, "bbDrop": 70, "wheelbase": 975},
+    {"label": "XS", "stack": 520, "reach": 378, "headAngle": 71.2, "seatAngle": 73.5, "headTube": 107, "seatTube": 462, "topTube": 528, "chainstay": 410, "bbDrop": 70, "wheelbase": 979},
+    {"label": "S", "stack": 539, "reach": 390, "headAngle": 72.8, "seatAngle": 73.5, "headTube": 121, "seatTube": 492, "topTube": 549, "chainstay": 410, "bbDrop": 70, "wheelbase": 982},
+    {"label": "M", "stack": 560, "reach": 393, "headAngle": 73.25, "seatAngle": 73.5, "headTube": 142, "seatTube": 522, "topTube": 559, "chainstay": 410, "bbDrop": 70, "wheelbase": 988},
+    {"label": "L", "stack": 580, "reach": 401, "headAngle": 73.3, "seatAngle": 73.5, "headTube": 162, "seatTube": 552, "topTube": 572, "chainstay": 413, "bbDrop": 70, "wheelbase": 1003},
+    {"label": "XL", "stack": 606, "reach": 419, "headAngle": 73.5, "seatAngle": 73.5, "headTube": 188, "seatTube": 582, "topTube": 598, "chainstay": 415, "bbDrop": 70, "wheelbase": 1029},
+    {"label": "2XL", "stack": 624, "reach": 429, "headAngle": 73.8, "seatAngle": 73.5, "headTube": 206, "seatTube": 612, "topTube": 613, "chainstay": 415, "bbDrop": 70, "wheelbase": 1042}
+  ]
+}

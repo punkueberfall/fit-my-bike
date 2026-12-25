@@ -1,0 +1,15 @@
+{
+  "brand": "Cube",
+  "model": "Nuroad C:62",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.cube.eu/cube-nuroad-c-62-ex-surfblue-n-black/1136300",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 520, "reach": 388, "headAngle": 69, "seatAngle": 75.5, "headTube": 102, "seatTube": 430, "topTube": 522, "chainstay": 440, "wheelbase": 1043},
+    {"label": "S", "stack": 544, "reach": 388, "headAngle": 70, "seatAngle": 74.7, "headTube": 124, "seatTube": 460, "topTube": 537, "chainstay": 440, "wheelbase": 1044},
+    {"label": "M", "stack": 579, "reach": 393, "headAngle": 71.5, "seatAngle": 73.9, "headTube": 155, "seatTube": 490, "topTube": 560, "chainstay": 440, "wheelbase": 1046},
+    {"label": "L", "stack": 599, "reach": 392, "headAngle": 72, "seatAngle": 73, "headTube": 174, "seatTube": 510, "topTube": 575, "chainstay": 442, "wheelbase": 1048},
+    {"label": "XL", "stack": 623, "reach": 402, "headAngle": 72.5, "seatAngle": 73, "headTube": 197, "seatTube": 540, "topTube": 592, "chainstay": 442, "wheelbase": 1060}
+  ]
+}

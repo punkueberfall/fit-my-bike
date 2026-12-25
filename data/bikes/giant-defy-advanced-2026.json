@@ -1,0 +1,16 @@
+{
+  "brand": "Giant",
+  "model": "Defy Advanced",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.giant-bicycles.com/us/defy-advanced-2",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 527, "reach": 369, "headAngle": 70.5, "seatAngle": 74.5, "headTube": 125, "seatTube": 410, "topTube": 515, "chainstay": 420, "bbDrop": 75, "wheelbase": 995, "forkRake": 50, "stem": 80, "barWidth": 410, "crank": 165},
+    {"label": "S", "stack": 541, "reach": 375, "headAngle": 71.8, "seatAngle": 74, "headTube": 135, "seatTube": 445, "topTube": 530, "chainstay": 420, "bbDrop": 75, "wheelbase": 994, "forkRake": 50, "stem": 90, "barWidth": 410, "crank": 165},
+    {"label": "M", "stack": 558, "reach": 380, "headAngle": 72.5, "seatAngle": 73.5, "headTube": 150, "seatTube": 480, "topTube": 545, "chainstay": 420, "bbDrop": 75, "wheelbase": 998, "forkRake": 50, "stem": 100, "barWidth": 430, "crank": 170},
+    {"label": "ML", "stack": 577, "reach": 384, "headAngle": 72.5, "seatAngle": 73, "headTube": 175, "seatTube": 515, "topTube": 560, "chainstay": 420, "bbDrop": 70, "wheelbase": 1010, "forkRake": 50, "stem": 100, "barWidth": 430, "crank": 170},
+    {"label": "L", "stack": 596, "reach": 393, "headAngle": 72.5, "seatAngle": 73, "headTube": 195, "seatTube": 535, "topTube": 575, "chainstay": 420, "bbDrop": 70, "wheelbase": 1025, "forkRake": 50, "stem": 110, "barWidth": 450, "crank": 172.5},
+    {"label": "XL", "stack": 615, "reach": 402, "headAngle": 72.5, "seatAngle": 73, "headTube": 215, "seatTube": 565, "topTube": 595, "chainstay": 420, "bbDrop": 70, "wheelbase": 1040, "forkRake": 50, "stem": 110, "barWidth": 450, "crank": 172.5}
+  ]
+}

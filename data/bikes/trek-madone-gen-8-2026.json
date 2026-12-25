@@ -1,0 +1,16 @@
+{
+  "brand": "Trek",
+  "model": "Madone Gen 8",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/madone/madone-sl/madone-sl-6-gen-8/a/46219/",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "XS", "stack": 507, "reach": 370, "headAngle": 71.6, "seatAngle": 73.8, "headTube": 100, "seatTube": 404, "topTube": 517, "chainstay": 410, "bbDrop": 72, "wheelbase": 971, "forkRake": 50},
+    {"label": "S", "stack": 530, "reach": 378, "headAngle": 72.2, "seatAngle": 73.8, "headTube": 121, "seatTube": 440, "topTube": 532, "chainstay": 410, "bbDrop": 72, "wheelbase": 976, "forkRake": 45},
+    {"label": "M", "stack": 546, "reach": 384, "headAngle": 72.9, "seatAngle": 73.6, "headTube": 136, "seatTube": 476, "topTube": 545, "chainstay": 410, "bbDrop": 70, "wheelbase": 981, "forkRake": 45},
+    {"label": "ML", "stack": 562, "reach": 389, "headAngle": 73.5, "seatAngle": 73.4, "headTube": 150, "seatTube": 512, "topTube": 557, "chainstay": 410, "bbDrop": 70, "wheelbase": 980, "forkRake": 40},
+    {"label": "L", "stack": 582, "reach": 394, "headAngle": 73.8, "seatAngle": 73.4, "headTube": 172, "seatTube": 548, "topTube": 568, "chainstay": 411, "bbDrop": 68, "wheelbase": 990, "forkRake": 40},
+    {"label": "XL", "stack": 610, "reach": 402, "headAngle": 73.9, "seatAngle": 73.4, "headTube": 201, "seatTube": 609, "topTube": 584, "chainstay": 412, "bbDrop": 68, "wheelbase": 1007, "forkRake": 40}
+  ]
+}

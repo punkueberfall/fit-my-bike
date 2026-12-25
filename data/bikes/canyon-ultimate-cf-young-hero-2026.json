@@ -1,0 +1,12 @@
+{
+  "brand": "Canyon",
+  "model": "Ultimate CF Young Hero",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.canyon.com/en-de/productpdf/geometry/?pid=4284&isComplexCustomization=false",
+  "retrieved": "2026-12-25",
+  "sizes": [
+    {"label": "3XS", "stack": 483, "reach": 358, "headAngle": 70.2, "seatAngle": 73.9, "headTube": 104, "seatTube": 390, "topTube": 497, "chainstay": 405, "bbDrop": 60, "wheelbase": 958},
+    {"label": "2XS", "stack": 498, "reach": 372, "headAngle": 71.5, "seatAngle": 73.9, "headTube": 115, "seatTube": 420, "topTube": 516, "chainstay": 405, "bbDrop": 60, "wheelbase": 965}
+  ]
+}
