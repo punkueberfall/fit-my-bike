@@ -16,7 +16,7 @@ const PROBLEMS: Record<VideoProblem | 'unreadable', Text> = {
   unreadable: { de: 'Der Browser kann dieses Video nicht öffnen. MP4 (H.264) funktioniert überall.', en: 'The browser cannot open this video. MP4 (H.264) works everywhere.' },
 }
 
-export function VideoStep({ s, d, set }: { s: State; d: Derived; set: SetState }) {
+export function VideoStep({ s, d, set, stop }: { s: State; d: Derived; set: SetState; stop: AbortSignal }) {
   const tr = useTr()
   const views: [View, string, string][] = [
     ['side', tr('Von der Seite', 'From the side'), tr('Das wichtigste Video. Kamera genau im rechten Winkel zum Rad, Höhe zwischen Knie und Hüfte, etwa 4 m entfernt, Rad in der Bildmitte.', 'The most important clip. Camera exactly square to the bike, between knee and hip height, about 4 m away, bike in the middle.')],
@@ -32,12 +32,12 @@ export function VideoStep({ s, d, set }: { s: State; d: Derived; set: SetState }
         <li>{tr('Hände an den Bremsgriffen, beim Triathlonrad auf dem Auflieger.', 'Hands on the brake hoods, or on the aero bars on a triathlon bike.')}</li>
       </ul>
       {!d.ready && <p className="error">{tr('Bitte zuerst in Schritt 1 Größe und Schrittlänge eingeben. Daraus entsteht der Maßstab.', 'Please enter height and inseam in step 1 first. They set the scale.')}</p>}
-      {views.map(([view, name, how]) => <Clip key={view} view={view} name={name} how={how} s={s} d={d} set={set} />)}
+      {views.map(([view, name, how]) => <Clip key={view} view={view} name={name} how={how} s={s} d={d} set={set} stop={stop} />)}
     </>
   )
 }
 
-function Clip({ view, name, how, s, d, set }: { view: View; name: string; how: string; s: State; d: Derived; set: SetState }) {
+function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; how: string; s: State; d: Derived; set: SetState; stop: AbortSignal }) {
   const tr = useTr()
   const canvas = useRef<HTMLCanvasElement>(null)
   const abort = useRef<AbortController>(null)
@@ -66,10 +66,12 @@ function Clip({ view, name, how, s, d, set }: { view: View; name: string; how: s
   async function run(file: File) {
     const control = new AbortController()
     abort.current = control
+    stop.addEventListener('abort', () => control.abort(), { once: true })
     setProblem(null); setProgress(0)
     if (canvas.current) canvas.current.width = 0
     try {
       const frames = await trackVideo(file, { start: 0, signal: control.signal, onProgress: (p, v, f) => { setProgress(p); draw(v, f) } })
+      control.signal.throwIfAborted()
       const result = view === 'side' ? analyseSide(frames, d.setup.crank) : analyseFrontal(frames, d.rider.body.height)
       if ('problem' in result) { setProblem(PROBLEMS[result.problem]); set((now) => ({ video: { ...now.video, [view]: undefined } })) }
       else set((now) => ({ video: { ...now.video, [view]: result } }))
