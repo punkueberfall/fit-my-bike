@@ -13,7 +13,7 @@ const sizes: FrameSize[] = [
   { label: 'XL', stack: 625, reach: 402, headAngle: 73.5, seatAngle: 72.8, headTube: 205 },
 ]
 const M = sizes[1]
-const rider: Rider = { discipline: 'road', goal: 'comfort', body: { height: 1740, inseam: 820 }, shoulderWidth: 410, hamstrings: 'normal', hips: 'free', ankles: 'free', pains: [], redFlag: false }
+const rider: Rider = { discipline: 'road', goal: 'comfort', body: { height: 1740, inseam: 820 }, shoulderWidth: 410, hamstrings: 'normal', hips: 'free', pains: [], redFlag: false }
 const all = { saddle: true, setback: true, cockpit: true }
 const none = { saddle: false, setback: false, cockpit: false }
 const m = (value: number) => ({ value, low: value - 1, high: value + 1 })

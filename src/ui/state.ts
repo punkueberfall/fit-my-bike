@@ -16,7 +16,7 @@ export interface State {
 export type SetState = (p: Partial<State> | ((now: State) => Partial<State>)) => void
 
 export const EMPTY: State = {
-  rider: { discipline: 'road', goal: 'comfort', hamstrings: 'normal', hips: 'free', ankles: 'free', pains: [], redFlag: false },
+  rider: { discipline: 'road', goal: 'comfort', hamstrings: 'normal', hips: 'free', pains: [], redFlag: false },
   frame: null, bike: null, setup: {}, video: {},
 }
 

@@ -12,7 +12,7 @@ evidence is, and which source it comes from. Where research has no answer, the a
 
 | | Simple | With video |
 |---|---|---|
-| You provide | Height, inseam, three mobility checks, any pain | Also 15 to 20 seconds of pedalling from the side, front and rear |
+| You provide | Height, inseam, two mobility checks, any pain | Also 15 to 20 seconds of pedalling from the side, front and rear |
 | The app does | Predicts your joint angles with a body model | Measures your joint angles with pose AI |
 | Time | About 5 minutes | About 20 minutes with filming |
 

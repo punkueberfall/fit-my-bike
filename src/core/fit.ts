@@ -18,7 +18,6 @@ export interface Rider {
   shoulderWidth?: number
   hamstrings: 'low' | 'normal' | 'high'
   hips: 'restricted' | 'free'
-  ankles: 'restricted' | 'free'
   pains: Pain[]
   redFlag: boolean
 }

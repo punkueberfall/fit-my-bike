@@ -31,7 +31,7 @@ export function RiderStep({ rider: r, set }: { rider: RiderForm; set: (p: Partia
       </div>
       {odd && <p className="error">{tr('Schrittlänge und Körpergröße passen nicht zusammen. Bitte nachmessen.', 'Inseam and height do not match. Please measure again.')}</p>}
 
-      <h3>{tr('Beweglichkeit in drei Checks', 'Mobility in three checks')}</h3>
+      <h3>{tr('Beweglichkeit in zwei Checks', 'Mobility in two checks')}</h3>
       <p className="hint">{tr('Grobe Einordnung reicht. Die Tests entscheiden, ob du eher aufrecht oder tief startest. Millimeter leiten wir daraus nicht ab, weil das wissenschaftlich nicht haltbar wäre.', 'A rough answer is enough. The checks decide whether you start more upright or lower. We never turn them into millimetres, because science does not support that.')}</p>
       <Choice label={tr('Gestrecktes Bein heben', 'Straight leg raise')} value={r.hamstrings} onChange={(hamstrings) => set({ hamstrings })}
         hint={tr('Auf den Rücken legen, ein Bein gestreckt anheben lassen, bis es spannt. Das andere bleibt liegen.', 'Lie on your back and let someone lift one straight leg until it pulls. The other leg stays down.')}
@@ -39,9 +39,6 @@ export function RiderStep({ rider: r, set }: { rider: RiderForm; set: (p: Partia
       <Choice label={tr('Knie zur Brust', 'Knee to chest')} value={r.hips} onChange={(hips) => set({ hips })}
         hint={tr('Auf dem Rücken ein Knie mit beiden Händen zur Brust ziehen.', 'On your back, pull one knee to your chest with both hands.')}
         options={[['free', tr('Geht frei', 'Moves freely')], ['restricted', tr('Klemmt oder zwickt vorn', 'Blocks or pinches in front')]]} />
-      <Choice label={tr('Knie zur Wand', 'Knee to wall')} value={r.ankles} onChange={(ankles) => set({ ankles })}
-        hint={tr('Fuß 10 cm vor die Wand stellen, das Knie zur Wand bringen, die Ferse bleibt am Boden.', 'Put your foot 10 cm from a wall and touch it with your knee while the heel stays down.')}
-        options={[['free', tr('Klappt', 'Works')], ['restricted', tr('Ferse hebt ab', 'Heel lifts')]]} />
 
       <fieldset className="choice">
         <legend>{tr('Tut beim Fahren etwas weh?', 'Does anything hurt when you ride?')}</legend>
