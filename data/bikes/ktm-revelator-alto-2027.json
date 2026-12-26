@@ -1,0 +1,15 @@
+{
+  "brand": "KTM",
+  "model": "Revelator Alto",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.ktm-bikes.at/bikes/detail/mx1270440115-revelator-alto-exonic-axs-pm-m-55-mx1270440115revelator-alto-exoniccarbon-crystal-red-white-2x12-sram-red-axs-pm-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "seatTube": 440, "topTube": 510, "seatAngle": 74, "headAngle": 71.5, "headTube": 115, "chainstay": 410, "wheelbase": 960, "stack": 519, "reach": 361, "bbDrop": 72},
+    {"label": "S", "seatTube": 470, "topTube": 530, "seatAngle": 74, "headAngle": 72, "headTube": 130, "chainstay": 410, "wheelbase": 976, "stack": 535, "reach": 377, "bbDrop": 72},
+    {"label": "M", "seatTube": 500, "topTube": 550, "seatAngle": 73.5, "headAngle": 72, "headTube": 145, "chainstay": 410, "wheelbase": 991, "stack": 550, "reach": 387, "bbDrop": 72},
+    {"label": "L", "seatTube": 520, "topTube": 563, "seatAngle": 73, "headAngle": 72.5, "headTube": 155, "chainstay": 410, "wheelbase": 995, "stack": 559, "reach": 392, "bbDrop": 70},
+    {"label": "XL", "seatTube": 540, "topTube": 576, "seatAngle": 72.5, "headAngle": 72.5, "headTube": 170, "chainstay": 410, "wheelbase": 1004, "stack": 571, "reach": 396, "bbDrop": 68}
+  ]
+}

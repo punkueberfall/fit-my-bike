@@ -1,0 +1,21 @@
+{
+  "brand": "Pinarello",
+  "model": "Dogma F",
+  "year": 2026,
+  "type": "road",
+  "source": "https://pinarello.com/global/en/bikes/road/competition/new-dogma-f/new-dogma-f-dura-ace-di2",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"seatTube": 425, "label": "430", "topTube": 500, "seatAngle": 74.4, "headAngle": 69.5, "chainstay": 407, "headTube": 102, "bbDrop": 67, "forkRake": 47, "forkLength": 373, "reach": 351.5, "stack": 502},
+    {"seatTube": 450, "label": "465", "topTube": 515, "seatAngle": 74.4, "headAngle": 70.5, "chainstay": 407, "headTube": 109, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 365.4, "stack": 517.3},
+    {"seatTube": 465, "label": "500", "topTube": 525, "seatAngle": 74, "headAngle": 71.4, "chainstay": 407, "headTube": 114, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 372.2, "stack": 525.2},
+    {"seatTube": 485, "label": "515", "topTube": 535, "seatAngle": 73.7, "headAngle": 72, "chainstay": 407, "headTube": 119, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 378.2, "stack": 532.1},
+    {"seatTube": 500, "label": "530", "topTube": 545, "seatAngle": 73.7, "headAngle": 72.5, "chainstay": 407, "headTube": 128, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 383.3, "stack": 542.4},
+    {"seatTube": 510, "label": "540", "topTube": 550, "seatAngle": 73.4, "headAngle": 72.8, "chainstay": 408, "headTube": 136, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 385.3, "stack": 551},
+    {"seatTube": 520, "label": "550", "topTube": 557, "seatAngle": 73.4, "headAngle": 72.8, "chainstay": 408, "headTube": 147, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 389.2, "stack": 561.5},
+    {"seatTube": 525, "label": "560", "topTube": 565, "seatAngle": 73, "headAngle": 73.2, "chainstay": 409, "headTube": 154.5, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 390.8, "stack": 570.1},
+    {"seatTube": 540, "label": "575", "topTube": 575, "seatAngle": 73, "headAngle": 73.7, "chainstay": 409, "headTube": 168, "bbDrop": 72, "forkRake": 47, "forkLength": 373, "reach": 396.7, "stack": 584.8},
+    {"seatTube": 560, "label": "595", "topTube": 587, "seatAngle": 72.4, "headAngle": 73.4, "chainstay": 409, "headTube": 204, "bbDrop": 67, "forkRake": 47, "forkLength": 373, "reach": 393.4, "stack": 613.2},
+    {"seatTube": 600, "label": "620", "topTube": 620, "seatAngle": 72, "headAngle": 73.4, "chainstay": 411, "headTube": 244, "bbDrop": 67, "forkRake": 47, "forkLength": 373, "reach": 410, "stack": 651.6}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Wilier",
+  "model": "Granturismo SLR",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.wilier.com/en/bikes/road/granturismo-slr",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "topTube": 517, "seatTube": 450, "seatAngle": 74.5, "chainstay": 409, "headTube": 117, "headAngle": 71, "reach": 369, "stack": 527, "wheelbase": 977},
+    {"label": "S", "topTube": 532, "seatTube": 480, "seatAngle": 74, "chainstay": 409, "headTube": 136, "headAngle": 71.5, "reach": 374, "stack": 546, "wheelbase": 985},
+    {"label": "M", "topTube": 547, "seatTube": 500, "seatAngle": 73.5, "chainstay": 412, "headTube": 157, "headAngle": 72, "reach": 379, "stack": 566, "wheelbase": 995},
+    {"label": "L", "topTube": 558, "seatTube": 520, "seatAngle": 73.5, "chainstay": 412, "headTube": 177, "headAngle": 72.5, "reach": 384, "stack": 586, "wheelbase": 1002},
+    {"label": "XL", "topTube": 574, "seatTube": 540, "seatAngle": 73, "chainstay": 412, "headTube": 196, "headAngle": 72.5, "reach": 389, "stack": 604, "wheelbase": 1013},
+    {"label": "XXL", "topTube": 592, "seatTube": 560, "seatAngle": 72.5, "chainstay": 414, "headTube": 217, "headAngle": 72.5, "reach": 395, "stack": 625, "wheelbase": 1027}
+  ]
+}

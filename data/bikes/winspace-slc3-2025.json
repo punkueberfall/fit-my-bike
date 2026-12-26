@@ -1,0 +1,16 @@
+{
+  "brand": "Winspace",
+  "model": "SLC3",
+  "year": 2025,
+  "type": "road",
+  "source": "https://www.winspace.cc/products/slc3-frameset",
+  "retrieved": "2026-12-26",
+  "note": "Read from Winspace's official SLC3 geometry chart image.",
+  "sizes": [
+    {"label": "XS", "stack": 509, "reach": 366, "headAngle": 70.7, "seatAngle": 74.9, "headTube": 108, "seatTube": 460, "topTube": 503, "chainstay": 407, "bbDrop": 72, "wheelbase": 971, "forkLength": 371, "forkRake": 49},
+    {"label": "S", "stack": 520, "reach": 372, "headAngle": 71.3, "seatAngle": 74.4, "headTube": 118, "seatTube": 480, "topTube": 517, "chainstay": 407, "bbDrop": 72, "wheelbase": 976, "forkLength": 371, "forkRake": 49},
+    {"label": "M", "stack": 536, "reach": 382, "headAngle": 72, "seatAngle": 74, "headTube": 130, "seatTube": 500, "topTube": 536, "chainstay": 407, "bbDrop": 72, "wheelbase": 980, "forkLength": 371, "forkRake": 45},
+    {"label": "L", "stack": 556, "reach": 389, "headAngle": 72.3, "seatAngle": 73.5, "headTube": 150, "seatTube": 530, "topTube": 554, "chainstay": 407, "bbDrop": 72, "wheelbase": 991, "forkLength": 371, "forkRake": 45},
+    {"label": "XL", "stack": 581, "reach": 399, "headAngle": 72.6, "seatAngle": 73, "headTube": 175, "seatTube": 550, "topTube": 576, "chainstay": 407, "bbDrop": 72, "wheelbase": 1006, "forkLength": 371, "forkRake": 45}
+  ]
+}

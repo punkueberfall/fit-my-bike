@@ -1,0 +1,17 @@
+{
+  "brand": "Merida",
+  "model": "Scultura",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.merida-bikes.com/en/bike/6559/scultura-10k",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "3XS", "seatTube": 400, "topTube": 505, "chainstay": 408, "headAngle": 70.5, "seatAngle": 75.5, "bbDrop": 70, "headTube": 100, "forkLength": 385, "reach": 373, "stack": 512, "wheelbase": 979},
+    {"label": "XXS", "seatTube": 435, "topTube": 520, "chainstay": 408, "headAngle": 70.5, "seatAngle": 74.5, "bbDrop": 70, "headTube": 105, "forkLength": 385, "reach": 377, "stack": 517, "wheelbase": 985},
+    {"label": "XS", "seatTube": 458, "topTube": 535, "chainstay": 408, "headAngle": 72, "seatAngle": 74, "bbDrop": 70, "headTube": 112, "forkLength": 385, "reach": 383, "stack": 529, "wheelbase": 982},
+    {"label": "S", "seatTube": 481, "topTube": 545, "chainstay": 408, "headAngle": 72.5, "seatAngle": 74, "bbDrop": 66, "headTube": 128, "forkLength": 385, "reach": 390, "stack": 542, "wheelbase": 989},
+    {"label": "M", "seatTube": 501, "topTube": 560, "chainstay": 408, "headAngle": 73.5, "seatAngle": 73.5, "bbDrop": 66, "headTube": 140, "forkLength": 385, "reach": 395, "stack": 557, "wheelbase": 990},
+    {"label": "L", "seatTube": 521, "topTube": 575, "chainstay": 408, "headAngle": 73.5, "seatAngle": 73, "bbDrop": 66, "headTube": 155, "forkLength": 385, "reach": 400, "stack": 571, "wheelbase": 1000},
+    {"label": "XL", "seatTube": 550, "topTube": 590, "chainstay": 408, "headAngle": 74, "seatAngle": 73, "bbDrop": 66, "headTube": 176, "forkLength": 385, "reach": 409, "stack": 593, "wheelbase": 1010}
+  ]
+}

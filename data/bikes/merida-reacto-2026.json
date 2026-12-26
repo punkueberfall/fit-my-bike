@@ -1,0 +1,17 @@
+{
+  "brand": "Merida",
+  "model": "Reacto",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.merida-bikes.com/en/bike/5925/reacto-10k",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "3XS", "seatTube": 440, "topTube": 506, "chainstay": 410, "headAngle": 70.5, "seatAngle": 75.5, "bbDrop": 70, "headTube": 100, "forkLength": 385, "forkRake": 45, "reach": 373, "stack": 512, "wheelbase": 981},
+    {"label": "XXS", "seatTube": 470, "topTube": 521, "chainstay": 410, "headAngle": 70.5, "seatAngle": 74.5, "bbDrop": 70, "headTube": 105, "forkLength": 385, "forkRake": 45, "reach": 377, "stack": 517, "wheelbase": 987},
+    {"label": "XS", "seatTube": 500, "topTube": 535, "chainstay": 410, "headAngle": 72, "seatAngle": 74, "bbDrop": 70, "headTube": 112, "forkLength": 385, "forkRake": 45, "reach": 384, "stack": 529, "wheelbase": 984},
+    {"label": "S", "seatTube": 520, "topTube": 545, "chainstay": 410, "headAngle": 72.5, "seatAngle": 74, "bbDrop": 66, "headTube": 128, "forkLength": 385, "forkRake": 45, "reach": 390, "stack": 542, "wheelbase": 992},
+    {"label": "M", "seatTube": 540, "topTube": 560, "chainstay": 410, "headAngle": 73.5, "seatAngle": 73.5, "bbDrop": 66, "headTube": 140, "forkLength": 385, "forkRake": 45, "reach": 395, "stack": 557, "wheelbase": 992},
+    {"label": "L", "seatTube": 560, "topTube": 575, "chainstay": 410, "headAngle": 73.5, "seatAngle": 73, "bbDrop": 66, "headTube": 155, "forkLength": 385, "forkRake": 45, "reach": 400, "stack": 571, "wheelbase": 1002},
+    {"label": "XL", "seatTube": 590, "topTube": 590, "chainstay": 410, "headAngle": 74, "seatAngle": 73, "bbDrop": 66, "headTube": 175, "forkLength": 385, "forkRake": 45, "reach": 409, "stack": 593, "wheelbase": 1011}
+  ]
+}

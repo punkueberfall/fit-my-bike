@@ -1,0 +1,16 @@
+{
+  "brand": "Cerv\u00e9lo",
+  "model": "\u00c1spero-5",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.cervelo.com/products/aspero-5-red-axs-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "48", "reach": 369, "stack": 500, "bbDrop": 80, "chainstay": 422.5, "seatAngle": 74, "headAngle": 70.6, "forkRake": 57.5, "headTube": 75, "wheelbase": 993, "seatTube": 433, "topTube": 516},
+    {"label": "51", "reach": 377, "stack": 525, "bbDrop": 80, "chainstay": 422.5, "seatAngle": 74, "headAngle": 71.1, "forkRake": 54.5, "headTube": 99, "wheelbase": 1002, "seatTube": 471, "topTube": 531},
+    {"label": "54", "reach": 386, "stack": 550, "bbDrop": 80, "chainstay": 422.5, "seatAngle": 73, "headAngle": 71.6, "forkRake": 51.5, "headTube": 122, "wheelbase": 1012, "seatTube": 499, "topTube": 552},
+    {"label": "56", "reach": 395, "stack": 575, "bbDrop": 80, "chainstay": 422.5, "seatAngle": 73, "headAngle": 71.6, "forkRake": 51.5, "headTube": 148, "wheelbase": 1029, "seatTube": 519, "topTube": 574},
+    {"label": "58", "reach": 404, "stack": 600, "bbDrop": 78, "chainstay": 422.5, "seatAngle": 73, "headAngle": 71.6, "forkRake": 51.5, "headTube": 177, "wheelbase": 1047, "seatTube": 542, "topTube": 591},
+    {"label": "61", "reach": 413, "stack": 625, "bbDrop": 78, "chainstay": 422.5, "seatAngle": 73, "headAngle": 71.6, "forkRake": 51.5, "headTube": 203, "wheelbase": 1064, "seatTube": 568, "topTube": 607}
+  ]
+}

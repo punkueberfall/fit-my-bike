@@ -1,0 +1,16 @@
+{
+  "brand": "Wilier",
+  "model": "Rave SLR ID2",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.wilier.com/en/bikes/gravel/rave-slr-id2",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "topTube": 516, "seatTube": 450, "seatAngle": 75.5, "chainstay": 419, "headTube": 107, "headAngle": 69.2, "reach": 375, "stack": 532, "wheelbase": 1014},
+    {"label": "S", "topTube": 532, "seatTube": 480, "seatAngle": 74.7, "chainstay": 419, "headTube": 118, "headAngle": 70, "reach": 381, "stack": 546, "wheelbase": 1017},
+    {"label": "M", "topTube": 549, "seatTube": 500, "seatAngle": 74, "chainstay": 421, "headTube": 131, "headAngle": 70.8, "reach": 387, "stack": 561, "wheelbase": 1022},
+    {"label": "L", "topTube": 566, "seatTube": 520, "seatAngle": 73.5, "chainstay": 421, "headTube": 148, "headAngle": 71.2, "reach": 393, "stack": 579, "wheelbase": 1031},
+    {"label": "XL", "topTube": 583, "seatTube": 540, "seatAngle": 73, "chainstay": 423, "headTube": 166, "headAngle": 71.6, "reach": 400, "stack": 597, "wheelbase": 1042},
+    {"label": "XXL", "topTube": 597, "seatTube": 560, "seatAngle": 73, "chainstay": 423, "headTube": 185, "headAngle": 72, "reach": 408, "stack": 617, "wheelbase": 1052}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "brand": "KTM",
+  "model": "Revelator",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.ktm-bikes.at/bikes/detail/mx2270450115-revelator-10-m-55-mx2270450115revelator-10candy-bluegrey-black-2x12-shimano-105-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "seatTube": 440, "topTube": 510, "seatAngle": 74.5, "headAngle": 71, "headTube": 130, "chainstay": 420, "wheelbase": 980, "stack": 532, "reach": 363, "bbDrop": 72},
+    {"label": "S", "seatTube": 470, "topTube": 530, "seatAngle": 74, "headAngle": 72, "headTube": 145, "chainstay": 420, "wheelbase": 987, "stack": 550, "reach": 372, "bbDrop": 72},
+    {"label": "M", "seatTube": 500, "topTube": 550, "seatAngle": 73.5, "headAngle": 72, "headTube": 160, "chainstay": 420, "wheelbase": 1002, "stack": 564, "reach": 383, "bbDrop": 72},
+    {"label": "L", "seatTube": 520, "topTube": 563, "seatAngle": 73, "headAngle": 72.5, "headTube": 170, "chainstay": 420, "wheelbase": 1006, "stack": 573, "reach": 388, "bbDrop": 70},
+    {"label": "XL", "seatTube": 540, "topTube": 576, "seatAngle": 72.5, "headAngle": 72.5, "headTube": 180, "chainstay": 420, "wheelbase": 1014, "stack": 581, "reach": 393, "bbDrop": 68}
+  ]
+}

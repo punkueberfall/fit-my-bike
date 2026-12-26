@@ -1,0 +1,16 @@
+{
+  "brand": "Wilier",
+  "model": "Verticale SLR",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.wilier.com/en/bikes/road/verticale-slr",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "topTube": 509, "seatTube": 450, "seatAngle": 75.2, "chainstay": 405, "headTube": 105, "headAngle": 70.6, "reach": 374, "stack": 505, "wheelbase": 974},
+    {"label": "S", "topTube": 527, "seatTube": 480, "seatAngle": 74.5, "chainstay": 407, "headTube": 121, "headAngle": 71.5, "reach": 380, "stack": 523, "wheelbase": 981},
+    {"label": "M", "topTube": 543, "seatTube": 500, "seatAngle": 74, "chainstay": 408, "headTube": 138, "headAngle": 72, "reach": 387, "stack": 541, "wheelbase": 990},
+    {"label": "L", "topTube": 559, "seatTube": 520, "seatAngle": 73.5, "chainstay": 410, "headTube": 155, "headAngle": 72.5, "reach": 393, "stack": 559, "wheelbase": 999},
+    {"label": "XL", "topTube": 576, "seatTube": 540, "seatAngle": 73, "chainstay": 412, "headTube": 172, "headAngle": 73, "reach": 400, "stack": 577, "wheelbase": 1009},
+    {"label": "XXL", "topTube": 589, "seatTube": 560, "seatAngle": 73, "chainstay": 412, "headTube": 189, "headAngle": 73.5, "reach": 408, "stack": 595, "wheelbase": 1017}
+  ]
+}

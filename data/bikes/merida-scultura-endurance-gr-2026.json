@@ -1,0 +1,17 @@
+{
+  "brand": "Merida",
+  "model": "Scultura Endurance GR",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.merida-bikes.com/en/bike/6576/scultura-endurance-gr-700",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "3XS", "seatTube": 410, "topTube": 507, "chainstay": 418, "headAngle": 70, "seatAngle": 74.5, "bbDrop": 70, "headTube": 130, "forkLength": 380, "reach": 360, "stack": 532, "wheelbase": 991},
+    {"label": "XXS", "seatTube": 440, "topTube": 515, "chainstay": 418, "headAngle": 70.5, "seatAngle": 74, "bbDrop": 66, "headTube": 140, "forkLength": 380, "reach": 360, "stack": 539, "wheelbase": 992},
+    {"label": "XS", "seatTube": 470, "topTube": 524, "chainstay": 418, "headAngle": 71, "seatAngle": 74, "bbDrop": 66, "headTube": 152, "forkLength": 380, "reach": 366, "stack": 552, "wheelbase": 997},
+    {"label": "S", "seatTube": 490, "topTube": 538, "chainstay": 418, "headAngle": 72, "seatAngle": 74, "bbDrop": 66, "headTube": 161, "forkLength": 380, "reach": 376, "stack": 565, "wheelbase": 1001},
+    {"label": "M", "seatTube": 510, "topTube": 553, "chainstay": 418, "headAngle": 73, "seatAngle": 73.5, "bbDrop": 66, "headTube": 177, "forkLength": 380, "reach": 380, "stack": 584, "wheelbase": 1001},
+    {"label": "L", "seatTube": 530, "topTube": 568, "chainstay": 418, "headAngle": 73, "seatAngle": 73.5, "bbDrop": 66, "headTube": 197, "forkLength": 380, "reach": 389, "stack": 603, "wheelbase": 1017},
+    {"label": "XL", "seatTube": 560, "topTube": 583, "chainstay": 418, "headAngle": 73.5, "seatAngle": 73.5, "bbDrop": 66, "headTube": 222, "forkLength": 380, "reach": 397, "stack": 629, "wheelbase": 1026}
+  ]
+}

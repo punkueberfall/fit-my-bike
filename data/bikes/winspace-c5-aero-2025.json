@@ -1,0 +1,16 @@
+{
+  "brand": "Winspace",
+  "model": "C5 Aero",
+  "year": 2025,
+  "type": "road",
+  "source": "https://www.winspace.cc/products/c5-aero",
+  "retrieved": "2026-12-26",
+  "note": "Read from Winspace's official C5 Aero geometry chart image.",
+  "sizes": [
+    {"label": "XS", "stack": 512, "reach": 365, "headAngle": 70.6, "seatAngle": 75.35, "headTube": 110, "seatTube": 435, "topTube": 499, "chainstay": 412, "bbDrop": 72, "wheelbase": 973, "forkLength": 371, "forkRake": 45},
+    {"label": "S", "stack": 528, "reach": 372, "headAngle": 71.3, "seatAngle": 74.9, "headTube": 125, "seatTube": 465, "topTube": 515, "chainstay": 412, "bbDrop": 72, "wheelbase": 980, "forkLength": 371, "forkRake": 45},
+    {"label": "M", "stack": 542, "reach": 382, "headAngle": 72.1, "seatAngle": 74, "headTube": 135, "seatTube": 485, "topTube": 537, "chainstay": 412, "bbDrop": 72, "wheelbase": 982, "forkLength": 371, "forkRake": 40},
+    {"label": "L", "stack": 557, "reach": 387, "headAngle": 72.3, "seatAngle": 73.5, "headTube": 150, "seatTube": 515, "topTube": 552, "chainstay": 412, "bbDrop": 72, "wheelbase": 989, "forkLength": 371, "forkRake": 40},
+    {"label": "XL", "stack": 571, "reach": 397, "headAngle": 72.3, "seatAngle": 73.1, "headTube": 165, "seatTube": 535, "topTube": 571, "chainstay": 412, "bbDrop": 72, "wheelbase": 1004, "forkLength": 371, "forkRake": 40}
+  ]
+}

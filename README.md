@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![100% Client-Side](https://img.shields.io/badge/100%25%20Client--Side-Browser%20Only-10b981.svg)](https://punkueberfall.github.io/fit-my-bike/)
 
-**Free, privacy-first, open-source bike fitting for road, gravel, and triathlon bikes** — built around a single-source 2D/3D biomechanical model, on-device MediaPipe pose tracking with stroke-curve signal processing, deterministic literature-backed fitting rules (**A–D** evidence grades), an open **72-bike / 11-brand** geometry database, local PDF/table chart import, and full **English & German** UI. Runs entirely in your browser with zero backend and no account.
+**Free, privacy-first, open-source bike fitting for road, gravel, and triathlon bikes** — built around a single-source 2D/3D biomechanical model, on-device MediaPipe pose tracking with stroke-curve signal processing, deterministic literature-backed fitting rules (**A–D** evidence grades), an open **118-bike / 16-brand** geometry database, local PDF/table chart import, and full **English & German** UI. Runs entirely in your browser with zero backend and no account.
 
 > **English summary below** · [Open Live App](https://punkueberfall.github.io/fit-my-bike/) · [Zur deutschen Anleitung springen](#-deutsch--funktionen--lokale-entwicklung) · [Roadmap & Release History](docs/ROADMAP.md) · [Architecture Review](docs/architecture-review-and-roadmap.md) · [Wiki](https://github.com/punkueberfall/fit-my-bike/wiki)
 
@@ -22,7 +22,7 @@
 - **Every Recommendation Says Why:** What to change, what the setting does, why it applies to you, how certain the evidence is, and the exact source link — and where research has no answer, the app says so explicitly.
 - **100% Client-Side & Privacy-First:** Static site with no backend, no accounts, and no analytics. Videos are never uploaded; a strict Content-Security-Policy in [`index.html`](index.html) blocks MediaPipe telemetry pings so only your own origin (and optionally `api.anthropic.com` if you supply your own key) is ever contacted.
 - **Single-Source 2D & 3D Biomechanical Model:** One sagittal coordinate model (`src/core/bike.ts`, `src/core/rider.ts`) drives both the rule engine and the interactive Three.js 2D/3D stage — the visual position can never disagree with the numbers.
-- **72 Sourced Bikes Across 11 Brands + Flexible Chart Import:** Pick from 37 road, 25 gravel, and 10 triathlon/TT bikes sourced directly from manufacturer charts (BMC, Cannondale, Canyon, Cube, Focus, Giant, Merida, Rose, Specialized, Trek, Winspace), import any maker's PDF or pasted table locally, enter four frame values manually, or scan a screenshot with optional Claude Vision.
+- **118 Sourced Bikes Across 16 Brands + Flexible Chart Import:** Pick from 64 road, 38 gravel, and 16 triathlon/TT bikes sourced directly from manufacturer charts (BMC, Cannondale, Canyon, Cervélo, Colnago, Cube, Focus, Giant, KTM, Merida, Pinarello, Rose, Specialized, Trek, Wilier, Winspace), import any maker's PDF or pasted table locally, enter four frame values manually, or scan a screenshot with optional Claude Vision.
 - **Optional Bring-Your-Own-Key Claude Helper:** Supply your own Anthropic API key (stored only in your browser) to OCR geometry screenshots or ask follow-up questions about your finished report. Claude explains results — it never sets or overrides fit numbers.
 
 ### Two Ways to Use It
@@ -57,7 +57,7 @@ Open `http://localhost:5173`.
 ```bash
 npm run typecheck  # TypeScript strict typecheck (tsc --noEmit)
 npm run lint       # Oxlint static analysis
-npm test           # Vitest unit, signal-processing, architecture, profile & 72-bike DB tests (116 tests)
+npm test           # Vitest unit, signal-processing, architecture, profile & 118-bike DB tests (162 tests)
 npm run build      # Typecheck + code-split Vite static production bundle in dist/
 ```
 
@@ -71,7 +71,7 @@ Kostenloses, datenschutzfreundliches **Open-Source-Bikefitting für Rennrad, Gra
 
 - **KI misst, belegte Regeln entscheiden:** MediaPipe Pose Landmarker erkennt deine Gelenke direkt auf deinem Gerät (kein Video-Upload). Eine reproduzierbare Signalverarbeitung (Viterbi-Beinentwirrung, robuste Fourier-Tretkurve, 95-%-Konfidenzintervall) liefert die Winkel; nachvollziehbare Regeln in [`src/core/fit.ts`](src/core/fit.ts) leiten daraus die kleinste sinnvolle Änderung ab — inklusive Evidenzgrad **A–D** und Quellenlinks aus [`docs/evidence.md`](docs/evidence.md).
 - **Einheitliches 2D-/3D-Modell:** Die Seitenansicht (mit Stack-, Reach-, Sattelhöhen- und Rumpfwinkel-Bemaßung) sowie die drehbare 3D-Ansicht zeichnen exakt dieselben Koordinaten, mit denen das Regelwerk rechnet.
-- **72 Räder von 11 Marken + flexibler Geometrie-Import:** 37 Rennräder, 25 Gravelbikes und 10 Triathlon-/TT-Räder direkt aus Hersteller-Tabellen, plus lokaler PDF-/Tabellen-Import, manuelle Eingabe (4 Werte) oder optionaler Screenshot-Import via eigenem Claude-API-Key.
+- **118 Räder von 16 Marken + flexibler Geometrie-Import:** 64 Rennräder, 38 Gravelbikes und 16 Triathlon-/TT-Räder direkt aus Hersteller-Tabellen, plus lokaler PDF-/Tabellen-Import, manuelle Eingabe (4 Werte) oder optionaler Screenshot-Import via eigenem Claude-API-Key.
 - **Ehrliche Grenzen & Red-Flag-Schutz:** Bei medizinischen Warnzeichen (z. B. bleibende Taubheit, geschwollenes/blockiertes Knie, Wadenschwellung) zeigt die App bewusst keine Millimeter-Werte, sondern verweist auf ärztliche Abklärung.
 
 ### Lokal starten & testen
@@ -83,7 +83,7 @@ npm install
 npm run dev        # Entwicklungsserver auf http://localhost:5173
 npm run typecheck  # TypeScript-Prüfung
 npm run lint       # Oxlint-Prüfung
-npm test           # 116 Vitest-Tests (Modell, Regeln, Architektur, Video-Signal, Profile, 72 Bikes)
+npm test           # 162 Vitest-Tests (Modell, Regeln, Architektur, Video-Signal, Profile, 118 Bikes)
 npm run build      # Typecheck + Code-Splitting-Build in dist/
 ```
 

@@ -1,0 +1,15 @@
+{
+  "brand": "Colnago",
+  "model": "Y1Rs",
+  "year": 2025,
+  "type": "road",
+  "source": "https://a.storyblok.com/f/263970/x/6a6351c8bd/y1rs_mounting-support-manual_en-v5.pdf",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "stack": 495, "reach": 368, "headAngle": 70.8, "seatAngle": 75, "headTube": 88.5, "chainstay": 408, "bbDrop": 74, "forkLength": 376.5, "forkRake": 55},
+    {"label": "S", "stack": 520, "reach": 377, "headAngle": 71.9, "seatAngle": 74.5, "headTube": 108.5, "chainstay": 408, "bbDrop": 74, "forkLength": 376.5, "forkRake": 49.5},
+    {"label": "M", "stack": 540, "reach": 386, "headAngle": 73, "seatAngle": 74, "headTube": 126.5, "chainstay": 408, "bbDrop": 72, "forkLength": 376.5, "forkRake": 45},
+    {"label": "L", "stack": 565, "reach": 395, "headAngle": 73.5, "seatAngle": 73.7, "headTube": 150.5, "chainstay": 408, "bbDrop": 72, "forkLength": 376.5, "forkRake": 42.5},
+    {"label": "XL", "stack": 590, "reach": 404, "headAngle": 73.5, "seatAngle": 73, "headTube": 176.5, "chainstay": 408, "bbDrop": 72, "forkLength": 376.5, "forkRake": 42.5}
+  ]
+}

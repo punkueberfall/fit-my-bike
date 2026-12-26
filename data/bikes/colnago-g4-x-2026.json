@@ -1,0 +1,15 @@
+{
+  "brand": "Colnago",
+  "model": "G4-X",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.colnago.com/en-us/products/g4-x-bike",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "450", "reach": 371, "stack": 535, "topTube": 524, "forkLength": 406, "headAngle": 71, "seatAngle": 74, "chainstay": 430, "bbDrop": 72, "stem": 90, "barWidth": 400},
+    {"label": "480", "reach": 380, "stack": 554, "topTube": 539, "forkLength": 406, "headAngle": 71.5, "seatAngle": 74, "chainstay": 430, "bbDrop": 72, "stem": 90, "barWidth": 400},
+    {"label": "520", "reach": 390, "stack": 573, "topTube": 560, "forkLength": 406, "headAngle": 71.5, "seatAngle": 73.5, "chainstay": 430, "bbDrop": 70, "stem": 100, "barWidth": 420},
+    {"label": "540", "reach": 400, "stack": 591, "topTube": 581, "forkLength": 406, "headAngle": 71.5, "seatAngle": 73, "chainstay": 430, "bbDrop": 70, "stem": 110, "barWidth": 420},
+    {"label": "570", "reach": 410, "stack": 600, "topTube": 596, "forkLength": 406, "headAngle": 71.5, "seatAngle": 73, "chainstay": 430, "bbDrop": 70, "stem": 110, "barWidth": 420}
+  ]
+}

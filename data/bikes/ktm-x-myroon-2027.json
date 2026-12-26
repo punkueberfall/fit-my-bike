@@ -1,0 +1,13 @@
+{
+  "brand": "KTM",
+  "model": "X-Myroon",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.ktm-bikes.at/bikes/detail/mx1260360108-x-myroon-master-l-48-mx1260360108x-myroon-mastercarbon1x12-shimano-grx-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "M", "seatTube": 430, "topTube": 610, "seatAngle": 74.5, "headAngle": 69.5, "headTube": 100, "chainstay": 430, "wheelbase": 1113, "stack": 604, "reach": 443, "bbDrop": 70},
+    {"label": "L", "seatTube": 480, "topTube": 630, "seatAngle": 74.5, "headAngle": 69.5, "headTube": 110, "chainstay": 430, "wheelbase": 1134, "stack": 613, "reach": 460, "bbDrop": 70},
+    {"label": "XL", "seatTube": 530, "topTube": 650, "seatAngle": 74.5, "headAngle": 69.5, "headTube": 120, "chainstay": 430, "wheelbase": 1155, "stack": 622, "reach": 477, "bbDrop": 70}
+  ]
+}

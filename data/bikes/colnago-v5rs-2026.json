@@ -1,0 +1,17 @@
+{
+  "brand": "Colnago",
+  "model": "V5Rs",
+  "year": 2026,
+  "type": "road",
+  "source": "https://a.storyblok.com/f/263970/x/25a1436486/colnago-v5rs-white-paper.pdf",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "420", "stack": 509, "reach": 371, "headAngle": 70.6, "seatAngle": 75.5, "headTube": 101, "seatTube": 420, "topTube": 503, "chainstay": 408, "bbDrop": 74, "forkLength": 377, "forkRake": 47},
+    {"label": "455", "stack": 523, "reach": 377, "headAngle": 71.5, "seatAngle": 75.3, "headTube": 112, "seatTube": 455, "topTube": 514, "chainstay": 408, "bbDrop": 74, "forkLength": 377, "forkRake": 47},
+    {"label": "485", "stack": 539, "reach": 384, "headAngle": 72.3, "seatAngle": 74.8, "headTube": 127, "seatTube": 485, "topTube": 530, "chainstay": 408, "bbDrop": 72, "forkLength": 377, "forkRake": 47},
+    {"label": "510", "stack": 557, "reach": 390, "headAngle": 72.5, "seatAngle": 74.5, "headTube": 146, "seatTube": 510, "topTube": 544, "chainstay": 408, "bbDrop": 72, "forkLength": 377, "forkRake": 47},
+    {"label": "530", "stack": 575, "reach": 397, "headAngle": 73, "seatAngle": 73.8, "headTube": 162, "seatTube": 530, "topTube": 564, "chainstay": 408, "bbDrop": 72, "forkLength": 377, "forkRake": 43},
+    {"label": "550", "stack": 593, "reach": 404, "headAngle": 73, "seatAngle": 73.5, "headTube": 181, "seatTube": 550, "topTube": 578, "chainstay": 408, "bbDrop": 72, "forkLength": 377, "forkRake": 43},
+    {"label": "570", "stack": 612, "reach": 411, "headAngle": 73.5, "seatAngle": 73.3, "headTube": 199, "seatTube": 570, "topTube": 595, "chainstay": 408, "bbDrop": 72, "forkLength": 377, "forkRake": 43}
+  ]
+}

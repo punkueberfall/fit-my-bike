@@ -1,0 +1,17 @@
+{
+  "brand": "KTM",
+  "model": "Revelator Syro",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.ktm-bikes.at/bikes/detail/mx1270454115-revelator-syro-prestige-axs-pm-m-55-mx1270454115revelator-syro-prestigecrystal-gecko1x13-sram-red-xplr-axs-pm-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XXS", "seatTube": 410, "topTube": 500, "seatAngle": 75, "headAngle": 70.5, "headTube": 106, "chainstay": 415, "wheelbase": 972, "stack": 513, "reach": 363, "bbDrop": 74},
+    {"label": "XS", "seatTube": 440, "topTube": 515, "seatAngle": 74.5, "headAngle": 71, "headTube": 126, "chainstay": 415, "wheelbase": 979, "stack": 534, "reach": 367, "bbDrop": 74},
+    {"label": "S", "seatTube": 470, "topTube": 535, "seatAngle": 74, "headAngle": 72, "headTube": 146, "chainstay": 415, "wheelbase": 987, "stack": 554, "reach": 376, "bbDrop": 72},
+    {"label": "M", "seatTube": 500, "topTube": 550, "seatAngle": 73.5, "headAngle": 72, "headTube": 166, "chainstay": 415, "wheelbase": 997, "stack": 573, "reach": 380, "bbDrop": 72},
+    {"label": "L", "seatTube": 520, "topTube": 565, "seatAngle": 73, "headAngle": 72, "headTube": 186, "chainstay": 415, "wheelbase": 1008, "stack": 590, "reach": 385, "bbDrop": 70},
+    {"label": "XL", "seatTube": 540, "topTube": 580, "seatAngle": 72.5, "headAngle": 72, "headTube": 206, "chainstay": 415, "wheelbase": 1018, "stack": 607, "reach": 389, "bbDrop": 68},
+    {"label": "XXL", "seatTube": 560, "topTube": 595, "seatAngle": 72, "headAngle": 72, "headTube": 226, "chainstay": 415, "wheelbase": 1028, "stack": 626, "reach": 392, "bbDrop": 68}
+  ]
+}

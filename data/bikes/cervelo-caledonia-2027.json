@@ -1,0 +1,16 @@
+{
+  "brand": "Cerv\u00e9lo",
+  "model": "Caledonia",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.cervelo.com/products/caledonia-rival-axs-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "48", "reach": 360, "stack": 505, "bbDrop": 76.5, "chainstay": 415, "seatAngle": 75, "headAngle": 70.5, "forkRake": 60, "headTube": 90, "wheelbase": 983, "seatTube": 447, "topTube": 502},
+    {"label": "51", "reach": 369, "stack": 530, "bbDrop": 76.5, "chainstay": 415, "seatAngle": 74, "headAngle": 71.5, "forkRake": 54, "headTube": 110, "wheelbase": 986, "seatTube": 496, "topTube": 522},
+    {"label": "54", "reach": 378, "stack": 555, "bbDrop": 74, "chainstay": 415, "seatAngle": 74, "headAngle": 72, "forkRake": 51, "headTube": 136, "wheelbase": 996, "seatTube": 530, "topTube": 543},
+    {"label": "56", "reach": 387, "stack": 580, "bbDrop": 74, "chainstay": 415, "seatAngle": 73, "headAngle": 72, "forkRake": 51, "headTube": 163, "wheelbase": 1013, "seatTube": 554, "topTube": 565},
+    {"label": "58", "reach": 396, "stack": 605, "bbDrop": 71.5, "chainstay": 415, "seatAngle": 73, "headAngle": 72, "forkRake": 51, "headTube": 192, "wheelbase": 1032, "seatTube": 577, "topTube": 581},
+    {"label": "61", "reach": 405, "stack": 630, "bbDrop": 71.5, "chainstay": 415, "seatAngle": 73, "headAngle": 72, "forkRake": 51, "headTube": 218, "wheelbase": 1049, "seatTube": 601, "topTube": 598}
+  ]
+}

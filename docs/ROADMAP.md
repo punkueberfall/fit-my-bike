@@ -1,6 +1,6 @@
 # 🚴 Fit My Bike — Roadmap & Release History
 
-> **Open-source, browser-only bike fitting (MIT)** · Single-source 2D/3D biomechanical model, on-device MediaPipe pose tracking, literature-backed fitting rules (**A–D** grades), 72-bike geometry database, and bilingual DE/EN UI.
+> **Open-source, browser-only bike fitting (MIT)** · Single-source 2D/3D biomechanical model, on-device MediaPipe pose tracking, literature-backed fitting rules (**A–D** grades), 118-bike geometry database, and bilingual DE/EN UI.
 
 ---
 
@@ -23,6 +23,7 @@
 - **Torso Length & Intensity-Based Knee Ranges ([#8](https://github.com/punkueberfall/fit-my-bike/issues/8)):** Exposed optional `torso` measurement in `RiderStep` and implemented Grade-A Swart & Holliday (2019) knee-flexion ranges (`33–43°` comfort / moderate intensity vs. `30–40°` performance / high intensity).
 - **Before/After Video Comparison & Frontal Validation Tests ([#9](https://github.com/punkueberfall/fit-my-bike/issues/9)):** Saved baseline snapshots with live `Δ` diffs in `VideoStep` & `ResultStep`, plus expanded occlusion/edge-case frontal tests.
 - **Local Multi-Bike Profiles & JSON Export/Import ([#10](https://github.com/punkueberfall/fit-my-bike/issues/10)):** Schema-versioned JSON profile export/import (`src/ui/profiles.ts`), local profile switcher, and side-by-side two-bike geometry/position comparison table.
+- **Expanded Open Bike Database (+46 Official Models → 118 Bikes / 16 Brands):** Added verified manufacturer geometries from Cervélo (8), Wilier (11), Pinarello (8), Merida (+5), KTM (5), Colnago (5), and Winspace (+4) across 64 road, 38 gravel, and 16 triathlon/TT frames.
 
 ---
 

@@ -1,0 +1,16 @@
+{
+  "brand": "Cerv\u00e9lo",
+  "model": "Soloist",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.cervelo.com/products/soloist-ultegra-di2-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "48", "reach": 369, "stack": 496, "headAngle": 71, "headTube": 89.6, "bbDrop": 76.5, "wheelbase": 976.8, "topTube": 506, "seatTube": 432.2, "seatAngle": 75, "chainstay": 410, "forkRake": 57.5},
+    {"label": "51", "reach": 377, "stack": 520, "headAngle": 72, "headTube": 109.3, "bbDrop": 76.5, "wheelbase": 977.6, "topTube": 526, "seatTube": 481.7, "seatAngle": 74, "chainstay": 410, "forkRake": 51.5},
+    {"label": "54", "reach": 383, "stack": 545, "headAngle": 73, "headTube": 132, "bbDrop": 74, "wheelbase": 978, "topTube": 545, "seatTube": 507, "seatAngle": 74, "chainstay": 410, "forkRake": 45.5},
+    {"label": "56", "reach": 391, "stack": 568, "headAngle": 73, "headTube": 156, "bbDrop": 74, "wheelbase": 992.8, "topTube": 565, "seatTube": 530.4, "seatAngle": 73, "chainstay": 410, "forkRake": 45.5},
+    {"label": "58", "reach": 400, "stack": 591, "headAngle": 73, "headTube": 182.8, "bbDrop": 71.5, "wheelbase": 1010.3, "topTube": 581, "seatTube": 553, "seatAngle": 73, "chainstay": 410, "forkRake": 45.5},
+    {"label": "61", "reach": 408, "stack": 611, "headAngle": 73, "headTube": 203.7, "bbDrop": 71.5, "wheelbase": 1024.5, "topTube": 595, "seatTube": 571.6, "seatAngle": 73, "chainstay": 410, "forkRake": 45.5}
+  ]
+}

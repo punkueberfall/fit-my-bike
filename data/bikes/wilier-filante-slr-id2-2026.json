@@ -1,0 +1,16 @@
+{
+  "brand": "Wilier",
+  "model": "Filante SLR ID2",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.wilier.com/en/bikes/road/filante-slr-id2",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "topTube": 508, "seatTube": 450, "seatAngle": 75.2, "chainstay": 411, "headTube": 99, "headAngle": 70.6, "reach": 373.5, "stack": 505, "wheelbase": 980.5},
+    {"label": "S", "topTube": 526, "seatTube": 480, "seatAngle": 74.5, "chainstay": 411, "headTube": 115, "headAngle": 71.5, "reach": 380, "stack": 523, "wheelbase": 985.1},
+    {"label": "M", "topTube": 542, "seatTube": 510, "seatAngle": 74, "chainstay": 411, "headTube": 132, "headAngle": 72, "reach": 386.5, "stack": 541, "wheelbase": 992.9},
+    {"label": "L", "topTube": 559, "seatTube": 530, "seatAngle": 73.5, "chainstay": 411, "headTube": 149, "headAngle": 72.5, "reach": 393, "stack": 559, "wheelbase": 1000.4},
+    {"label": "XL", "topTube": 576, "seatTube": 550, "seatAngle": 73, "chainstay": 413, "headTube": 166, "headAngle": 73, "reach": 400, "stack": 577, "wheelbase": 1010.1},
+    {"label": "XXL", "topTube": 590, "seatTube": 570, "seatAngle": 73, "chainstay": 413, "headTube": 183, "headAngle": 73.5, "reach": 408, "stack": 595, "wheelbase": 1018.5}
+  ]
+}

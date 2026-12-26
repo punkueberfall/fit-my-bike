@@ -1,0 +1,16 @@
+{
+  "brand": "Cerv\u00e9lo",
+  "model": "P-Series",
+  "year": 2027,
+  "type": "tri",
+  "source": "https://www.cervelo.com/products/p-series-ultegra-di2-classified-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "48", "reach": 378, "stack": 494, "bbDrop": 80, "chainstay": 405, "seatAngle": 75, "headAngle": 71, "forkRake": 52, "headTube": 88, "wheelbase": 973, "seatTube": 476, "topTube": 510},
+    {"label": "51", "reach": 395, "stack": 515, "bbDrop": 80, "chainstay": 405, "seatAngle": 75, "headAngle": 72.5, "forkRake": 43, "headTube": 102, "wheelbase": 974, "seatTube": 498, "topTube": 533},
+    {"label": "54", "reach": 409, "stack": 531, "bbDrop": 80, "chainstay": 405, "seatAngle": 75, "headAngle": 72.5, "forkRake": 43, "headTube": 118, "wheelbase": 993, "seatTube": 513, "topTube": 551},
+    {"label": "56", "reach": 422, "stack": 549, "bbDrop": 80, "chainstay": 405, "seatAngle": 75, "headAngle": 72.5, "forkRake": 43, "headTube": 137, "wheelbase": 1012, "seatTube": 530, "topTube": 569},
+    {"label": "58", "reach": 434, "stack": 569, "bbDrop": 80, "chainstay": 405, "seatAngle": 75, "headAngle": 72.5, "forkRake": 43, "headTube": 158, "wheelbase": 1030, "seatTube": 550, "topTube": 587},
+    {"label": "61", "reach": 443, "stack": 587, "bbDrop": 80, "chainstay": 405, "seatAngle": 75, "headAngle": 72.5, "forkRake": 43, "headTube": 177, "wheelbase": 1045, "seatTube": 567, "topTube": 600}
+  ]
+}

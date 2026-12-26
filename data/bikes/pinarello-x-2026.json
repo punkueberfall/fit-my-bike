@@ -1,0 +1,19 @@
+{
+  "brand": "Pinarello",
+  "model": "X Series",
+  "year": 2026,
+  "type": "road",
+  "source": "https://pinarello.com/global/en/bikes/road/endurance/new-pinarello-x/new-pinarello-x9-dura-ace-di2",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"seatTube": 420, "label": "430", "topTube": 492, "seatAngle": 75.25, "headAngle": 70, "chainstay": 425, "headTube": 122, "bbDrop": 72, "forkRake": 52, "forkLength": 380, "reach": 340, "stack": 532.5},
+    {"seatTube": 430, "label": "460", "topTube": 509, "seatAngle": 74.5, "headAngle": 70.5, "chainstay": 425, "headTube": 127, "bbDrop": 72, "forkRake": 52, "forkLength": 380, "reach": 352.1, "stack": 539.2},
+    {"seatTube": 455, "label": "490", "topTube": 525, "seatAngle": 74, "headAngle": 71, "chainstay": 425, "headTube": 139, "bbDrop": 72, "forkRake": 52, "forkLength": 380, "reach": 361.9, "stack": 552.4},
+    {"seatTube": 480, "label": "515", "topTube": 536, "seatAngle": 73.75, "headAngle": 71.5, "chainstay": 425, "headTube": 148, "bbDrop": 72, "forkRake": 47, "forkLength": 380, "reach": 368.5, "stack": 564.4},
+    {"seatTube": 500, "label": "530", "topTube": 545, "seatAngle": 73.5, "headAngle": 72, "chainstay": 425, "headTube": 158, "bbDrop": 72, "forkRake": 47, "forkLength": 380, "reach": 372.5, "stack": 575.8},
+    {"seatTube": 525, "label": "545", "topTube": 555, "seatAngle": 73.25, "headAngle": 72.25, "chainstay": 425, "headTube": 170, "bbDrop": 72, "forkRake": 47, "forkLength": 380, "reach": 376.7, "stack": 588.2},
+    {"seatTube": 540, "label": "560", "topTube": 565, "seatAngle": 73, "headAngle": 72.5, "chainstay": 425, "headTube": 184, "bbDrop": 72, "forkRake": 47, "forkLength": 380, "reach": 380.2, "stack": 602.4},
+    {"seatTube": 560, "label": "580", "topTube": 577, "seatAngle": 72.75, "headAngle": 72.5, "chainstay": 425, "headTube": 208, "bbDrop": 67, "forkRake": 47, "forkLength": 380, "reach": 384.1, "stack": 620.3},
+    {"seatTube": 590, "label": "600", "topTube": 590, "seatAngle": 72.5, "headAngle": 72.5, "chainstay": 425, "headTube": 229, "bbDrop": 67, "forkRake": 47, "forkLength": 380, "reach": 388.1, "stack": 640.4}
+  ]
+}

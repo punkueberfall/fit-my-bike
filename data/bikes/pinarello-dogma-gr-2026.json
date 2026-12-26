@@ -1,0 +1,19 @@
+{
+  "brand": "Pinarello",
+  "model": "Dogma GR",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://pinarello.com/global/en/bikes/gravel/competition/dogma-gr/dogma-gr-sram-red-xplr-axs-1x13",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"seatTube": 415, "label": "430", "topTube": 515, "seatAngle": 74.4, "headAngle": 70, "chainstay": 425, "headTube": 115, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 996, "reach": 355, "stack": 536},
+    {"seatTube": 425, "label": "465", "topTube": 520, "seatAngle": 74.4, "headAngle": 70.5, "chainstay": 425, "headTube": 121, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1000, "reach": 361.1, "stack": 543.6},
+    {"seatTube": 450, "label": "500", "topTube": 530, "seatAngle": 74, "headAngle": 70.5, "chainstay": 425, "headTube": 130, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1008.8, "reach": 366.9, "stack": 552.1},
+    {"seatTube": 465, "label": "515", "topTube": 540, "seatAngle": 73.7, "headAngle": 71, "chainstay": 425, "headTube": 137, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1012.6, "reach": 372.6, "stack": 560.6},
+    {"seatTube": 485, "label": "530", "topTube": 550, "seatAngle": 73.7, "headAngle": 71, "chainstay": 425, "headTube": 150, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1023.4, "reach": 379.1, "stack": 572.9},
+    {"seatTube": 500, "label": "545", "topTube": 562, "seatAngle": 73.4, "headAngle": 71, "chainstay": 425, "headTube": 165, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1033.1, "reach": 384, "stack": 587.1},
+    {"seatTube": 515, "label": "560", "topTube": 575, "seatAngle": 73, "headAngle": 71.5, "chainstay": 427, "headTube": 180, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1037.9, "reach": 388.6, "stack": 603.3},
+    {"seatTube": 525, "label": "575", "topTube": 585, "seatAngle": 73, "headAngle": 72, "chainstay": 427, "headTube": 200, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1043.6, "reach": 392.7, "stack": 624.3},
+    {"seatTube": 540, "label": "595", "topTube": 605, "seatAngle": 72.4, "headAngle": 72.5, "chainstay": 427, "headTube": 228, "bbDrop": 72, "forkRake": 50, "forkLength": 390, "wheelbase": 1052.5, "reach": 398, "stack": 653}
+  ]
+}

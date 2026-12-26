@@ -1,0 +1,15 @@
+{
+  "brand": "KTM",
+  "model": "Gravelator",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.ktm-bikes.at/bikes/detail/mx1270460115-gravelator-exonic-axs-pm-m-55-mx1270460115gravelator-exoniccarbon-crystal-teal1x13-sram-red-xplr-axs-pm-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "seatTube": 440, "topTube": 530, "seatAngle": 74.5, "headAngle": 70, "headTube": 105, "chainstay": 430, "wheelbase": 1027, "stack": 552, "reach": 377, "bbDrop": 75},
+    {"label": "S", "seatTube": 470, "topTube": 550, "seatAngle": 74, "headAngle": 70.5, "headTube": 116, "chainstay": 430, "wheelbase": 1038, "stack": 565, "reach": 388, "bbDrop": 75},
+    {"label": "M", "seatTube": 500, "topTube": 570, "seatAngle": 74, "headAngle": 70.5, "headTube": 131, "chainstay": 430, "wheelbase": 1059, "stack": 579, "reach": 404, "bbDrop": 75},
+    {"label": "L", "seatTube": 520, "topTube": 585, "seatAngle": 73.5, "headAngle": 70.5, "headTube": 151, "chainstay": 430, "wheelbase": 1069, "stack": 598, "reach": 408, "bbDrop": 75},
+    {"label": "XL", "seatTube": 540, "topTube": 600, "seatAngle": 73, "headAngle": 71.1, "headTube": 171, "chainstay": 430, "wheelbase": 1073, "stack": 619, "reach": 411, "bbDrop": 75}
+  ]
+}

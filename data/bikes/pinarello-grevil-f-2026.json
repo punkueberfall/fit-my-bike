@@ -1,0 +1,16 @@
+{
+  "brand": "Pinarello",
+  "model": "Grevil F",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://pinarello.com/global/en/bikes/gravel/competition/new-grevil-f/new-grevil-f9-sram-red-xplr-axs-1x13",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"seatTube": 410, "label": "470", "topTube": 530, "seatAngle": 74.5, "headAngle": 70.25, "chainstay": 430, "headTube": 115, "bbDrop": 72, "forkRake": 55, "forkLength": 405, "wheelbase": 1023.5, "reach": 368.4, "stack": 553.2},
+    {"seatTube": 440, "label": "500", "topTube": 545, "seatAngle": 74, "headAngle": 70.5, "chainstay": 430, "headTube": 130, "bbDrop": 72, "forkRake": 55, "forkLength": 405, "wheelbase": 1034.2, "reach": 376.1, "stack": 568.3},
+    {"seatTube": 470, "label": "530", "topTube": 558, "seatAngle": 73.75, "headAngle": 70.75, "chainstay": 430, "headTube": 150, "bbDrop": 67, "forkRake": 55, "forkLength": 405, "wheelbase": 1047, "reach": 383.7, "stack": 583.2},
+    {"seatTube": 490, "label": "550", "topTube": 570, "seatAngle": 73.5, "headAngle": 71.75, "chainstay": 430, "headTube": 160, "bbDrop": 67, "forkRake": 50, "forkLength": 405, "wheelbase": 1043, "reach": 390.4, "stack": 598.4},
+    {"seatTube": 510, "label": "575", "topTube": 587, "seatAngle": 73, "headAngle": 72, "chainstay": 430, "headTube": 175, "bbDrop": 67, "forkRake": 50, "forkLength": 405, "wheelbase": 1053.1, "reach": 398.2, "stack": 613.6},
+    {"seatTube": 545, "label": "600", "topTube": 607, "seatAngle": 72.5, "headAngle": 72.25, "chainstay": 430, "headTube": 195, "bbDrop": 67, "forkRake": 50, "forkLength": 405, "wheelbase": 1065.5, "reach": 406.9, "stack": 633.7}
+  ]
+}

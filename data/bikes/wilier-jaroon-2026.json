@@ -1,0 +1,15 @@
+{
+  "brand": "Wilier",
+  "model": "Jaroon",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.wilier.com/en/bikes/gravel/jaroon",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "topTube": 540, "seatTube": 440, "seatAngle": 74, "chainstay": 440, "headTube": 100, "headAngle": 70, "reach": 384, "stack": 548, "wheelbase": 1037},
+    {"label": "S", "topTube": 555, "seatTube": 470, "seatAngle": 74, "chainstay": 440, "headTube": 125, "headAngle": 70, "reach": 392, "stack": 567, "wheelbase": 1054},
+    {"label": "M", "topTube": 570, "seatTube": 500, "seatAngle": 74, "chainstay": 440, "headTube": 150, "headAngle": 70, "reach": 401, "stack": 587, "wheelbase": 1071},
+    {"label": "L", "topTube": 585, "seatTube": 530, "seatAngle": 74, "chainstay": 440, "headTube": 175, "headAngle": 70, "reach": 409, "stack": 606, "wheelbase": 1088},
+    {"label": "XL", "topTube": 600, "seatTube": 560, "seatAngle": 74, "chainstay": 440, "headTube": 200, "headAngle": 70, "reach": 417, "stack": 626, "wheelbase": 1104}
+  ]
+}

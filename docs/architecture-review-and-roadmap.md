@@ -1,6 +1,6 @@
 # Fit My Bike — Architecture Review & Engineering Roadmap
 
-> **Audit Date:** 2026-12-26 · **Status:** All Phase 1–3 findings (`#1`–`#10`) implemented in `v0.2` · **Test Suite:** 8 files / 116 tests passing (Vitest 5.1.2) · **Main Entry Bundle:** 271.9 kB (`89.9 kB` gzip, down 73% from 1,007.5 kB)
+> **Audit Date:** 2026-12-26 · **Status:** All Phase 1–3 findings (`#1`–`#10`) implemented in `v0.2` · **Test Suite:** 8 files / 162 tests passing (Vitest 5.1.2) · **Main Entry Bundle:** 271.9 kB (`89.9 kB` gzip, down 73% from 1,007.5 kB)
 
 ---
 

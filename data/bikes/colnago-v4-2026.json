@@ -1,0 +1,16 @@
+{
+  "brand": "Colnago",
+  "model": "V4",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.colnago.com/en-us/products/v4-bike",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "420", "reach": 370, "stack": 510, "forkLength": 379, "headTube": 103, "headAngle": 70.6, "seatAngle": 75.5, "chainstay": 408, "bbDrop": 72, "stem": 90, "barWidth": 390},
+    {"label": "455", "reach": 375, "stack": 522, "forkLength": 379, "headTube": 114, "headAngle": 71, "seatAngle": 75, "chainstay": 408, "bbDrop": 72, "stem": 100, "barWidth": 390},
+    {"label": "485", "reach": 383, "stack": 539, "forkLength": 379, "headTube": 130, "headAngle": 71.5, "seatAngle": 74.5, "chainstay": 408, "bbDrop": 72, "stem": 110, "barWidth": 390},
+    {"label": "530", "reach": 395, "stack": 575, "forkLength": 379, "headTube": 164, "headAngle": 72.5, "seatAngle": 73.5, "chainstay": 408, "bbDrop": 72, "stem": 120, "barWidth": 410},
+    {"label": "550", "reach": 403, "stack": 593, "forkLength": 379, "headTube": 181, "headAngle": 72.9, "seatAngle": 73, "chainstay": 408, "bbDrop": 72, "stem": 120, "barWidth": 410},
+    {"label": "570", "reach": 410, "stack": 612, "forkLength": 379, "headTube": 200, "headAngle": 73.1, "seatAngle": 73, "chainstay": 408, "bbDrop": 72, "stem": 130, "barWidth": 430}
+  ]
+}

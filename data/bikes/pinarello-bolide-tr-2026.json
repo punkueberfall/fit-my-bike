@@ -1,0 +1,14 @@
+{
+  "brand": "Pinarello",
+  "model": "Bolide TR",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://pinarello.com/global/en/bikes/road/competition/bolide-tr",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"seatTube": 472, "label": "450", "topTube": 480, "seatAngle": 78, "headAngle": 72, "chainstay": 395, "headTube": 90, "bbDrop": 65, "forkRake": 43, "forkLength": 373, "reach": 369, "stack": 492},
+    {"seatTube": 492, "label": "485", "topTube": 500, "seatAngle": 78, "headAngle": 72.5, "chainstay": 395, "headTube": 106, "bbDrop": 70, "forkRake": 43, "forkLength": 373, "reach": 386, "stack": 515},
+    {"seatTube": 507, "label": "520", "topTube": 520, "seatAngle": 78, "headAngle": 73, "chainstay": 395, "headTube": 120, "bbDrop": 70, "forkRake": 43, "forkLength": 373, "reach": 405, "stack": 530},
+    {"seatTube": 537, "label": "550", "topTube": 540, "seatAngle": 78, "headAngle": 73, "chainstay": 395, "headTube": 134, "bbDrop": 70, "forkRake": 43, "forkLength": 373, "reach": 424, "stack": 543}
+  ]
+}

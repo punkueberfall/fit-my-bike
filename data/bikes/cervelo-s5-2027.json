@@ -1,0 +1,16 @@
+{
+  "brand": "Cerv\u00e9lo",
+  "model": "S5",
+  "year": 2027,
+  "type": "road",
+  "source": "https://www.cervelo.com/products/s5-ultegra-di2-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "48", "reach": 367, "stack": 496, "bbDrop": 74.5, "chainstay": 405, "seatAngle": 73, "headAngle": 71, "forkRake": 58.5, "headTube": 64, "wheelbase": 973, "seatTube": 438, "topTube": 520},
+    {"label": "51", "reach": 376, "stack": 519, "bbDrop": 74.5, "chainstay": 405, "seatAngle": 73, "headAngle": 72, "forkRake": 52.5, "headTube": 82, "wheelbase": 974, "seatTube": 459, "topTube": 535},
+    {"label": "54", "reach": 384, "stack": 542, "bbDrop": 72, "chainstay": 405, "seatAngle": 73, "headAngle": 73, "forkRake": 46.5, "headTube": 104, "wheelbase": 975, "seatTube": 480, "topTube": 550},
+    {"label": "56", "reach": 392, "stack": 565, "bbDrop": 72, "chainstay": 405, "seatAngle": 73, "headAngle": 73.5, "forkRake": 43.5, "headTube": 125, "wheelbase": 982, "seatTube": 502, "topTube": 565},
+    {"label": "58", "reach": 401, "stack": 588, "bbDrop": 69.5, "chainstay": 405, "seatAngle": 73, "headAngle": 73.5, "forkRake": 43.5, "headTube": 152, "wheelbase": 999, "seatTube": 523, "topTube": 581},
+    {"label": "61", "reach": 409, "stack": 608, "bbDrop": 69.5, "chainstay": 405, "seatAngle": 73, "headAngle": 73.5, "forkRake": 43.5, "headTube": 173, "wheelbase": 1013, "seatTube": 542, "topTube": 595}
+  ]
+}

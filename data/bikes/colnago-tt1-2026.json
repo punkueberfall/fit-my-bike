@@ -1,0 +1,13 @@
+{
+  "brand": "Colnago",
+  "model": "TT1",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://www.colnago.com/en-us/products/tt1-bike",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "S", "reach": 396.5, "stack": 471.7, "headAngle": 72, "seatAngle": 77, "chainstay": 400, "bbDrop": 72},
+    {"label": "M", "reach": 406.5, "stack": 490.7, "headAngle": 72, "seatAngle": 77, "chainstay": 400, "bbDrop": 70},
+    {"label": "L", "reach": 426.5, "stack": 490.7, "headAngle": 72, "seatAngle": 77, "chainstay": 400, "bbDrop": 70}
+  ]
+}

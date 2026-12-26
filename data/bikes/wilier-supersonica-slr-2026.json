@@ -1,0 +1,13 @@
+{
+  "brand": "Wilier",
+  "model": "Supersonica SLR",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://www.wilier.com/en/bikes/road/supersonica-slr",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS/S", "topTube": 463, "seatTube": 513, "seatAngle": 82, "chainstay": 405, "headTube": 48, "headAngle": 72, "reach": 397, "stack": 470, "wheelbase": 972},
+    {"label": "M", "topTube": 488, "seatTube": 527, "seatAngle": 82, "chainstay": 405, "headTube": 74, "headAngle": 72, "reach": 418, "stack": 495, "wheelbase": 1001},
+    {"label": "L/XL", "topTube": 512, "seatTube": 546, "seatAngle": 82, "chainstay": 405, "headTube": 100, "headAngle": 72, "reach": 439, "stack": 520, "wheelbase": 1030}
+  ]
+}

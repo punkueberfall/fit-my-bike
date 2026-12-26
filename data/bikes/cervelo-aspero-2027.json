@@ -1,0 +1,16 @@
+{
+  "brand": "Cerv\u00e9lo",
+  "model": "\u00c1spero",
+  "year": 2027,
+  "type": "gravel",
+  "source": "https://www.cervelo.com/products/aspero-rival-axs-1-2027",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "48", "reach": 370, "stack": 505, "bbDrop": 78.5, "chainstay": 425, "seatAngle": 75, "headAngle": 71, "forkRake": 52, "headTube": 83, "wheelbase": 990, "seatTube": 437, "topTube": 512},
+    {"label": "51", "reach": 379, "stack": 530, "bbDrop": 78.5, "chainstay": 425, "seatAngle": 74, "headAngle": 71.5, "forkRake": 49, "headTube": 107, "wheelbase": 999, "seatTube": 461, "topTube": 532},
+    {"label": "54", "reach": 388, "stack": 555, "bbDrop": 76, "chainstay": 425, "seatAngle": 74, "headAngle": 72, "forkRake": 46, "headTube": 133, "wheelbase": 1010, "seatTube": 485, "topTube": 553},
+    {"label": "56", "reach": 397, "stack": 580, "bbDrop": 76, "chainstay": 425, "seatAngle": 73, "headAngle": 72, "forkRake": 46, "headTube": 159, "wheelbase": 1028, "seatTube": 510, "topTube": 575},
+    {"label": "58", "reach": 406, "stack": 605, "bbDrop": 73.5, "chainstay": 425, "seatAngle": 73, "headAngle": 72, "forkRake": 46, "headTube": 188, "wheelbase": 1046, "seatTube": 530, "topTube": 591},
+    {"label": "61", "reach": 415, "stack": 630, "bbDrop": 73.5, "chainstay": 425, "seatAngle": 73, "headAngle": 72, "forkRake": 46, "headTube": 214, "wheelbase": 1063, "seatTube": 554, "topTube": 608}
+  ]
+}

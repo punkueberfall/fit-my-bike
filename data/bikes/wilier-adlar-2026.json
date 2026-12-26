@@ -1,0 +1,15 @@
+{
+  "brand": "Wilier",
+  "model": "Adlar",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.wilier.com/en/bikes/gravel/adlar",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "topTube": 542, "seatTube": 440, "seatAngle": 75, "chainstay": 423, "headTube": 79, "headAngle": 70, "reach": 395, "stack": 538, "wheelbase": 1030},
+    {"label": "S", "topTube": 562, "seatTube": 470, "seatAngle": 74.5, "chainstay": 423, "headTube": 104, "headAngle": 70, "reach": 404, "stack": 562, "wheelbase": 1048},
+    {"label": "M", "topTube": 583, "seatTube": 500, "seatAngle": 74, "chainstay": 423, "headTube": 130, "headAngle": 70, "reach": 413, "stack": 586, "wheelbase": 1065},
+    {"label": "L", "topTube": 599, "seatTube": 530, "seatAngle": 74, "chainstay": 423, "headTube": 155, "headAngle": 70, "reach": 422, "stack": 610, "wheelbase": 1083},
+    {"label": "XL", "topTube": 621, "seatTube": 570, "seatAngle": 73.5, "chainstay": 423, "headTube": 181, "headAngle": 70, "reach": 431, "stack": 634, "wheelbase": 1101}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Winspace",
+  "model": "T1550 Gen 2",
+  "year": 2025,
+  "type": "road",
+  "source": "https://www.winspace.cc/products/t15502ndgen",
+  "retrieved": "2026-12-26",
+  "note": "Read from Winspace's official T1550 Gen 2 geometry chart image.",
+  "sizes": [
+    {"label": "XS", "stack": 504.72, "reach": 363, "headAngle": 70.7, "seatAngle": 75.1, "headTube": 105, "seatTube": 440, "topTube": 497.3, "chainstay": 408, "bbDrop": 72, "wheelbase": 969.11, "forkLength": 370, "forkRake": 50},
+    {"label": "S", "stack": 521.76, "reach": 372, "headAngle": 71.5, "seatAngle": 74.3, "headTube": 120, "seatTube": 470, "topTube": 518.66, "chainstay": 408, "bbDrop": 72, "wheelbase": 976.81, "forkLength": 370, "forkRake": 50},
+    {"label": "M", "stack": 534.88, "reach": 381, "headAngle": 72, "seatAngle": 74, "headTube": 130, "seatTube": 490, "topTube": 534.38, "chainstay": 408, "bbDrop": 72, "wheelbase": 979.26, "forkLength": 370, "forkRake": 44},
+    {"label": "L", "stack": 560.42, "reach": 388, "headAngle": 72.5, "seatAngle": 73.5, "headTube": 155, "seatTube": 520, "topTube": 554.01, "chainstay": 408, "bbDrop": 72, "wheelbase": 989.73, "forkLength": 370, "forkRake": 44},
+    {"label": "XL", "stack": 585.7, "reach": 397, "headAngle": 72.9, "seatAngle": 73, "headTube": 180, "seatTube": 550, "topTube": 576.07, "chainstay": 408, "bbDrop": 72, "wheelbase": 1002.67, "forkLength": 370, "forkRake": 44}
+  ]
+}

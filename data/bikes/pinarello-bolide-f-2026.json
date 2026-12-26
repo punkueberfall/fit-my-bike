@@ -1,0 +1,14 @@
+{
+  "brand": "Pinarello",
+  "model": "Bolide F TT",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://pinarello.com/global/en/bikes/road/competition/bolide-f",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"seatTube": 472, "label": "450", "topTube": 488, "seatAngle": 77, "headAngle": 72, "chainstay": 395, "headTube": 70, "bbDrop": 57, "forkRake": 43, "forkLength": 368.5, "reach": 380, "stack": 461},
+    {"seatTube": 492, "label": "485", "topTube": 507, "seatAngle": 77, "headAngle": 72.5, "chainstay": 395, "headTube": 82, "bbDrop": 62, "forkRake": 43, "forkLength": 368.5, "reach": 396, "stack": 479},
+    {"seatTube": 508, "label": "520", "topTube": 526, "seatAngle": 77, "headAngle": 73, "chainstay": 395, "headTube": 96, "bbDrop": 62, "forkRake": 43, "forkLength": 368.5, "reach": 413, "stack": 494},
+    {"seatTube": 521, "label": "550", "topTube": 545, "seatAngle": 77, "headAngle": 73, "chainstay": 395, "headTube": 110, "bbDrop": 62, "forkRake": 43, "forkLength": 368.5, "reach": 430, "stack": 507}
+  ]
+}

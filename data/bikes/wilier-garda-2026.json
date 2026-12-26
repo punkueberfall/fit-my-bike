@@ -1,0 +1,16 @@
+{
+  "brand": "Wilier",
+  "model": "Garda",
+  "year": 2026,
+  "type": "road",
+  "source": "https://www.wilier.com/en/bikes/road/garda",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "topTube": 512, "seatTube": 440, "seatAngle": 75.2, "chainstay": 409, "headTube": 112, "headAngle": 70.5, "reach": 373, "stack": 515, "wheelbase": 981},
+    {"label": "S", "topTube": 522, "seatTube": 465, "seatAngle": 75, "chainstay": 409, "headTube": 125, "headAngle": 71.7, "reach": 378, "stack": 531, "wheelbase": 981},
+    {"label": "M", "topTube": 541, "seatTube": 490, "seatAngle": 74, "chainstay": 411, "headTube": 144, "headAngle": 72.15, "reach": 383, "stack": 548, "wheelbase": 990},
+    {"label": "L", "topTube": 551, "seatTube": 520, "seatAngle": 74, "chainstay": 411, "headTube": 161, "headAngle": 72.65, "reach": 388, "stack": 566, "wheelbase": 996},
+    {"label": "XL", "topTube": 572, "seatTube": 550, "seatAngle": 73, "chainstay": 414, "headTube": 179, "headAngle": 72.8, "reach": 393, "stack": 584, "wheelbase": 1009},
+    {"label": "XXL", "topTube": 582, "seatTube": 580, "seatAngle": 73, "chainstay": 414, "headTube": 197, "headAngle": 73.1, "reach": 398, "stack": 602, "wheelbase": 1016}
+  ]
+}

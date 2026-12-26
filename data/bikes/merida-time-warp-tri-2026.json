@@ -1,0 +1,14 @@
+{
+  "brand": "Merida",
+  "model": "Time Warp Tri",
+  "year": 2026,
+  "type": "tri",
+  "source": "https://www.merida-bikes.com/en/bike/6595/time-warp-tri-10k",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XS", "seatTube": 460, "topTube": 490, "chainstay": 415, "headAngle": 71, "seatAngle": 77, "bbDrop": 55, "headTube": 110, "forkLength": 371, "reach": 376, "stack": 496, "wheelbase": 984},
+    {"label": "S", "seatTube": 500, "topTube": 510, "chainstay": 415, "headAngle": 72, "seatAngle": 76, "bbDrop": 55, "headTube": 130, "forkLength": 371, "reach": 381, "stack": 518, "wheelbase": 988},
+    {"label": "M", "seatTube": 540, "topTube": 550, "chainstay": 415, "headAngle": 72, "seatAngle": 76, "bbDrop": 70, "headTube": 130, "forkLength": 371, "reach": 417, "stack": 533, "wheelbase": 1022},
+    {"label": "L", "seatTube": 580, "topTube": 570, "chainstay": 415, "headAngle": 72, "seatAngle": 76, "bbDrop": 70, "headTube": 173, "forkLength": 371, "reach": 427, "stack": 574, "wheelbase": 1045}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "brand": "Merida",
+  "model": "Mission",
+  "year": 2026,
+  "type": "gravel",
+  "source": "https://www.merida-bikes.com/en/bike/6578/mission-10k",
+  "retrieved": "2026-12-26",
+  "sizes": [
+    {"label": "XXS", "seatTube": 445, "topTube": 522, "chainstay": 419, "headAngle": 70, "seatAngle": 74, "bbDrop": 72, "headTube": 103, "forkLength": 400, "forkRake": 45, "reach": 370, "stack": 529, "wheelbase": 997},
+    {"label": "XS", "seatTube": 470, "topTube": 532, "chainstay": 419, "headAngle": 70, "seatAngle": 74, "bbDrop": 72, "headTube": 117, "forkLength": 400, "forkRake": 45, "reach": 377, "stack": 542, "wheelbase": 1009},
+    {"label": "S", "seatTube": 490, "topTube": 543, "chainstay": 419, "headAngle": 71, "seatAngle": 74, "bbDrop": 72, "headTube": 126, "forkLength": 400, "forkRake": 45, "reach": 384, "stack": 555, "wheelbase": 1011},
+    {"label": "M", "seatTube": 510, "topTube": 560, "chainstay": 419, "headAngle": 72, "seatAngle": 73.5, "bbDrop": 72, "headTube": 137, "forkLength": 400, "forkRake": 45, "reach": 391, "stack": 569, "wheelbase": 1013},
+    {"label": "L", "seatTube": 530, "topTube": 571, "chainstay": 419, "headAngle": 72, "seatAngle": 73.5, "bbDrop": 72, "headTube": 153, "forkLength": 400, "forkRake": 45, "reach": 398, "stack": 584, "wheelbase": 1024},
+    {"label": "XL", "seatTube": 560, "topTube": 586, "chainstay": 419, "headAngle": 72.5, "seatAngle": 73.5, "bbDrop": 72, "headTube": 178, "forkLength": 400, "forkRake": 45, "reach": 405, "stack": 610, "wheelbase": 1035}
+  ]
+}

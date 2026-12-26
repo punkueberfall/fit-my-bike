@@ -1,0 +1,16 @@
+{
+  "brand": "Winspace",
+  "model": "G3 Gravel",
+  "year": 2025,
+  "type": "gravel",
+  "source": "https://www.winspace.cc/products/g3-gravel",
+  "retrieved": "2026-12-26",
+  "note": "Read from Winspace's official G3 Gravel geometry chart image.",
+  "sizes": [
+    {"label": "XS", "stack": 539, "reach": 363, "headAngle": 69.5, "seatAngle": 73.5, "headTube": 120, "seatTube": 440, "topTube": 523, "chainstay": 430, "bbDrop": 75, "wheelbase": 1018, "forkLength": 395, "forkRake": 54},
+    {"label": "S", "stack": 551, "reach": 370, "headAngle": 70, "seatAngle": 73.5, "headTube": 130, "seatTube": 460, "topTube": 533, "chainstay": 430, "bbDrop": 75, "wheelbase": 1024, "forkLength": 395, "forkRake": 54},
+    {"label": "M", "stack": 568, "reach": 377, "headAngle": 70.5, "seatAngle": 73.5, "headTube": 145, "seatTube": 480, "topTube": 545, "chainstay": 430, "bbDrop": 75, "wheelbase": 1029, "forkLength": 395, "forkRake": 51},
+    {"label": "L", "stack": 582, "reach": 388, "headAngle": 70.5, "seatAngle": 73.5, "headTube": 160, "seatTube": 510, "topTube": 560, "chainstay": 430, "bbDrop": 75, "wheelbase": 1045, "forkLength": 395, "forkRake": 51},
+    {"label": "XL", "stack": 601, "reach": 399, "headAngle": 70.5, "seatAngle": 73.5, "headTube": 180, "seatTube": 540, "topTube": 577, "chainstay": 430, "bbDrop": 75, "wheelbase": 1063, "forkLength": 395, "forkRake": 51}
+  ]
+}
