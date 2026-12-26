@@ -24,12 +24,14 @@ export function RiderStep({ rider: r, set }: { rider: RiderForm; set: (p: Partia
         <NumberField label={tr('Körpergröße', 'Height')} unit="cm" value={r.height} range={HEIGHT} onChange={(height) => set({ height })} placeholder="175" />
         <NumberField label={tr('Schrittlänge', 'Inseam')} unit="cm" value={r.inseam} range={INSEAM} onChange={(inseam) => set({ inseam })} placeholder="82.5"
           hint={tr('Barfuß an die Wand stellen, ein Buch waagerecht fest in den Schritt ziehen, vom Boden bis zur Buchkante messen. Nicht die Hosenlänge.', 'Stand barefoot against a wall, pull a book level and firmly up between your legs, measure floor to top edge. Not your trouser size.')} />
+        <NumberField label={tr('Rumpflänge', 'Torso length')} unit="cm" optional value={r.torso} range={[450, 750]} onChange={(torso) => set({ torso })}
+          hint={tr('Aufrecht sitzend: Sitzfläche bis zur kleinen Kerbe oben am Brustbein.', 'Sitting upright: seat surface to the notch at the top of the breastbone.')} />
         <NumberField label={tr('Schulterbreite', 'Shoulder width')} unit="cm" optional value={r.shoulderWidth} range={[300, 520]} onChange={(shoulderWidth) => set({ shoulderWidth })}
           hint={tr('Zwischen den knöchernen Spitzen oben auf den Schultern.', 'Between the bony tips on top of your shoulders.')} />
         <NumberField label={tr('Armlänge', 'Arm length')} unit="cm" optional value={r.arm} range={[450, 750]} onChange={(arm) => set({ arm })}
           hint={tr('Schulterspitze bis Handgelenk, Arm hängt.', 'Tip of the shoulder to the wrist, arm hanging.')} />
       </div>
-      {odd && <p className="error">{tr('Schrittlänge und Körpergröße passen nicht zusammen. Bitte nachmessen.', 'Inseam and height do not match. Please measure again.')}</p>}
+      {odd && <p className="error" role="alert">{tr('Schrittlänge und Körpergröße passen nicht zusammen. Bitte nachmessen.', 'Inseam and height do not match. Please measure again.')}</p>}
 
       <h3>{tr('Beweglichkeit in zwei Checks', 'Mobility in two checks')}</h3>
       <p className="hint">{tr('Grobe Einordnung reicht. Die Tests entscheiden, ob du eher aufrecht oder tief startest. Millimeter leiten wir daraus nicht ab, weil das wissenschaftlich nicht haltbar wäre.', 'A rough answer is enough. The checks decide whether you start more upright or lower. We never turn them into millimetres, because science does not support that.')}</p>

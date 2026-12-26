@@ -1,11 +1,15 @@
-import { useState } from 'react'
-import { frontalAdvice, trunkRange, type Advice } from '../core/fit.ts'
+import { useMemo, useState } from 'react'
+import { frontalAdvice, kneeRange, trunkRange, type Advice } from '../core/fit.ts'
 import SOURCES from '../core/sources.json'
 import { askAboutFit, getKey } from '../import/claude.ts'
 import { useTr, type Lang } from './i18n.ts'
-import type { Derived, State } from './state.ts'
+import {
+  defaultProfileName, exportProfileJson, loadProfiles, parseProfileJson,
+  removeProfile, upsertProfile, type SavedProfile,
+} from './profiles.ts'
+import { derive, type Derived, type SetState, type State } from './state.ts'
 
-export function ResultStep({ s, d, lang, go }: { s: State; d: Derived; lang: Lang; go: (step: number) => void }) {
+export function ResultStep({ s, d, lang, go, set }: { s: State; d: Derived; lang: Lang; go: (step: number) => void; set: SetState }) {
   const tr = useTr()
   if (!d.ready) return <Missing text={tr('Für ein Ergebnis fehlen noch Körpergröße und Schrittlänge.', 'Height and inseam are still missing for a result.')} button={tr('Maße eingeben', 'Enter measurements')} onClick={() => go(0)} />
   if (s.rider.redFlag) return (
@@ -28,10 +32,14 @@ export function ResultStep({ s, d, lang, go }: { s: State; d: Derived; lang: Lan
   const toCheck = advice.some((a) => a.status === 'check')
   const measured = Object.values(d.known).some(Boolean) || Boolean(s.video.side)
   const range = trunkRange(rider)
+  const [kneeLo, kneeHi] = kneeRange(rider)
   const groups: [Advice['status'], string][] = [
     ['change', tr('Das würden wir ändern', 'What we would change')], ['check', tr('Das solltest du prüfen', 'What you should check')],
     ['info', tr('Startwerte und Hinweise', 'Starting values and notes')], ['keep', tr('Das passt', 'What is fine')],
   ]
+  const sideBase = s.baseline?.side?.result
+  const sideNow = s.video.side
+
   return (
     <>
       <h2 className="verdict">{todo.length
@@ -49,12 +57,41 @@ export function ResultStep({ s, d, lang, go }: { s: State; d: Derived; lang: Lan
         return items.length > 0 && <section key={status} className={`group ${status}`}><h3>{title}</h3>{items.map((a) => <Card key={a.id} a={a} open={status === 'change'} />)}</section>
       })}
 
+      {sideBase && sideNow && (
+        <section>
+          <h3>{tr('Video-Vergleich: Vorher vs. Nachher', 'Video comparison: Before vs. After')}</h3>
+          <div className="scroll">
+            <table className="numbers">
+              <thead><tr><th /><th>{tr('Vorher', 'Before')}</th><th>{tr('Nachher', 'After')}</th><th>Δ</th></tr></thead>
+              <tbody>
+                {([
+                  [tr('Knie unten', 'Knee, bottom'), sideBase.kneeFlexionMin.value, sideNow.kneeFlexionMin.value],
+                  [tr('Knie oben', 'Knee, top'), sideBase.kneeFlexionMax.value, sideNow.kneeFlexionMax.value],
+                  [tr('Hüfte oben', 'Hip, top'), sideBase.hipAngleMin.value, sideNow.hipAngleMin.value],
+                  [tr('Rumpf', 'Trunk'), sideBase.trunkAngle.value, sideNow.trunkAngle.value],
+                ] as const).map(([label, before, after]) => {
+                  const delta = Math.round(after - before)
+                  return (
+                    <tr key={label}>
+                      <th>{label}</th>
+                      <td>{Math.round(before)}°</td>
+                      <td>{Math.round(after)}°</td>
+                      <td>{delta === 0 ? '±0°' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}°`}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {s.frame && <section>
         <h3>{tr('Deine Position in Zahlen', 'Your position in numbers')}</h3>
         <div className="scroll"><table className="numbers">
           <thead><tr><th /><th>{tr('Jetzt', 'Now')}</th><th>{tr('Danach', 'After')}</th><th>{tr('Ziel', 'Target')}</th></tr></thead>
           <tbody>
-            {([[tr('Rumpfwinkel', 'Trunk angle'), 'trunk', `${range.low}–${range.high}°`], [tr('Knie unten, Beugung', 'Knee flexion, bottom'), 'kneeMin', '30–40°'], [tr('Knie oben, Beugung', 'Knee flexion, top'), 'kneeMax', tr('bis 115°', 'up to 115°')]] as const).map(([name, k, goal]) => (
+            {([[tr('Rumpfwinkel', 'Trunk angle'), 'trunk', `${range.low}–${range.high}°`], [tr('Knie unten, Beugung', 'Knee flexion, bottom'), 'kneeMin', `${kneeLo}–${kneeHi}°`], [tr('Knie oben, Beugung', 'Knee flexion, top'), 'kneeMax', tr('bis 115°', 'up to 115°')]] as const).map(([name, k, goal]) => (
               <tr key={k}><th>{name}</th><td>{Math.round(result.before[k])}°</td><td>{Math.round(result.after[k])}°</td><td>{goal}</td></tr>))}
             <tr><th>{rider.discipline === 'tri' ? tr('Überhöhung zum Pad', 'Drop to the pads') : tr('Überhöhung zum Lenker', 'Drop to the bar')}</th><td>{Math.round(result.before.drop)} mm</td><td>{Math.round(result.after.drop)} mm</td><td>–</td></tr>
           </tbody>
@@ -62,10 +99,130 @@ export function ResultStep({ s, d, lang, go }: { s: State; d: Derived; lang: Lan
         <p className="hint">{tr('Vom Modell berechnet, mit durchschnittlichen Körperproportionen. Einzelne Winkel können um einige Grad abweichen.', 'Calculated by the model with average body proportions. Single angles can be off by a few degrees.')}</p>
       </section>}
 
+      <Profiles s={s} d={d} set={set} />
+
       {getKey() && <Ask advice={advice} lang={lang} d={d} />}
       <p className="fine">{tr('Fit My Bike ist kein Medizinprodukt und ersetzt keine Untersuchung. Dass Bikefitting Verletzungen verhindert, ist nicht belegt. Bei Schmerzen, die nach zwei bis drei Wochen nicht besser werden, geh zu Arzt, Physiotherapie oder einem Bikefitter vor Ort.', 'Fit My Bike is not a medical device and does not replace an examination. There is no proof that bike fitting prevents injuries. If pain does not improve within two to three weeks, see a doctor, a physiotherapist or a bike fitter in person.')}</p>
       <button onClick={() => print()}>{tr('Drucken oder als PDF sichern', 'Print or save as PDF')}</button>
     </>
+  )
+}
+
+function Profiles({ s, d, set }: { s: State; d: Derived; set: SetState }) {
+  const tr = useTr()
+  const [profiles, setProfiles] = useState<SavedProfile[]>(loadProfiles)
+  const [name, setName] = useState(() => defaultProfileName(s))
+  const [compareId, setCompareId] = useState<string>('')
+  const [status, setStatus] = useState('')
+
+  const compared = useMemo(() => {
+    const found = profiles.find((p) => p.id === compareId)
+    return found ? { profile: found, derived: derive(found.state) } : null
+  }, [profiles, compareId])
+
+  const onSave = () => {
+    const next = upsertProfile(profiles, name || defaultProfileName(s), s)
+    setProfiles(next)
+    setStatus(tr('Profil lokal gespeichert.', 'Profile saved locally.'))
+  }
+
+  const onExport = () => {
+    const json = exportProfileJson(s, name || defaultProfileName(s))
+    const blob = new Blob([json], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${(name || defaultProfileName(s)).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'fit-my-bike'}.json`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  async function onImport(file: File) {
+    const parsed = parseProfileJson(await file.text())
+    if (!parsed.ok) {
+      setStatus(
+        parsed.reason === 'version'
+          ? tr('Unbekannte Profil-Version.', 'Unsupported profile version.')
+          : tr('Die Datei ist kein gültiges Fit-My-Bike-Profil.', 'This file is not a valid Fit My Bike profile.'),
+      )
+      return
+    }
+    set(parsed.state)
+    setName(parsed.name)
+    setStatus(tr(`Profil „${parsed.name}“ geladen.`, `Loaded profile “${parsed.name}”.`))
+  }
+
+  return (
+    <details className="profiles">
+      <summary>{tr('Profile, JSON-Export & Rad-Vergleich', 'Profiles, JSON export & bike comparison')}</summary>
+      <p className="hint">{tr('Speichere mehrere Räder lokal im Browser, vergleiche zwei Setups nebeneinander oder exportiere deine Daten als JSON (100 % lokal).', 'Save multiple bikes locally in your browser, compare two setups side by side, or export your data as JSON (100% local).')}</p>
+      <div className="profile-bar">
+        <span className="input">
+          <input value={name} onChange={(e) => setName(e.target.value)} aria-label={tr('Profilname', 'Profile name')} placeholder={defaultProfileName(s)} />
+        </span>
+        <button type="button" onClick={onSave}>{tr('Profil speichern', 'Save profile')}</button>
+        <button type="button" onClick={onExport}>{tr('JSON exportieren', 'Export JSON')}</button>
+        <label className="button">
+          <input type="file" accept="application/json,.json" onChange={(e) => { if (e.target.files?.[0]) void onImport(e.target.files[0]); e.target.value = '' }} />
+          {tr('JSON importieren', 'Import JSON')}
+        </label>
+      </div>
+      {status && <p className="hint" role="status">{status}</p>}
+
+      {profiles.length > 0 && (
+        <ul className="profile-list">
+          {profiles.map((p) => (
+            <li key={p.id}>
+              <span><b>{p.name}</b> <small>({p.state.rider.discipline})</small></span>
+              <span className="profile-actions">
+                <button type="button" onClick={() => { set(p.state); setName(p.name) }}>{tr('Laden', 'Load')}</button>
+                <button type="button" aria-pressed={compareId === p.id} onClick={() => setCompareId(compareId === p.id ? '' : p.id)}>
+                  {compareId === p.id ? tr('Vergleich aus', 'Stop comparing') : tr('Vergleichen', 'Compare')}
+                </button>
+                <button type="button" className="link" onClick={() => { setProfiles(removeProfile(profiles, p.id)); if (compareId === p.id) setCompareId('') }}>
+                  {tr('Löschen', 'Delete')}
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {compared && (
+        <div className="scroll">
+          <table className="numbers">
+            <thead>
+              <tr>
+                <th />
+                <th>{tr('Aktuell', 'Current')}</th>
+                <th>{compared.profile.name}</th>
+                <th>Δ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {([
+                ['Stack', d.frame.stack, compared.derived.frame.stack, ' mm'],
+                ['Reach', d.frame.reach, compared.derived.frame.reach, ' mm'],
+                [tr('Sattelhöhe', 'Saddle height'), d.setup.saddleHeight, compared.derived.setup.saddleHeight, ' mm'],
+                [tr('Überhöhung', 'Drop'), d.result.before.drop, compared.derived.result.before.drop, ' mm'],
+                [tr('Rumpfwinkel', 'Trunk angle'), d.result.before.trunk, compared.derived.result.before.trunk, '°'],
+                [tr('Knie unten', 'Knee bottom'), d.result.before.kneeMin, compared.derived.result.before.kneeMin, '°'],
+              ] as const).map(([label, a, b, unit]) => {
+                const diff = Math.round(a - b)
+                return (
+                  <tr key={label}>
+                    <th>{label}</th>
+                    <td>{Math.round(a)}{unit}</td>
+                    <td>{Math.round(b)}{unit}</td>
+                    <td>{diff === 0 ? `±0${unit}` : `${diff > 0 ? '+' : '−'}${Math.abs(diff)}${unit}`}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </details>
   )
 }
 
@@ -116,7 +273,7 @@ function Ask({ advice, d, lang }: { advice: Advice[]; d: Derived; lang: Lang }) 
         <button className="primary" disabled={state === 'busy' || !question.trim()}>{tr('Fragen', 'Ask')}</button>
       </form>
       {answer && <p className="answer" aria-live="polite">{answer}</p>}
-      {state === 'error' && <p className="error">{tr('Keine Antwort von der Claude-API. Prüfe Key und Verbindung.', 'No reply from the Claude API. Check key and connection.')}</p>}
+      {state === 'error' && <p className="error" role="alert">{tr('Keine Antwort von der Claude-API. Prüfe Key und Verbindung.', 'No reply from the Claude API. Check key and connection.')}</p>}
       <p className="hint">{tr('Claude erklärt dein Ergebnis. Die Werte kommen aus den Regeln, nicht aus der Antwort.', 'Claude explains your result. The values come from the rules, not from the answer.')}</p>
     </section>
   )

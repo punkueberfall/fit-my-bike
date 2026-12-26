@@ -1,8 +1,16 @@
 import type { Bike, FrameSize, Setup } from '../core/bike.ts'
 import { fit, startSetup, type Rider } from '../core/fit.ts'
-import type { FrontalResult, SideResult } from '../video/signal.ts'
+import type { FrontalResult, SideResult } from '../core/videoTypes.ts'
+import { safeGet, safeSet } from './storage.ts'
 
 export type RiderForm = Omit<Rider, 'body'> & { height?: number; inseam?: number; arm?: number; torso?: number }
+
+export interface VideoSnapshot<T> {
+  result: T
+  savedAt: string
+  setup: Partial<Setup>
+}
+
 export interface State {
   rider: RiderForm
   frame: FrameSize | null
@@ -10,6 +18,12 @@ export interface State {
   bike: Pick<Bike, 'brand' | 'model' | 'sizes'> & { year?: number; source?: string; note?: string } | null
   setup: Partial<Setup>
   video: { side?: SideResult; front?: FrontalResult; rear?: FrontalResult }
+  /** Optional saved baseline clips for before/after comparison. */
+  baseline?: {
+    side?: VideoSnapshot<SideResult>
+    front?: VideoSnapshot<FrontalResult>
+    rear?: VideoSnapshot<FrontalResult>
+  }
 }
 
 /** Slow work passes a function, so it merges into the state at the end and not the one it started with. */
@@ -17,19 +31,22 @@ export type SetState = (p: Partial<State> | ((now: State) => Partial<State>)) =>
 
 export const EMPTY: State = {
   rider: { discipline: 'road', goal: 'comfort', hamstrings: 'normal', hips: 'free', pains: [], redFlag: false },
-  frame: null, bike: null, setup: {}, video: {},
+  frame: null, bike: null, setup: {}, video: {}, baseline: {},
 }
 
 const KEY = 'fitmybike.v1'
 export function load(): State {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
-    return saved ? { ...EMPTY, ...saved, rider: { ...EMPTY.rider, ...saved.rider } } : EMPTY
+    const raw = safeGet(KEY)
+    const saved = JSON.parse(raw ?? 'null')
+    return saved
+      ? { ...EMPTY, ...saved, rider: { ...EMPTY.rider, ...saved.rider }, video: saved.video ?? {}, baseline: saved.baseline ?? {} }
+      : EMPTY
   } catch {
     return EMPTY
   }
 }
-export const save = (s: State) => localStorage.setItem(KEY, JSON.stringify(s))
+export const save = (s: State) => { safeSet(KEY, JSON.stringify(s)) }
 
 /** Shown until the rider picks a bike, so the drawing is never empty. */
 export const EXAMPLE_FRAME: FrameSize = { label: 'M', stack: 565, reach: 382, headAngle: 72.8, seatAngle: 73.7, headTube: 145, seatTube: 500, chainstay: 415, bbDrop: 72, wheelbase: 995 }

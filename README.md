@@ -55,8 +55,10 @@ Open `http://localhost:5173`.
 ### Run Checks Locally
 
 ```bash
-npm test         # Vitest unit, signal-processing, rule-parity & 72-bike DB integrity tests (105 tests)
-npm run build    # TypeScript typecheck (tsc --noEmit) + Vite static production bundle in dist/
+npm run typecheck  # TypeScript strict typecheck (tsc --noEmit)
+npm run lint       # Oxlint static analysis
+npm test           # Vitest unit, signal-processing, architecture, profile & 72-bike DB tests (116 tests)
+npm run build      # Typecheck + code-split Vite static production bundle in dist/
 ```
 
 ---
@@ -78,9 +80,11 @@ Kostenloses, datenschutzfreundliches **Open-Source-Bikefitting für Rennrad, Gra
 git clone https://github.com/punkueberfall/fit-my-bike.git
 cd fit-my-bike
 npm install
-npm run dev      # Entwicklungsserver auf http://localhost:5173
-npm test         # 105 Vitest-Tests (Modell, Regeln, Video-Signal, Tabellen-Parser, 72 Bikes)
-npm run build    # TypeScript-Prüfung + statischer Build in dist/
+npm run dev        # Entwicklungsserver auf http://localhost:5173
+npm run typecheck  # TypeScript-Prüfung
+npm run lint       # Oxlint-Prüfung
+npm test           # 116 Vitest-Tests (Modell, Regeln, Architektur, Video-Signal, Profile, 72 Bikes)
+npm run build      # Typecheck + Code-Splitting-Build in dist/
 ```
 
 ---
@@ -102,10 +106,11 @@ All biomechanical ranges and citations live in [`docs/evidence.md`](docs/evidenc
 
 | Mechanism | Purpose & Privacy Boundary |
 | --- | --- |
-| **CSP (`index.html`)** | `connect-src 'self' blob: data: https://api.anthropic.com` — blocks MediaPipe usage telemetry to Google while allowing local WASM/model loading and optional user-initiated Claude calls. |
-| **`fitmybike.v1` (`localStorage`)** | Stores your rider measurements, selected bike/setup, and calculated video summary locally in your browser. Clear anytime via **Clear my entries**. |
-| **`fitmybike.lang` (`localStorage`)** | Stores your selected UI language (`de` / `en`). |
-| **`fitmybike.anthropicKey` (`localStorage`)** | Optional user-provided Anthropic API key. Stays strictly in your browser; only a geometry screenshot or finished JSON report is sent to `api.anthropic.com` when you explicitly trigger it. Videos are **never** sent. |
+| **CSP (`index.html`)** | `default-src 'self'`, `connect-src 'self' blob: data: https://api.anthropic.com`, `object-src 'none'`, `base-uri 'self'` — blocks MediaPipe usage telemetry to Google while allowing local WASM/model loading and optional user-initiated Claude calls. |
+| **`fitmybike.v1` (`localStorage`)** | Stores your rider measurements, selected bike/setup, video summary, and saved baseline clips locally in your browser. Clear anytime via **Clear my entries**. |
+| **`fitmybike.profiles.v1` (`localStorage`)** | Stores optional named multi-bike profiles locally for switching, side-by-side comparison, and JSON export/import. |
+| **`fitmybike.lang` & `fitmybike.theme` (`localStorage`)** | Stores your selected UI language (`de` / `en`) and optional Light / Dark / Auto theme preference. |
+| **`fitmybike.anthropicKey` (`localStorage` or `sessionStorage`)** | Optional user-provided Anthropic API key (supports session-only mode & 1-click clear). Only a validated geometry image or finished JSON report is sent to `api.anthropic.com` when you explicitly trigger it. Videos are **never** sent. |
 
 ---
 

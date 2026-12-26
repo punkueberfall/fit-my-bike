@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react'
 import type { Text } from '../core/fit.ts'
+import type { Measured, VideoProblem } from '../core/videoTypes.ts'
+import { analyseFrontalAsync, analyseSideAsync } from '../video/analyse.ts'
 import { MAX_SECONDS, trackVideo } from '../video/pose.ts'
-import { analyseFrontal, analyseSide, type Frame, type Measured, type VideoProblem } from '../video/signal.ts'
+import type { Frame } from '../video/signal.ts'
 import { useTr } from './i18n.ts'
 import type { Derived, SetState, State } from './state.ts'
 
@@ -31,23 +33,33 @@ export function VideoStep({ s, d, set, stop }: { s: State; d: Derived; set: SetS
         <li>{tr('Enge Kleidung, helles Licht, 15 bis 20 Sekunden, Querformat.', 'Tight clothing, bright light, 15 to 20 seconds, landscape.')}</li>
         <li>{tr('Hände an den Bremsgriffen, beim Triathlonrad auf dem Auflieger.', 'Hands on the brake hoods, or on the aero bars on a triathlon bike.')}</li>
       </ul>
-      {!d.ready && <p className="error">{tr('Bitte zuerst in Schritt 1 Größe und Schrittlänge eingeben. Daraus entsteht der Maßstab.', 'Please enter height and inseam in step 1 first. They set the scale.')}</p>}
+      {!d.ready && <p className="error" role="alert">{tr('Bitte zuerst in Schritt 1 Größe und Schrittlänge eingeben. Daraus entsteht der Maßstab.', 'Please enter height and inseam in step 1 first. They set the scale.')}</p>}
       {views.map(([view, name, how]) => <Clip key={view} view={view} name={name} how={how} s={s} d={d} set={set} stop={stop} />)}
     </>
   )
 }
 
+function deltaText(current: number, prev: number | undefined, unit = '°', decimals = 0): string | null {
+  if (prev === undefined) return null
+  const diff = current - prev
+  const rounded = decimals ? Number(diff.toFixed(decimals)) : Math.round(diff)
+  if (rounded === 0) return `±0${unit}`
+  return `${rounded > 0 ? '+' : '−'}${Math.abs(rounded)}${unit}`
+}
+
 function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; how: string; s: State; d: Derived; set: SetState; stop: AbortSignal }) {
   const tr = useTr()
   const canvas = useRef<HTMLCanvasElement>(null)
-  const abort = useRef<AbortController>(null)
+  const abort = useRef<AbortController | null>(null)
   const [progress, setProgress] = useState<number | null>(null)
+  const [analysing, setAnalysing] = useState(false)
   const [problem, setProblem] = useState<Text | null>(null)
   const done = s.video[view]
+  const base = s.baseline?.[view]
 
   function draw(video: HTMLVideoElement, frame?: Frame) {
     const c = canvas.current
-    if (!c) return
+    if (!c || !video.videoWidth) return
     const k = 640 / video.videoWidth
     if (c.width !== 640) { c.width = 640; c.height = Math.round(video.videoHeight * k) }
     const g = c.getContext('2d')!
@@ -66,40 +78,100 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
   async function run(file: File) {
     const control = new AbortController()
     abort.current = control
-    stop.addEventListener('abort', () => control.abort(), { once: true })
-    setProblem(null); setProgress(0)
+    const onStop = () => control.abort()
+    stop.addEventListener('abort', onStop, { once: true })
+    setProblem(null); setProgress(0); setAnalysing(false)
     if (canvas.current) canvas.current.width = 0
     try {
       const frames = await trackVideo(file, { start: 0, signal: control.signal, onProgress: (p, v, f) => { setProgress(p); draw(v, f) } })
       control.signal.throwIfAborted()
-      const result = view === 'side' ? analyseSide(frames, d.setup.crank) : analyseFrontal(frames, d.rider.body.height)
-      if ('problem' in result) { setProblem(PROBLEMS[result.problem]); set((now) => ({ video: { ...now.video, [view]: undefined } })) }
-      else set((now) => ({ video: { ...now.video, [view]: result } }))
+      setAnalysing(true)
+      const result = view === 'side'
+        ? await analyseSideAsync(frames, d.setup.crank, control.signal)
+        : await analyseFrontalAsync(frames, d.rider.body.height, control.signal)
+      control.signal.throwIfAborted()
+      if ('problem' in result) {
+        setProblem(PROBLEMS[result.problem])
+        set((now) => ({ video: { ...now.video, [view]: undefined } }))
+      } else {
+        set((now) => {
+          const prev = now.video[view]
+          const nextBaseline = prev && !now.baseline?.[view]
+            ? { ...now.baseline, [view]: { result: prev, savedAt: new Date().toISOString(), setup: now.setup } }
+            : now.baseline
+          return { video: { ...now.video, [view]: result }, baseline: nextBaseline }
+        })
+      }
     } catch (e) {
       if (!control.signal.aborted) { console.error(e); setProblem(PROBLEMS.unreadable) }
     } finally {
+      stop.removeEventListener('abort', onStop)
+      setAnalysing(false)
       setProgress(null)
     }
+  }
+
+  const saveAsBaseline = () => {
+    if (!done) return
+    set((now) => ({
+      baseline: {
+        ...now.baseline,
+        [view]: { result: done, savedAt: new Date().toISOString(), setup: now.setup },
+      },
+    }))
+  }
+
+  const clearBaseline = () => {
+    set((now) => ({
+      baseline: { ...now.baseline, [view]: undefined },
+    }))
   }
 
   const range = (m: Measured, unit = '°') => {
     const spread = Math.round((m.high - m.low) / 2)
     return `${Math.round(m.value)}${spread ? ` ± ${spread}` : ''}${unit}`
   }
+
+  const metric = (label: string, text: string, diff: string | null) => (
+    <div>
+      <dt>{label}</dt>
+      <dd>
+        {text}
+        {diff && <small className="delta"> ({diff})</small>}
+      </dd>
+    </div>
+  )
+
   return (
     <section className="clip">
       <h3>{name}</h3>
       <p className="hint">{how}</p>
       <canvas ref={canvas} width={0} height={0} hidden={progress === null && !done} />
       {progress === null ? (
-        <label className={`button ${d.ready ? '' : 'off'}`}>
-          <input type="file" accept="video/*" disabled={!d.ready} onChange={(e) => { if (e.target.files?.[0]) void run(e.target.files[0]); e.target.value = '' }} />
-          {done ? tr('Anderes Video wählen', 'Choose another clip') : tr('Video wählen', 'Choose a clip')}
-        </label>
+        <div className="clip-actions">
+          <label className={`button ${d.ready ? '' : 'off'}`}>
+            <input type="file" accept="video/*" disabled={!d.ready} onChange={(e) => { if (e.target.files?.[0]) void run(e.target.files[0]); e.target.value = '' }} />
+            {done ? tr('Neues Video wählen (Nachher)', 'Choose new clip (After)') : tr('Video wählen', 'Choose a clip')}
+          </label>
+          {done && (
+            <button type="button" onClick={saveAsBaseline}>
+              {base ? tr('Als neuen Vorher-Wert setzen', 'Update baseline') : tr('Als Vorher-Wert merken', 'Save as baseline')}
+            </button>
+          )}
+          {base && (
+            <button type="button" className="link" onClick={clearBaseline}>
+              {tr('Vorher-Vergleich löschen', 'Clear baseline')}
+            </button>
+          )}
+        </div>
       ) : (
         <div className="progress">
-          <progress value={progress} />
-          <span>{Math.round(progress * 100)} % · {tr(`Die ersten ${MAX_SECONDS} Sekunden werden Bild für Bild gemessen.`, `Measuring the first ${MAX_SECONDS} seconds frame by frame.`)}</span>
+          <progress value={analysing ? undefined : progress} />
+          <span>
+            {analysing
+              ? tr('Tretkurve und Konfidenzintervalle werden berechnet …', 'Calculating stroke curve and confidence intervals …')
+              : `${Math.round(progress * 100)} % · ${tr(`Die ersten ${MAX_SECONDS} Sekunden werden Bild für Bild gemessen.`, `Measuring the first ${MAX_SECONDS} seconds frame by frame.`)}`}
+          </span>
           <button onClick={() => abort.current?.abort()}>{tr('Abbrechen', 'Cancel')}</button>
         </div>
       )}
@@ -108,21 +180,22 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
         <>
           <dl className="values">
             {'kneeFlexionMin' in done ? <>
-              <div><dt>{tr('Knie unten', 'Knee, bottom')}</dt><dd>{range(done.kneeFlexionMin)}</dd></div>
-              <div><dt>{tr('Knie oben', 'Knee, top')}</dt><dd>{range(done.kneeFlexionMax)}</dd></div>
-              <div><dt>{tr('Hüfte oben', 'Hip, top')}</dt><dd>{range(done.hipAngleMin)}</dd></div>
-              <div><dt>{tr('Rumpf', 'Trunk')}</dt><dd>{range(done.trunkAngle)}</dd></div>
-              <div><dt>{tr('Schulter', 'Shoulder')}</dt><dd>{range(done.shoulderAngle)}</dd></div>
-              <div><dt>{tr('Ellbogen', 'Elbow')}</dt><dd>{range(done.elbowFlexion)}</dd></div>
+              {metric(tr('Knie unten', 'Knee, bottom'), range(done.kneeFlexionMin), deltaText(done.kneeFlexionMin.value, base && 'kneeFlexionMin' in base.result ? base.result.kneeFlexionMin.value : undefined))}
+              {metric(tr('Knie oben', 'Knee, top'), range(done.kneeFlexionMax), deltaText(done.kneeFlexionMax.value, base && 'kneeFlexionMin' in base.result ? base.result.kneeFlexionMax.value : undefined))}
+              {metric(tr('Hüfte oben', 'Hip, top'), range(done.hipAngleMin), deltaText(done.hipAngleMin.value, base && 'kneeFlexionMin' in base.result ? base.result.hipAngleMin.value : undefined))}
+              {metric(tr('Rumpf', 'Trunk'), range(done.trunkAngle), deltaText(done.trunkAngle.value, base && 'kneeFlexionMin' in base.result ? base.result.trunkAngle.value : undefined))}
+              {metric(tr('Schulter', 'Shoulder'), range(done.shoulderAngle), deltaText(done.shoulderAngle.value, base && 'kneeFlexionMin' in base.result ? base.result.shoulderAngle.value : undefined))}
+              {metric(tr('Ellbogen', 'Elbow'), range(done.elbowFlexion), deltaText(done.elbowFlexion.value, base && 'kneeFlexionMin' in base.result ? base.result.elbowFlexion.value : undefined))}
             </> : <>
-              <div><dt>{tr('Knie links', 'Knee, left')}</dt><dd>{range(done.kneeTravel.left, ' mm')}</dd></div>
-              <div><dt>{tr('Knie rechts', 'Knee, right')}</dt><dd>{range(done.kneeTravel.right, ' mm')}</dd></div>
-              <div><dt>{tr('Becken', 'Pelvis')}</dt><dd>{done.pelvicTilt.value.toFixed(1)}°</dd></div>
-              <div><dt>{tr('Schultern', 'Shoulders')}</dt><dd>{done.shoulderTilt.value.toFixed(1)}°</dd></div>
+              {metric(tr('Knie links', 'Knee, left'), range(done.kneeTravel.left, ' mm'), deltaText(done.kneeTravel.left.value, base && 'kneeTravel' in base.result ? base.result.kneeTravel.left.value : undefined, ' mm'))}
+              {metric(tr('Knie rechts', 'Knee, right'), range(done.kneeTravel.right, ' mm'), deltaText(done.kneeTravel.right.value, base && 'kneeTravel' in base.result ? base.result.kneeTravel.right.value : undefined, ' mm'))}
+              {metric(tr('Becken', 'Pelvis'), `${done.pelvicTilt.value.toFixed(1)}°`, deltaText(done.pelvicTilt.value, base && 'kneeTravel' in base.result ? base.result.pelvicTilt.value : undefined, '°', 1))}
+              {metric(tr('Schultern', 'Shoulders'), `${done.shoulderTilt.value.toFixed(1)}°`, deltaText(done.shoulderTilt.value, base && 'kneeTravel' in base.result ? base.result.shoulderTilt.value : undefined, '°', 1))}
             </>}
           </dl>
           <p className="hint">
             {done.strokes} {tr('Umdrehungen', 'turns')}, {Math.round(done.cadence)} rpm, {Math.round(done.usable * 100)} % {tr('der Bilder nutzbar.', 'of frames usable.')}{' '}
+            {base && <>{tr('Werte in Klammern zeigen die Veränderung gegenüber dem gespeicherten Vorher-Clip.', 'Values in parentheses show the change vs. your saved baseline clip.')}{' '}</>}
             {tr('Die Pose-AI weicht bei Knie und Hüfte typischerweise 3 bis 6° ab. Vergleiche vor und nach einer Änderung sind verlässlicher als der einzelne Wert.', 'Pose AI is typically off by 3 to 6° at knee and hip. Comparing before and after a change is more reliable than a single value.')}
           </p>
         </>

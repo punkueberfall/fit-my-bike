@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { SideResult } from '../video/signal.ts'
+import type { SideResult } from './videoTypes.ts'
 import type { FrameSize } from './bike.ts'
-import { fit, frontalAdvice, kneeToSaddle, position, rankSizes, saddleHeightStart, startSetup, trunkRange, type Advice, type Rider } from './fit.ts'
+import { fit, frontalAdvice, kneeRange, kneeToSaddle, position, rankSizes, saddleHeightStart, startSetup, trunkRange, type Advice, type Rider } from './fit.ts'
 import { segments } from './rider.ts'
 import sources from './sources.json'
 
@@ -39,10 +39,24 @@ describe('saddle height', () => {
     const s = startSetup(rider, M)
     const high = fit(rider, M, s, all, video(24))
     expect(high.recommended.saddleHeight).toBeLessThan(s.saddleHeight)
-    expect(find(fit(rider, M, s, all, video(48)).advice, 'saddleHeight').status).toBe('check')
-    expect(fit(rider, M, s, all, video(48)).recommended.saddleHeight).toBe(s.saddleHeight)
-    const hurting = fit({ ...rider, pains: ['kneeFront'] }, M, s, all, video(48))
+    expect(find(fit(rider, M, s, all, video(51)).advice, 'saddleHeight').status).toBe('check')
+    expect(fit(rider, M, s, all, video(51)).recommended.saddleHeight).toBe(s.saddleHeight)
+    const hurting = fit({ ...rider, pains: ['kneeFront'] }, M, s, all, video(51))
     expect(hurting.recommended.saddleHeight).toBeGreaterThan(s.saddleHeight)
+  })
+  it('uses intensity-based dynamic knee ranges (33-43 comfort vs 30-40 performance)', () => {
+    expect(kneeRange({ goal: 'comfort' })).toEqual([33, 43])
+    expect(kneeRange({ goal: 'performance' })).toEqual([30, 40])
+    const s = startSetup(rider, M)
+    // 31° is inside performance (30-40) but too straight for comfort (33-43)
+    expect(find(fit({ ...rider, goal: 'performance' }, M, s, all, video(31)).advice, 'saddleHeight').status).toBe('keep')
+    expect(find(fit({ ...rider, goal: 'comfort' }, M, s, all, video(31)).advice, 'saddleHeight').status).toBe('change')
+  })
+  it('propagates optional torso length into trunk position', () => {
+    const s = startSetup(rider, M)
+    const shortTorso = position({ ...rider, body: { ...rider.body, torso: 520 } }, M, s)
+    const longTorso = position({ ...rider, body: { ...rider.body, torso: 650 } }, M, s)
+    expect(longTorso.trunk).not.toBeCloseTo(shortTorso.trunk, 1)
   })
   it('converts degrees to millimetres like the literature (1.9 to 2.6 mm per degree)', () => {
     const seg = segments({ height: 1740, inseam: 820 })

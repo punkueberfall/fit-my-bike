@@ -64,6 +64,8 @@ describe('side view', () => {
     expect(analyseSide(film({ seconds: 2 }), CRANK)).toEqual({ problem: 'tooShort' })
     expect(analyseSide(film({ rpm: 0 }), CRANK)).toEqual({ problem: 'notPedalling' })
     expect(analyseSide([], CRANK)).toEqual({ problem: 'noRider' })
+    const zeroDuration = film().map((f) => ({ ...f, t: 0 }))
+    expect(analyseSide(zeroDuration, CRANK)).toEqual({ problem: 'tooShort' })
     const angled = film().map((f) => ({ ...f, points: f.points.map((p, n) => (n === 11 ? { ...p, x: p.x + 90 } : p)) }))
     expect(analyseSide(angled, CRANK)).toEqual({ problem: 'notSquare' })
   })
@@ -94,5 +96,22 @@ describe('front view', () => {
     expect(r.kneeTravel.right.value).toBeLessThan(12)
     expect(Math.abs(r.pelvicTilt.value - 4)).toBeLessThan(1)
     expect(Math.abs(r.cadence - 88)).toBeLessThan(2)
+  })
+  it('rejects short, static, and zero-duration frontal clips cleanly', () => {
+    expect(analyseFrontal(front(40, 2, 2), 1740)).toEqual({ problem: 'tooShort' })
+    expect(analyseFrontal(front(40, 2).map((f) => ({ ...f, t: 0 })), 1740)).toEqual({ problem: 'tooShort' })
+    expect(analyseFrontal([], 1740)).toEqual({ problem: 'noRider' })
+  })
+  it('handles intermittent occlusion in frontal clips without NaN', () => {
+    const occluded = front(35, 2.5).map((f, idx) =>
+      idx % 10 === 0
+        ? { ...f, points: f.points.map((p) => ({ ...p, visibility: 0.1 })) }
+        : f,
+    )
+    const r = analyseFrontal(occluded, 1740)
+    if ('problem' in r) throw new Error(r.problem)
+    expect(r.usable).toBeCloseTo(0.9, 1)
+    expect(Number.isFinite(r.cadence)).toBe(true)
+    expect(r.kneeTravel.left.value).toBeGreaterThan(22)
   })
 })

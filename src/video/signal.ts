@@ -1,4 +1,6 @@
 import { angleAt, deg, dist, rad, type Point } from '../core/math.ts'
+import type { FrontalResult, Measured, SideResult, VideoProblem } from '../core/videoTypes.ts'
+export type { FrontalResult, Measured, SideResult, VideoProblem } from '../core/videoTypes.ts'
 
 /** MediaPipe landmark numbers, left side; right side is +1. */
 const LM = { shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 } as const
@@ -9,7 +11,6 @@ const LEG: JointName[] = ['knee', 'ankle', 'heel', 'toe']
 export interface Landmark extends Point { visibility: number }
 /** One video frame: time in seconds, landmarks in pixels with y pointing down. */
 export interface Frame { t: number; points: Landmark[] }
-export interface Measured { value: number; low: number; high: number }
 
 type Side = Record<JointName, Landmark>
 const MIN_VISIBILITY = 0.4
@@ -165,26 +166,6 @@ const min = (c: number[]) => Math.min(...c)
 const max = (c: number[]) => Math.max(...c)
 const mean = (c: number[]) => c.reduce((s, v) => s + v, 0) / c.length
 
-export interface SideResult {
-  kneeFlexionMin: Measured
-  kneeFlexionMax: Measured
-  hipAngleMin: Measured
-  trunkAngle: Measured
-  shoulderAngle: Measured
-  elbowFlexion: Measured
-  /** Total ankle movement over the stroke. */
-  ankleRange: Measured
-  /** mm, knee ahead of the pedal spindle at 3 o'clock. */
-  kneeOverSpindle: Measured
-  cadence: number
-  strokes: number
-  usable: number
-  legSwaps: number
-  side: 'left' | 'right'
-}
-
-export type VideoProblem = 'noRider' | 'notPedalling' | 'tooShort' | 'notSquare'
-
 export function analyseSide(frames: Frame[], crankLength: number): SideResult | { problem: VideoProblem } {
   if (frames.length < 30) return { problem: 'noRider' }
   const visible = (s: 0 | 1) => mean(frames.map((f) => mean(NAMES.map((n) => f.points[LM[n] + s].visibility))))
@@ -209,6 +190,7 @@ export function analyseSide(frames: Frame[], crankLength: number): SideResult | 
   const phase = unwrap(ball.map((b) => (deg(Math.atan2(b.x - circle.x, b.y - circle.y)) + 360) % 360))
   const turns = (phase.at(-1)! - phase[0]) / 360
   const minutes = (good.at(-1)!.t - good[0].t) / 60
+  if (!Number.isFinite(minutes) || minutes <= 0) return { problem: 'tooShort' }
   if (turns < 1) return { problem: 'notPedalling' }
   if (turns < 5) return { problem: 'tooShort' }
 
@@ -229,19 +211,6 @@ export function analyseSide(frames: Frame[], crankLength: number): SideResult | 
     usable, legSwaps,
     side: side ? 'right' : 'left',
   }
-}
-
-export interface FrontalResult {
-  /** Sideways travel of each knee over the stroke, mm. */
-  kneeTravel: { left: Measured; right: Measured }
-  /** Mean knee position inside (-) or outside (+) the hip-ankle line, mm. */
-  kneeOffset: { left: number; right: number }
-  /** Side-to-side tilt of the pelvis and shoulders over the stroke, degrees. */
-  pelvicTilt: Measured
-  shoulderTilt: Measured
-  cadence: number
-  strokes: number
-  usable: number
 }
 
 /** Front or rear view. `bodyHeight` in mm sets the scale through the shank (0.246 of height). */
@@ -266,11 +235,14 @@ export function analyseFrontal(frames: Frame[], bodyHeight: number): FrontalResu
   const phase = unwrap(s.map((v, i) => (deg(Math.atan2(-slope[i] / omega, v)) + 360) % 360))
   const turns = (phase.at(-1)! - phase[0]) / 360
   const minutes = (good.at(-1)!.t - good[0].t) / 60
+  if (!Number.isFinite(minutes) || minutes <= 0) return { problem: 'tooShort' }
   // The feet foreshorten little in this view; the longest visible shank is the one seen square-on.
   const shanks = good.flatMap((f) => ([0, 1] as const).map((q) => dist(at(f, 'knee', q), at(f, 'ankle', q)))).sort((a, b) => a - b)
-  const mm = (0.246 * bodyHeight) / quantile(shanks, 0.95)
-  if (turns < 1 || rms(s) * mm < 20) return { problem: 'notPedalling' }
-  if (turns < 5) return { problem: 'tooShort' }
+  const scaleShank = quantile(shanks, 0.95)
+  if (!Number.isFinite(scaleShank) || scaleShank <= 0) return { problem: 'noRider' }
+  const mm = (0.246 * bodyHeight) / scaleShank
+  if (Math.abs(turns) < 1 || rms(s) * mm < 20) return { problem: 'notPedalling' }
+  if (Math.abs(turns) < 5) return { problem: 'tooShort' }
 
   const outward = (f: Frame, side: 0 | 1) => {
     const h = at(f, 'hip', side)

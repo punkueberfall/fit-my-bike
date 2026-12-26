@@ -2,13 +2,86 @@ import type { FrameSize } from '../core/bike.ts'
 
 // Optional features. They run only with the user's own API key, which stays in this browser.
 const KEY = 'fitmybike.anthropicKey'
-export const getKey = () => localStorage.getItem(KEY) ?? ''
-export const setKey = (k: string) => (k ? localStorage.setItem(KEY, k.trim()) : localStorage.removeItem(KEY))
+const SESSION_FLAG = 'fitmybike.anthropicSessionOnly'
+const MODEL_KEY = 'fitmybike.anthropicModel'
 
-const MODEL = 'claude-opus-5-6'
+export const CLAUDE_MODELS = [
+  { id: 'claude-sonnet-4-6', label: 'Claude Sonnet 4.6 (recommended · lower cost)' },
+  { id: 'claude-opus-5-6', label: 'Claude Opus 5.6 (highest OCR accuracy)' },
+] as const
+
+const DEFAULT_MODEL = 'claude-sonnet-4-6'
 const FALLBACK = { betas: ['server-side-fallback-2026-07-01' as const], fallbacks: 'default' as const }
+const ALLOWED_MIME = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif'] as const)
+type AllowedImageMime = 'image/png' | 'image/jpeg' | 'image/webp' | 'image/gif'
 
-export type AiError = 'key' | 'busy' | 'offline' | 'failed'
+function readStore(kind: 'local' | 'session', k: string): string {
+  try {
+    const s = kind === 'local' ? globalThis.localStorage : globalThis.sessionStorage
+    return s?.getItem(k) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function writeStore(kind: 'local' | 'session', k: string, v: string | null) {
+  try {
+    const s = kind === 'local' ? globalThis.localStorage : globalThis.sessionStorage
+    if (!s) return
+    if (v) s.setItem(k, v)
+    else s.removeItem(k)
+  } catch {
+    // Ignore restricted/private-mode storage errors.
+  }
+}
+
+export const isSessionOnly = () => readStore('local', SESSION_FLAG) === '1'
+
+export function setSessionOnly(sessionOnly: boolean) {
+  const current = getKey()
+  writeStore('local', SESSION_FLAG, sessionOnly ? '1' : null)
+  if (sessionOnly) {
+    writeStore('local', KEY, null)
+    writeStore('session', KEY, current || null)
+  } else {
+    writeStore('session', KEY, null)
+    writeStore('local', KEY, current || null)
+  }
+}
+
+export const getKey = () => readStore('session', KEY) || readStore('local', KEY)
+
+export function setKey(k: string) {
+  const clean = k.trim()
+  if (isSessionOnly()) {
+    writeStore('local', KEY, null)
+    writeStore('session', KEY, clean || null)
+  } else {
+    writeStore('session', KEY, null)
+    writeStore('local', KEY, clean || null)
+  }
+}
+
+export function clearKey() {
+  writeStore('local', KEY, null)
+  writeStore('session', KEY, null)
+}
+
+export const getModel = () => readStore('local', MODEL_KEY) || DEFAULT_MODEL
+export const setModel = (model: string) => writeStore('local', MODEL_KEY, model.trim() || null)
+
+export type AiError = 'key' | 'busy' | 'offline' | 'unsupported' | 'failed'
+
+export function normalizeImageMime(file: Pick<File, 'type' | 'name'>): AllowedImageMime | null {
+  const mime = file.type.toLowerCase().trim()
+  if (ALLOWED_MIME.has(mime as AllowedImageMime)) return mime as AllowedImageMime
+  const ext = file.name.toLowerCase().split('.').pop()
+  if (ext === 'png') return 'image/png'
+  if (ext === 'jpg' || ext === 'jpeg') return 'image/jpeg'
+  if (ext === 'webp') return 'image/webp'
+  if (ext === 'gif') return 'image/gif'
+  return null
+}
 
 async function connect() {
   const { default: Anthropic } = await import('@anthropic-ai/sdk')
@@ -54,17 +127,19 @@ const toBase64 = (file: File) =>
 
 /** Read a geometry chart from a picture. The caller shows the result for review before using it. */
 export async function readChart(image: File): Promise<FrameSize[] | { error: AiError }> {
+  const mediaType = normalizeImageMime(image)
+  if (!mediaType) return { error: 'unsupported' }
   const { client, explain } = await connect()
   try {
     const { betaJSONSchemaOutputFormat } = await import('@anthropic-ai/sdk/helpers/beta/json-schema')
     const reply = await client.beta.messages.parse({
       ...FALLBACK,
-      model: MODEL,
-      max_tokens: 16000,
+      model: getModel(),
+      max_tokens: 4096,
       messages: [{
         role: 'user',
         content: [
-          { type: 'image', source: { type: 'base64', media_type: image.type as 'image/png', data: await toBase64(image) } },
+          { type: 'image', source: { type: 'base64', media_type: mediaType, data: await toBase64(image) } },
           {
             type: 'text',
             text: 'This is a bicycle geometry chart. Return every frame size with the values printed in the chart. '
@@ -89,9 +164,9 @@ export async function askAboutFit(question: string, report: string, language: 'd
   try {
     const stream = client.beta.messages.stream({
       ...FALLBACK,
-      model: MODEL,
-      max_tokens: 16000,
-      output_config: { effort: 'medium' },
+      model: getModel(),
+      max_tokens: 1024,
+      output_config: { effort: 'low' },
       system: 'You explain a bike fit report to the rider. The report was calculated from cited rules. '
         + 'Explain its reasoning in plain words and stay with its numbers. Do not invent other target values or sources; '
         + 'when the report does not cover something, say so. For numbness that persists, sharp pain, swelling or pain off the bike, '

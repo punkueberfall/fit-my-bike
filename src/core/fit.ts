@@ -1,7 +1,7 @@
 import { bikePoints, handPoint, SADDLE_NOSE_TO_SEAT, saddleSeat, type Discipline, type FrameSize, type Setup } from './bike.ts'
 import { clamp, rad, type Point } from './math.ts'
 import { handFor, hipPoint, segments, stroke, upperBody, type Body, type Segments } from './rider.ts'
-import type { FrontalResult, SideResult } from '../video/signal.ts'
+import type { FrontalResult, SideResult } from './videoTypes.ts'
 
 // Every target below comes from docs/evidence.md. Keys name the sources listed there.
 // Grades: A several studies or a review, B single studies, C fitter consensus, D weak or assumed.
@@ -47,6 +47,10 @@ const has = (r: Rider, ...p: Pain[]) => p.some((x) => r.pains.includes(x))
 
 export const ELBOW = 25
 export const KNEE_RANGE = [30, 40] as const
+/** Dynamic knee flexion targets at max extension / BDC by intensity (Swart & Holliday 2019, Millour et al. 2019). */
+export function kneeRange(r: Pick<Rider, 'goal'>): readonly [number, number] {
+  return r.goal === 'comfort' ? [33, 43] : [30, 40]
+}
 export const KNEE_TOP_LIMIT = 115
 const SHOULDER_LIMIT = 90
 /** Hip, shoulder joint, elbow on aero bars. Fitters who measure at the collarbone quote 80 to 85° for the same posture. */
@@ -229,27 +233,28 @@ function saddleHeight(r: Rider, s: Setup, known: boolean, seg: Segments, video?:
   }
   if (video) {
     const k = Math.round(video.kneeFlexionMin.value)
-    const [low, high] = KNEE_RANGE
+    const [low, high] = kneeRange(r)
     const target = (v: number) => t(`${mm(v)} (${signed(v - s.saddleHeight)})`, `${mm(v)} (${signed(v - s.saddleHeight)})`)
-    const sources = ['MILLOUR19', 'BINI22', 'BINI23b', 'CW-SH']
+    const sources = ['SWART19', 'MILLOUR19', 'BINI22', 'BINI23b', 'CW-SH']
+    const grade: Grade = 'A'
     if (k < low) {
       const v = Math.round(s.saddleHeight + clamp(kneeToSaddle(seg, k, low + 3), -20, 0))
-      return { value: v, advice: { ...base, status: 'change', grade: 'B', sources, target: target(v), how: steps(v - s.saddleHeight),
-        reason: t(`Im Video streckst du das Knie bis auf ${k}° Beugung. Empfohlen sind ${low} bis ${high}°. Die Kamera-Auswertung zeigt das Knie eher zu stark gebeugt als zu gestreckt, der Befund „zu hoch“ ist deshalb belastbar.`,
-          `On video your knee straightens to ${k}° of flexion. ${low} to ${high}° is recommended. Camera tracking tends to read the knee as too bent, not too straight, so "too high" is a solid finding.`) } }
+      return { value: v, advice: { ...base, status: 'change', grade, sources, target: target(v), how: steps(v - s.saddleHeight),
+        reason: t(`Im Video streckst du das Knie bis auf ${k}° Beugung. Empfohlen sind ${low} bis ${high}° (${r.goal === 'comfort' ? 'moderate Intensität / Komfort' : 'hohe Intensität / Tempo'}). Die Kamera-Auswertung zeigt das Knie eher zu stark gebeugt als zu gestreckt, der Befund „zu hoch“ ist deshalb belastbar.`,
+          `On video your knee straightens to ${k}° of flexion. ${low} to ${high}° is recommended (${r.goal === 'comfort' ? 'moderate intensity / comfort' : 'high intensity / speed'}). Camera tracking tends to read the knee as too bent, not too straight, so "too high" is a solid finding.`) } }
     }
     const lowSign = known && s.saddleHeight < est.low ? t('Deine Sattelhöhe liegt auch unter dem Bereich aus deiner Schrittlänge.', 'Your saddle is also below the range that follows from your inseam.')
       : has(r, 'kneeFront') ? t('Dazu passen deine Beschwerden vorn am Knie.', 'Your pain at the front of the knee points the same way.') : null
     if (k > high + 6 && lowSign) {
       const v = Math.round(s.saddleHeight + clamp(kneeToSaddle(seg, k, high - 2), 0, 20))
-      return { value: v, advice: { ...base, status: 'change', grade: 'B', sources, target: target(v), how: steps(v - s.saddleHeight),
+      return { value: v, advice: { ...base, status: 'change', grade, sources, target: target(v), how: steps(v - s.saddleHeight),
         reason: t(`Im Video bleibt das Knie unten bei ${k}° Beugung, empfohlen sind ${low} bis ${high}°. ${lowSign.de}`, `On video the knee stays bent at ${k}° at the bottom; ${low} to ${high}° is recommended. ${lowSign.en}`) } }
     }
-    if (k > high) return { value: s.saddleHeight, advice: { ...base, status: 'check', grade: 'B', sources, target: t('Vorerst so lassen', 'Leave it for now'),
+    if (k > high) return { value: s.saddleHeight, advice: { ...base, status: 'check', grade, sources, target: t('Vorerst so lassen', 'Leave it for now'),
       reason: t(`Gemessen: ${k}° Beugung unten, empfohlen sind ${low} bis ${high}°. Die Pose-AI liest das Knie aber systematisch zu stark gebeugt, und ein zweites Anzeichen für einen zu tiefen Sattel fehlt. Allein deshalb solltest du ihn nicht höher stellen.`,
         `Measured: ${k}° of flexion at the bottom; ${low} to ${high}° is recommended. But pose tracking reads the knee as too bent, and there is no second sign of a low saddle. Do not raise it on this alone.`),
       how: t('Wenn du es testen willst: 2 mm höher, zwei Ausfahrten, dann mit gleicher Kameraposition neu filmen.', 'To test it: 2 mm up, two rides, then film again from the same camera position.') } }
-    return { value: s.saddleHeight, advice: { ...base, status: 'keep', grade: 'B', sources, target: t('Passt', 'Good'),
+    return { value: s.saddleHeight, advice: { ...base, status: 'keep', grade, sources, target: t('Passt', 'Good'),
       reason: t(`Im Video streckst du das Knie bis auf ${k}° Beugung. Das liegt im empfohlenen Bereich von ${low} bis ${high}°.`, `On video your knee straightens to ${k}° of flexion, inside the recommended ${low} to ${high}°.`) } }
   }
   const sources = ['CW-SH', 'FERRER12', 'PEVELER07', 'ENCARN21', 'BINI22']
