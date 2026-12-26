@@ -18,19 +18,20 @@
 
 ## Why Fit My Bike?
 
-- **AI Measures, Cited Rules Decide:** MediaPipe Pose Landmarker extracts joint trajectories frame by frame on your device; a deterministic signal pipeline (two-state Viterbi leg untangling, Huber-reweighted Fourier stroke fitting, and block-bootstrap 95% confidence intervals) converts them into angles. Pure, reproducible rules in [`src/core/fit.ts`](src/core/fit.ts) compare those angles against published literature in [`docs/evidence.md`](docs/evidence.md) and grade every recommendation **A** to **D**.
+- **AI Measures, Cited Rules Decide:** MediaPipe Pose Landmarker extracts joint trajectories frame by frame on your device (cached across clips); a Web Worker runs two-state Viterbi leg untangling, Huber-reweighted Fourier stroke fitting, and block-bootstrap 95% confidence intervals. Pure, reproducible rules in [`src/core/fit.ts`](src/core/fit.ts) compare those angles against published literature in [`docs/evidence.md`](docs/evidence.md) — including intensity-based dynamic knee-flexion ranges (`33–43°` comfort vs. `30–40°` performance, Grade A) — and grade every recommendation **A** to **D**.
+- **Before/After Video Comparison:** Save baseline video measurements and see exact angle deltas (`Δ°` / `Δ mm`) after small adjustments — compensating for 2D pose tracking's systematic offset.
 - **Every Recommendation Says Why:** What to change, what the setting does, why it applies to you, how certain the evidence is, and the exact source link — and where research has no answer, the app says so explicitly.
 - **100% Client-Side & Privacy-First:** Static site with no backend, no accounts, and no analytics. Videos are never uploaded; a strict Content-Security-Policy in [`index.html`](index.html) blocks MediaPipe telemetry pings so only your own origin (and optionally `api.anthropic.com` if you supply your own key) is ever contacted.
-- **Single-Source 2D & 3D Biomechanical Model:** One sagittal coordinate model (`src/core/bike.ts`, `src/core/rider.ts`) drives both the rule engine and the interactive Three.js 2D/3D stage — the visual position can never disagree with the numbers.
-- **118 Sourced Bikes Across 16 Brands + Flexible Chart Import:** Pick from 64 road, 38 gravel, and 16 triathlon/TT bikes sourced directly from manufacturer charts (BMC, Cannondale, Canyon, Cervélo, Colnago, Cube, Focus, Giant, KTM, Merida, Pinarello, Rose, Specialized, Trek, Wilier, Winspace), import any maker's PDF or pasted table locally, enter four frame values manually, or scan a screenshot with optional Claude Vision.
-- **Optional Bring-Your-Own-Key Claude Helper:** Supply your own Anthropic API key (stored only in your browser) to OCR geometry screenshots or ask follow-up questions about your finished report. Claude explains results — it never sets or overrides fit numbers.
+- **Single-Source 2D & 3D Biomechanical Model:** One sagittal coordinate model (`src/core/bike.ts`, `src/core/rider.ts`) drives both the rule engine and the zero-allocation interactive Three.js 2D/3D stage (with an automatic 2D SVG fallback if WebGL is unavailable) and Auto / Light / Dark themes.
+- **118 Sourced Bikes Across 16 Brands + Multi-Bike Profiles:** Pick from 64 road, 38 gravel, and 16 triathlon/TT bikes sourced directly from manufacturer charts (see [Bike Database Wiki](https://github.com/punkueberfall/fit-my-bike/wiki/Bike-Database)), import any maker's PDF or pasted table locally, enter four frame values manually, save multiple local bike profiles with side-by-side comparison, and export/import validated JSON backups.
+- **Optional Bring-Your-Own-Key Claude Helper:** Supply your own Anthropic API key (supports session-only mode, selectable models, and 1-click key clear) to OCR geometry screenshots or ask follow-up questions about your finished report. Claude explains results — it never sets or overrides fit numbers.
 
 ### Two Ways to Use It
 
 | | Simple Fit | Video Fit |
 | --- | --- | --- |
-| **You provide** | Height, inseam, two mobility checks, optional shoulder/arm measurements, any pain | Plus 15–20 s of steady pedalling from the side (and optionally front & rear) |
-| **The app does** | Predicts joint angles with the biomechanical body model | Measures joint angles on-device with MediaPipe Pose AI + stroke curve fitting |
+| **You provide** | Height, inseam, two mobility checks, optional torso/shoulder/arm measurements, any pain | Plus 15–20 s of steady pedalling from the side (and optionally front & rear) |
+| **The app does** | Predicts joint angles with the biomechanical body model | Measures joint angles on-device with MediaPipe Pose AI + Web Worker stroke curve fitting |
 | **Time** | ~5 minutes | ~20 minutes including filming |
 
 ---
@@ -69,9 +70,10 @@ Kostenloses, datenschutzfreundliches **Open-Source-Bikefitting für Rennrad, Gra
 
 ### Highlights
 
-- **KI misst, belegte Regeln entscheiden:** MediaPipe Pose Landmarker erkennt deine Gelenke direkt auf deinem Gerät (kein Video-Upload). Eine reproduzierbare Signalverarbeitung (Viterbi-Beinentwirrung, robuste Fourier-Tretkurve, 95-%-Konfidenzintervall) liefert die Winkel; nachvollziehbare Regeln in [`src/core/fit.ts`](src/core/fit.ts) leiten daraus die kleinste sinnvolle Änderung ab — inklusive Evidenzgrad **A–D** und Quellenlinks aus [`docs/evidence.md`](docs/evidence.md).
-- **Einheitliches 2D-/3D-Modell:** Die Seitenansicht (mit Stack-, Reach-, Sattelhöhen- und Rumpfwinkel-Bemaßung) sowie die drehbare 3D-Ansicht zeichnen exakt dieselben Koordinaten, mit denen das Regelwerk rechnet.
-- **118 Räder von 16 Marken + flexibler Geometrie-Import:** 64 Rennräder, 38 Gravelbikes und 16 Triathlon-/TT-Räder direkt aus Hersteller-Tabellen, plus lokaler PDF-/Tabellen-Import, manuelle Eingabe (4 Werte) oder optionaler Screenshot-Import via eigenem Claude-API-Key.
+- **KI misst, belegte Regeln entscheiden:** MediaPipe Pose Landmarker erkennt deine Gelenke direkt auf deinem Gerät (kein Video-Upload, zwischen Clips gecacht). Ein Web Worker berechnet die Tretkurve (Viterbi-Beinentwirrung, robuste Fourier-Kurve, 95-%-Konfidenzintervall); deterministische Regeln in [`src/core/fit.ts`](src/core/fit.ts) leiten daraus die kleinste sinnvolle Änderung ab — inkl. optionaler Rumpflänge, intensitätsabhängiger Kniewinkel (`33–43°` Komfort vs. `30–40°` Tempo, Grad A), Evidenzgrad **A–D** und Quellenlinks aus [`docs/evidence.md`](docs/evidence.md).
+- **Vorher-/Nachher-Video-Vergleich:** Speichere einen Vorher-Clip als Baseline und vergleiche Winkel-Änderungen (`Δ°` / `Δ mm`) direkt nach jeder Einstellung.
+- **Einheitliches 2D-/3D-Modell:** Die Seitenansicht (mit Stack-, Reach-, Sattelhöhen- und Rumpfwinkel-Bemaßung) sowie die drehbare 3D-Ansicht zeichnen exakt dieselben Koordinaten (inkl. 2D-SVG-Fallback ohne WebGL und Auto/Hell/Dunkel-Theme).
+- **118 Räder von 16 Marken + Multi-Bike-Profile:** 64 Rennräder, 38 Gravelbikes und 16 Triathlon-/TT-Räder direkt aus Hersteller-Tabellen ([vollständige Markenliste im Wiki](https://github.com/punkueberfall/fit-my-bike/wiki/Bike-Database)), lokaler PDF-/Tabellen-Import, manuelle Eingabe (4 Werte), Multi-Bike-Vergleich sowie lokaler JSON-Export/Import.
 - **Ehrliche Grenzen & Red-Flag-Schutz:** Bei medizinischen Warnzeichen (z. B. bleibende Taubheit, geschwollenes/blockiertes Knie, Wadenschwellung) zeigt die App bewusst keine Millimeter-Werte, sondern verweist auf ärztliche Abklärung.
 
 ### Lokal starten & testen
@@ -95,7 +97,7 @@ All biomechanical ranges and citations live in [`docs/evidence.md`](docs/evidenc
 
 - **Pose AI Accuracy:** 2D pose tracking is typically off by **3° to 6°** at knee and hip. Comparing **before and after** a small adjustment from the same camera position is more reliable than any single number.
 - **OpenVelo Cross-Check:** On four square-on sample clips, measured angles agreed within **3°** with [OpenVelo](https://github.com/pgeedh/OpenVelo) (same pose model), validating our angle & stroke math (not the pose model itself).
-- **Front & Rear Analysis:** Currently tested with synthetic trajectories only — not yet validated on real indoor-trainer footage (tracked in [#9](https://github.com/punkueberfall/fit-my-bike/issues/9)).
+- **Front & Rear Analysis:** Currently tested with synthetic and occlusion trajectories only — real indoor-trainer footage validation remains a post-`v0.2` goal.
 - **Inseam Formulas:** Only a starting point; published studies show 63–73% of riders land outside the target dynamic knee angle with formula-only setups.
 - **Evidence Grades (A–D):** Many bike-fitting ranges reflect practitioner consensus rather than clinical trials. Every card states its grade (**A** = systematic reviews / multiple studies, **B** = single studies, **C** = fitter consensus, **D** = weak / assumption).
 - **No Injury-Prevention Claim:** Current literature finds no proven causal link between bike fitting and 12-month injury prevention, so the app makes no such claim.
