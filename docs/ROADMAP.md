@@ -25,9 +25,17 @@
 - **Local Multi-Bike Profiles & JSON Export/Import ([#10](https://github.com/punkueberfall/fit-my-bike/issues/10)):** Schema-versioned JSON profile export/import (`src/ui/profiles.ts`), local profile switcher, and side-by-side two-bike geometry/position comparison table.
 - **Expanded Open Bike Database (+46 Official Models → 118 Bikes / 16 Brands):** Added verified manufacturer geometries from Cervélo (8), Wilier (11), Pinarello (8), Merida (+5), KTM (5), Colnago (5), and Winspace (+4) across 64 road, 38 gravel, and 16 triathlon/TT frames.
 
+### v0.3 — Excellence Audit Hardening, Security, Video UX & GPU Efficiency (2026-12-26)
+- **MediaPipe Timestamp Drift & Video Lifecycle Fix ([#11](https://github.com/punkueberfall/fit-my-bike/issues/11)):** Fixed quadratic per-frame timestamp growth across pooled clips via anchored `clipBaseMs` + pure `frameTimestampMs()` preserving real `~33 ms` inter-frame timing, and added unmount `AbortController` cleanup in `VideoStep`.
+- **Security Hardening & Pinned CI Supply Chain ([#12](https://github.com/punkueberfall/fit-my-bike/issues/12)):** Deep validation of JSON profile imports (`512 kB` cap, `pains` allowlist, body/setup bounds, `bike.sizes`, `^https://` URL guard, `video`/`baseline` schema checks), Claude request guards (`5 MB` image cap, `45 s` timeout + abort, XML report escaping, plain-text replies), removed `'unsafe-eval'` from CSP + added `no-referrer`, and SHA-pinned all GitHub Actions in `.github/workflows/pages.yml`.
+- **Form Reliability & React ErrorBoundary ([#13](https://github.com/punkueberfall/fit-my-bike/issues/13)):** Fixed `NumberField` wiping lone minus signs/trailing decimals while typing negative triathlon setback via focus-aware sync + `parseNumberInput()`, converted `Review` inputs to controlled values with `key={importGen}`, and wrapped steps in a bilingual `ErrorBoundary` with Reload/Reset recovery.
+- **Video Start-Time Trim Slider & Model-Loading Phase ([#14](https://github.com/punkueberfall/fit-my-bike/issues/14)):** Added interactive clip preview + start-time scrubber for videos longer than `22 s` (skipping mount/clip-in) and explicit `model` (~43 MB once) / `video` / `analysing` progress phases.
+- **Workflow Polish & Full PDF Report Export ([#15](https://github.com/punkueberfall/fit-my-bike/issues/15)):** Added category filter pills (`All` / `Road` / `Gravel` / `Triathlon`) with live hit counter, `loadBike()` error alert, header stepper completion indicators (`✓`), `MAX_DOC_BYTES` (10 MB) guard, and `beforeprint`/`afterprint` auto-expand of all recommendation cards for complete PDF exports.
+- **Demand-Driven 3D GPU Idle & Expanded Tests ([#16](https://github.com/punkueberfall/fit-my-bike/issues/16)):** Switched `scene.ts` to demand-driven rendering when paused (zero idle GPU work; renders on update/resize/palette/orbit change), eliminated triple initial `rebuild()` on mount, and expanded tests to **11 files / 172 passing tests**.
+
 ---
 
-## Future Ideas (Post-v0.2)
+## Future Ideas (Post-v0.3)
 - Real indoor-trainer front/rear video validation dataset alongside synthetic benchmarks.
 - Expanded open bike database (community PRs welcome — see [`CONTRIBUTING.md`](../CONTRIBUTING.md)).
 

@@ -1,5 +1,16 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { useTr } from './i18n.ts'
+
+/** Parse a user-typed decimal string (allowing comma or minus) into stored units (`value * scale`). */
+export function parseNumberInput(raw: string, scale: number): { value: number | undefined; intermediate: boolean } {
+  const trimmed = raw.trim()
+  if (trimmed === '') return { value: undefined, intermediate: false }
+  if (/^[-−](?:[.,])?$/.test(trimmed) || /^[.,]$/.test(trimmed)) return { value: undefined, intermediate: true }
+  const normalized = trimmed.replace('−', '-').replace(',', '.')
+  const v = Number(normalized)
+  if (!Number.isFinite(v)) return { value: undefined, intermediate: false }
+  return { value: v * scale, intermediate: /[.,]\d*0*$/.test(trimmed) && normalized.endsWith('.') }
+}
 
 /** Number input that stores mm but may show cm. Empty means unknown. */
 export function NumberField(p: {
@@ -10,8 +21,14 @@ export function NumberField(p: {
   const id = useId()
   const k = p.unit === 'cm' ? 10 : 1
   const show = (v?: number) => (v === undefined ? '' : String(Math.round((v / k) * 100) / 100))
-  const [text, setText] = useState(show(p.value))
-  useEffect(() => { if (Number(text.replace(',', '.')) * k !== p.value || !text) setText(show(p.value)) }, [p.value])
+  const [text, setText] = useState(() => show(p.value))
+  const focused = useRef(false)
+
+  useEffect(() => {
+    if (focused.current) return
+    setText(show(p.value))
+  }, [p.value, k])
+
   const bad = p.value !== undefined && (p.value < p.range[0] || p.value > p.range[1])
   const errId = `${id}-err`
   const hintId = `${id}-hint`
@@ -23,10 +40,13 @@ export function NumberField(p: {
       <span className={`input ${bad ? 'bad' : ''}`}>
         <input id={id} inputMode="decimal" value={text} placeholder={p.placeholder}
           aria-invalid={bad || undefined} aria-describedby={describedBy}
+          onFocus={() => { focused.current = true }}
+          onBlur={() => { focused.current = false; setText(show(p.value)) }}
           onChange={(e) => {
-            setText(e.target.value)
-            const v = Number(e.target.value.replace(',', '.'))
-            p.onChange(e.target.value.trim() === '' || !Number.isFinite(v) ? undefined : v * k)
+            const raw = e.target.value
+            setText(raw)
+            const parsed = parseNumberInput(raw, k)
+            if (!parsed.intermediate || parsed.value !== undefined) p.onChange(parsed.value)
           }} />
         <span>{p.unit}</span>
       </span>

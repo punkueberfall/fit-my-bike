@@ -5,6 +5,9 @@ const KEY = 'fitmybike.anthropicKey'
 const SESSION_FLAG = 'fitmybike.anthropicSessionOnly'
 const MODEL_KEY = 'fitmybike.anthropicModel'
 
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+const REQUEST_TIMEOUT_MS = 45_000
+
 export const CLAUDE_MODELS = [
   { id: 'claude-sonnet-4-6', label: 'Claude Sonnet 4.6 (recommended · lower cost)' },
   { id: 'claude-opus-5-6', label: 'Claude Opus 5.6 (highest OCR accuracy)' },
@@ -70,7 +73,7 @@ export function clearKey() {
 export const getModel = () => readStore('local', MODEL_KEY) || DEFAULT_MODEL
 export const setModel = (model: string) => writeStore('local', MODEL_KEY, model.trim() || null)
 
-export type AiError = 'key' | 'busy' | 'offline' | 'unsupported' | 'failed'
+export type AiError = 'key' | 'busy' | 'offline' | 'unsupported' | 'tooLarge' | 'timeout' | 'failed'
 
 export function normalizeImageMime(file: Pick<File, 'type' | 'name'>): AllowedImageMime | null {
   const mime = file.type.toLowerCase().trim()
@@ -83,13 +86,36 @@ export function normalizeImageMime(file: Pick<File, 'type' | 'name'>): AllowedIm
   return null
 }
 
+/** Prevent prompt-delimiter breakout when embedding JSON reports inside `<report>...</report>`. */
+export function escapeReportXml(raw: string): string {
+  return raw.replace(/<\/?report\b/gi, (m) => m.replace('<', '&lt;'))
+}
+
+function withTimeout(signal?: AbortSignal, ms = REQUEST_TIMEOUT_MS) {
+  const controller = new AbortController()
+  let timedOut = false
+  const timer = setTimeout(() => { timedOut = true; controller.abort() }, ms)
+  const onAbort = () => controller.abort()
+  signal?.addEventListener('abort', onAbort, { once: true })
+  return {
+    signal: controller.signal,
+    didTimeout: () => timedOut,
+    cleanup: () => {
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', onAbort)
+    },
+  }
+}
+
 async function connect() {
   const { default: Anthropic } = await import('@anthropic-ai/sdk')
   // The key belongs to the person using the page, so calling from the browser exposes nobody else's secret.
-  const client = new Anthropic({ apiKey: getKey(), dangerouslyAllowBrowser: true })
-  const explain = (e: unknown): AiError => {
+  const client = new Anthropic({ apiKey: getKey(), dangerouslyAllowBrowser: true, timeout: REQUEST_TIMEOUT_MS })
+  const explain = (e: unknown, timedOut: boolean): AiError => {
+    if (timedOut) return 'timeout'
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return 'key'
     if (e instanceof Anthropic.RateLimitError) return 'busy'
+    if (e instanceof Anthropic.APIConnectionTimeoutError) return 'timeout'
     if (e instanceof Anthropic.APIConnectionError) return 'offline'
     return 'failed'
   }
@@ -126,10 +152,12 @@ const toBase64 = (file: File) =>
   })
 
 /** Read a geometry chart from a picture. The caller shows the result for review before using it. */
-export async function readChart(image: File): Promise<FrameSize[] | { error: AiError }> {
+export async function readChart(image: File, signal?: AbortSignal): Promise<FrameSize[] | { error: AiError }> {
   const mediaType = normalizeImageMime(image)
   if (!mediaType) return { error: 'unsupported' }
+  if (image.size > MAX_IMAGE_BYTES) return { error: 'tooLarge' }
   const { client, explain } = await connect()
+  const guard = withTimeout(signal)
   try {
     const { betaJSONSchemaOutputFormat } = await import('@anthropic-ai/sdk/helpers/beta/json-schema')
     const reply = await client.beta.messages.parse({
@@ -150,17 +178,27 @@ export async function readChart(image: File): Promise<FrameSize[] | { error: AiE
         ],
       }],
       output_config: { effort: 'medium', format: betaJSONSchemaOutputFormat(SCHEMA) },
-    })
+    }, { signal: guard.signal })
     if (reply.stop_reason !== 'end_turn' || !reply.parsed_output) return { error: 'failed' }
     return reply.parsed_output.sizes as FrameSize[]
   } catch (e) {
-    return { error: explain(e) }
+    if (signal?.aborted) return { error: 'failed' }
+    return { error: explain(e, guard.didTimeout()) }
+  } finally {
+    guard.cleanup()
   }
 }
 
 /** Answer a question about a finished report. The rules stay in charge: the reply may explain, not re-fit. */
-export async function askAboutFit(question: string, report: string, language: 'de' | 'en', onText: (t: string) => void): Promise<AiError | null> {
+export async function askAboutFit(
+  question: string,
+  report: string,
+  language: 'de' | 'en',
+  onText: (t: string) => void,
+  signal?: AbortSignal,
+): Promise<AiError | null> {
   const { client, explain } = await connect()
+  const guard = withTimeout(signal)
   try {
     const stream = client.beta.messages.stream({
       ...FALLBACK,
@@ -170,14 +208,17 @@ export async function askAboutFit(question: string, report: string, language: 'd
       system: 'You explain a bike fit report to the rider. The report was calculated from cited rules. '
         + 'Explain its reasoning in plain words and stay with its numbers. Do not invent other target values or sources; '
         + 'when the report does not cover something, say so. For numbness that persists, sharp pain, swelling or pain off the bike, '
-        + 'advise seeing a doctor or physiotherapist. Keep answers under 150 words. '
-        + `Answer in ${language === 'de' ? 'German' : 'English'}.\n\n<report>\n${report}\n</report>`,
+        + 'advise seeing a doctor or physiotherapist. Keep answers under 150 words. Use plain text without markdown formatting. '
+        + `Answer in ${language === 'de' ? 'German' : 'English'}.\n\n<report>\n${escapeReportXml(report)}\n</report>`,
       messages: [{ role: 'user', content: question }],
-    })
+    }, { signal: guard.signal })
     stream.on('text', onText)
     const done = await stream.finalMessage()
     return done.stop_reason === 'end_turn' ? null : 'failed'
   } catch (e) {
-    return explain(e)
+    if (signal?.aborted) return null
+    return explain(e, guard.didTimeout())
+  } finally {
+    guard.cleanup()
   }
 }

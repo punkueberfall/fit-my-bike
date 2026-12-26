@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { BIKE_INDEX, loadBike, type BikeSummary } from '../bikes.ts'
-import type { FrameSize, Setup } from '../core/bike.ts'
+import type { Discipline, FrameSize, Setup } from '../core/bike.ts'
 import { rankSizes } from '../core/fit.ts'
 import {
   CLAUDE_MODELS, clearKey, getKey, getModel, isSessionOnly, readChart,
@@ -13,6 +13,7 @@ import type { Derived, State } from './state.ts'
 
 type Tab = 'database' | 'import' | 'manual'
 const TAB_ORDER: Tab[] = ['database', 'import', 'manual']
+const MAX_DOC_BYTES = 10 * 1024 * 1024
 
 export function BikeStep({ s, d, set }: { s: State; d: Derived; set: (p: Partial<State>) => void }) {
   const tr = useTr()
@@ -71,18 +72,27 @@ export function BikeStep({ s, d, set }: { s: State; d: Derived; set: (p: Partial
 function Database({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
   const tr = useTr()
   const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<Discipline | 'all'>(s.rider.discipline)
   const [loadingId, setLoadingId] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState('')
   const kinds = { road: tr('Rennrad', 'Road'), gravel: 'Gravel', tri: 'Triathlon' }
+
   const hits = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-    return BIKE_INDEX.filter((b) => (words.length || b.type === s.rider.discipline) && words.every((w) => `${b.brand} ${b.model} ${b.year} ${b.type}`.toLowerCase().includes(w)))
-  }, [query, s.rider.discipline])
+    return BIKE_INDEX.filter((b) =>
+      (filter === 'all' || b.type === filter)
+      && words.every((w) => `${b.brand} ${b.model} ${b.year} ${b.type}`.toLowerCase().includes(w)),
+    )
+  }, [query, filter])
 
   async function pick(summary: BikeSummary) {
     setLoadingId(summary.id)
+    setLoadError('')
     try {
       const bike = await loadBike(summary.id)
       set({ bike, frame: null })
+    } catch {
+      setLoadError(tr('Die Geometriedaten konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.', 'Could not load geometry data. Check your connection and try again.'))
     } finally {
       setLoadingId(null)
     }
@@ -94,6 +104,17 @@ function Database({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
         <span className="field-label">{tr('Marke oder Modell', 'Brand or model')}</span>
         <span className="input"><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Canyon Endurace" /></span>
       </label>
+      <div className="filter-pills" role="group" aria-label={tr('Kategorie filtern', 'Filter category')}>
+        {([
+          ['all', tr('Alle', 'All')],
+          ['road', tr('Rennrad', 'Road')],
+          ['gravel', 'Gravel'],
+          ['tri', 'Triathlon'],
+        ] as const).map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
+        ))}
+      </div>
+      {loadError && <p className="error" role="alert">{loadError}</p>}
       <ul className="bikes">
         {hits.map((b) => (
           <li key={b.id}>
@@ -108,7 +129,9 @@ function Database({ s, set }: { s: State; set: (p: Partial<State>) => void }) {
         ))}
       </ul>
       {!hits.length && <p>{tr('Nicht in der Datenbank. Lies die Tabelle des Herstellers ein oder tippe die Werte ab.', 'Not in the database. Read in the maker’s chart or type the values.')}</p>}
-      <p className="hint">{BIKE_INDEX.length} {tr('Räder, alle Werte aus Tabellen der Hersteller. Hersteller ändern Geometrien: Vergleiche vor einem Kauf mit dem Original.', 'bikes, all values from the makers’ own charts. Makers change geometries, so check the original before you buy.')}</p>
+      <p className="hint">
+        {hits.length} / {BIKE_INDEX.length} {tr('Räder angezeigt, alle Werte aus Tabellen der Hersteller. Hersteller ändern Geometrien: Vergleiche vor einem Kauf mit dem Original.', 'bikes shown, all values from the makers’ own charts. Makers change geometries, so check the original before you buy.')}
+      </p>
     </>
   )
 }
@@ -138,7 +161,7 @@ function Sizes({ s, d, set }: { s: State; d: Derived; set: (p: Partial<State>) =
       </div>
       <p className="hint">
         {d.ready ? chosen && <>{tr('So wäre es in deiner Position: ', 'In your position this means: ')}{tr(chosen.note)} </> : tr('Mit deinen Maßen aus Schritt 1 zeigen wir hier, welche Größe passt. ', 'With your measurements from step 1 we show which size fits. ')}
-        {bike.source && <a href={bike.source} target="_blank" rel="noreferrer">{tr('Quelle beim Hersteller', 'Source at the maker')}</a>}{bike.note && <span lang="en"> {bike.note}</span>}
+        {bike.source && /^https:\/\//i.test(bike.source) && <a href={bike.source} target="_blank" rel="noreferrer">{tr('Quelle beim Hersteller', 'Source at the maker')}</a>}{bike.note && <span lang="en"> {bike.note}</span>}
       </p>
     </fieldset>
   )
@@ -150,6 +173,7 @@ function Import({ set }: { set: (p: Partial<State>) => void }) {
   const [busy, setBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [found, setFound] = useState<FrameSize[] | null>(null)
+  const [importGen, setImportGen] = useState(0)
   const [message, setMessage] = useState('')
   const [key, setKeyText] = useState(getKey)
   const [sessionOnly, setSessionOnlyState] = useState(isSessionOnly)
@@ -159,9 +183,12 @@ function Import({ set }: { set: (p: Partial<State>) => void }) {
     busy: tr('Zu viele Anfragen. Warte eine Minute und versuche es erneut.', 'Too many requests. Wait a minute and try again.'),
     offline: tr('Keine Verbindung zur Claude-API.', 'No connection to the Claude API.'),
     unsupported: tr('Bildformat nicht unterstützt. Bitte PNG, JPG, WebP oder GIF verwenden.', 'Image format not supported. Please use PNG, JPG, WebP, or GIF.'),
+    tooLarge: tr('Das Bild ist größer als 5 MB. Bitte zuschneiden oder komprimieren.', 'The image is larger than 5 MB. Please crop or compress it.'),
+    timeout: tr('Die Claude-API hat nicht rechtzeitig geantwortet. Bitte erneut versuchen.', 'The Claude API timed out. Please try again.'),
     failed: tr('Das Bild konnte nicht gelesen werden. Schneide es auf die Tabelle zu oder tippe die Werte ab.', 'The picture could not be read. Crop it to the table or type the values.'),
   }
   const take = (sizes: FrameSize[]) => {
+    setImportGen((n) => n + 1)
     setFound(sizes.length ? sizes : null)
     setMessage(sizes.length ? '' : tr('Keine Geometrietabelle gefunden. Nötig sind mindestens die Größen, Stack und Reach.', 'No geometry chart found. It needs at least the sizes, stack and reach.'))
   }
@@ -174,6 +201,10 @@ function Import({ set }: { set: (p: Partial<State>) => void }) {
         if ('error' in r) setMessage(errors[r.error])
         else take(r)
       } else {
+        if (file.size > MAX_DOC_BYTES) {
+          setMessage(tr('Die Datei ist zu groß (max. 10 MB).', 'The file is too large (max. 10 MB).'))
+          return
+        }
         const { pdfText } = await import('../import/pdf.ts')
         take(parseGeometry(file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf') ? await pdfText(file) : await file.text()))
       }
@@ -200,7 +231,7 @@ function Import({ set }: { set: (p: Partial<State>) => void }) {
         <textarea rows={5} value={text} onChange={(e) => { setText(e.target.value); if (e.target.value.trim()) take(parseGeometry(e.target.value)) }} />
       </label>
       {message && <p className="error" role="alert">{message}</p>}
-      {found && <Review sizes={found} change={setFound} accept={() => set({ bike: { brand: '', model: tr('Dein Import', 'Your import'), sizes: found }, frame: null })} />}
+      {found && <Review key={importGen} sizes={found} change={setFound} accept={() => set({ bike: { brand: '', model: tr('Dein Import', 'Your import'), sizes: found }, frame: null })} />}
       <details>
         <summary>{tr('Claude für Screenshots und Rückfragen einrichten', 'Set up Claude for screenshots and questions')}</summary>
         <p className="hint">{tr('Freiwillig. Der Key bleibt in diesem Browser. Nur wenn du ein Bild einliest oder eine Frage stellst, geht dieses Bild oder dein Ergebnis an die Claude-API. Das kostet dich dort ein paar Cent. Videos werden nie gesendet.', 'Optional. The key stays in this browser. Only when you read a picture or ask a question does that picture or your result go to the Claude API, which costs you a few cents there. Videos are never sent.')}</p>
@@ -252,10 +283,16 @@ function Review({ sizes, change, accept }: { sizes: FrameSize[]; change: (s: Fra
             {COLUMNS.filter((c) => ['stack', 'reach', 'headAngle', 'seatAngle'].includes(c) || sizes.some((s) => s[c] !== undefined)).map((c) => (
               <tr key={c}><th>{names[c]}</th>{sizes.map((s, i) => (
                 <td key={s.label} className={issues[i].includes(c) ? 'bad' : ''}>
-                  <input inputMode="decimal" aria-label={`${names[c]} ${s.label}`} defaultValue={s[c]} onBlur={(e) => {
-                    const v = Number(e.target.value.replace(',', '.'))
-                    change(sizes.map((x, j) => (j === i ? { ...x, [c]: e.target.value.trim() && Number.isFinite(v) ? v : undefined } : x)))
-                  }} />
+                  <input
+                    inputMode="decimal"
+                    aria-label={`${names[c]} ${s.label}`}
+                    value={s[c] ?? ''}
+                    onChange={(e) => {
+                      const raw = e.target.value.trim()
+                      const v = Number(raw.replace(',', '.'))
+                      change(sizes.map((x, j) => (j === i ? { ...x, [c]: raw && Number.isFinite(v) ? v : undefined } : x)))
+                    }}
+                  />
                 </td>))}</tr>
             ))}
           </tbody>

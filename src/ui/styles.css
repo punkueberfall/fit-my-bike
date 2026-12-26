@@ -53,6 +53,7 @@ header { display: flex; align-items: center; gap: 1rem 2rem; padding: .6rem clam
 nav { display: flex; gap: .25rem; }
 nav button { border: 0; background: none; border-bottom: 3px solid transparent; border-radius: 0; }
 nav button[aria-current] { border-color: var(--celeste); }
+.step-done { color: var(--celeste); font-size: .9em; }
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: .25rem; }
 .lang, .theme-btn { border: 0; background: none; font-size: .95rem; color: var(--muted); }
 .lang:hover, .theme-btn:hover { color: var(--ink); }
@@ -121,6 +122,9 @@ textarea { width: 100%; font: inherit; color: inherit; background: var(--paper);
 .bikes li:last-child button { border-bottom: 0; }
 .bikes [aria-pressed='true'] { background: var(--celeste); color: var(--on); }
 .bikes [aria-pressed='true'] small { color: inherit; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 .25rem; }
+.filter-pills button { min-height: 44px; padding: .35rem .8rem; font-size: .92rem; border-radius: 999px; }
+.filter-pills button[aria-pressed='true'] { background: var(--celeste); border-color: var(--celeste); color: var(--on); }
 .drop {
   display: grid; place-items: center; padding: 2rem 1rem; border: 2px dashed var(--line);
   border-radius: 6px; cursor: pointer; margin-bottom: 1rem;
@@ -148,6 +152,9 @@ summary { cursor: pointer; }
 .clip canvas[hidden] { display: none; }
 .clip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
 .clip-actions .button { margin-top: 0; }
+.trim-box { background: var(--paper); border: 1.5px solid var(--line); border-radius: 6px; padding: 1rem; margin: .75rem 0; display: grid; gap: .75rem; }
+.trim-video { width: 100%; max-height: 22rem; border-radius: 6px; background: #000; display: block; }
+.trim-box input[type='range'] { width: 100%; accent-color: var(--celeste); min-height: 36px; }
 .progress { display: grid; gap: .5rem; justify-items: start; }
 progress { width: 100%; accent-color: var(--celeste); }
 .values { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; margin: 1rem 0; }
@@ -205,7 +212,7 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .95rem; }
   .panel { min-height: 0; }
 }
 @media print {
-  header nav, .header-actions, .stage-bar, .next, footer, .ask, .profiles, button { display: none !important; }
+  header nav, .header-actions, .stage-bar, .next, footer, .ask, .profiles, .filter-pills, .trim-box, button { display: none !important; }
   main { display: block; }
   .stage { position: relative; height: 9cm; }
   .card { break-inside: avoid; }

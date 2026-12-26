@@ -36,11 +36,22 @@ interface LegRig {
   toeBall: Mesh
 }
 
+export interface SceneInit {
+  input?: SceneInput
+  palette?: Palette
+  flat?: boolean
+  spinning?: boolean
+}
+
 /** 2D side view and free 3D view of the same model. Units are mm, exactly the calculated points. */
-export function createScene(host: HTMLElement, onLayout: (project: (p: Point) => Point) => void) {
+export function createScene(
+  host: HTMLElement,
+  onLayout: (project: (p: Point) => Point) => void,
+  initial?: SceneInit,
+) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
-  renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y'
+  renderer.domElement.style.cssText = `display:block;width:100%;height:100%;touch-action:${initial?.flat === false ? 'none' : 'pan-y'}`
   host.append(renderer.domElement)
 
   const scene = new Scene()
@@ -53,6 +64,24 @@ export function createScene(host: HTMLElement, onLayout: (project: (p: Point) =>
   let orbit: OrbitControls | null = null
   let orbitLoading = false
   let disposed = false
+
+  let input: SceneInput | null = initial?.input ?? null
+  let flat = initial?.flat ?? true
+  let theta = 90
+  let spinning = initial?.spinning ?? !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let group = new Group()
+  let moving = new Group()
+  let legRigs: LegRig[] = []
+  let mats: Record<keyof Palette, MeshStandardMaterial> | null = null
+
+  const renderOnce = () => {
+    if (disposed) return
+    renderer.render(scene, flat ? ortho : persp)
+  }
+
+  const onOrbitChange = () => {
+    if (!spinning) renderOnce()
+  }
 
   async function ensureOrbit() {
     if (orbit || orbitLoading || disposed) return
@@ -67,7 +96,9 @@ export function createScene(host: HTMLElement, onLayout: (project: (p: Point) =>
       orbit.maxDistance = 7000
       orbit.maxPolarAngle = Math.PI / 2
       orbit.enabled = !flat
+      orbit.addEventListener('change', onOrbitChange)
       orbit.update()
+      if (!spinning) renderOnce()
     } finally {
       orbitLoading = false
     }
@@ -77,15 +108,6 @@ export function createScene(host: HTMLElement, onLayout: (project: (p: Point) =>
   const sun = new DirectionalLight(0xffffff, 2)
   sun.position.set(1500, 3000, 2500)
   scene.add(sun)
-
-  let input: SceneInput | null = null
-  let flat = true
-  let theta = 90
-  let spinning = !matchMedia('(prefers-reduced-motion: reduce)').matches
-  let group = new Group()
-  let moving = new Group()
-  let legRigs: LegRig[] = []
-  let mats: Record<keyof Palette, MeshStandardMaterial> | null = null
 
   const UP = new Vector3(0, 1, 0)
   const tmpA = new Vector3()
@@ -101,7 +123,7 @@ export function createScene(host: HTMLElement, onLayout: (project: (p: Point) =>
     mats = null
   }
 
-  const setPalette = (p: Palette) => {
+  const applyPalette = (p: Palette) => {
     disposeMaterials()
     mats = {
       frame: mat(p.frame),
@@ -110,6 +132,10 @@ export function createScene(host: HTMLElement, onLayout: (project: (p: Point) =>
       target: new MeshStandardMaterial({ color: p.target, depthTest: false }),
       ground: mat(p.ground, 0.35),
     }
+  }
+
+  const setPalette = (p: Palette) => {
+    applyPalette(p)
     rebuild()
   }
 
@@ -280,6 +306,7 @@ export function createScene(host: HTMLElement, onLayout: (project: (p: Point) =>
 
     buildMovingRig()
     pose()
+    if (!spinning) renderOnce()
   }
 
   /** Zero-allocation per-frame update of legs, cranks, and pedals. */
@@ -335,37 +362,57 @@ export function createScene(host: HTMLElement, onLayout: (project: (p: Point) =>
     persp.fov = w / h < 1 ? 40 : 28
     persp.updateProjectionMatrix()
     onLayout((p) => ({ x: ((p.x - centre.x) / span + 0.5) * w, y: (0.5 - (p.y - centre.y) / tall) * h }))
+    if (!spinning) renderOnce()
   }
   const watcher = new ResizeObserver(resize)
   watcher.observe(host)
 
   let last = performance.now()
-  renderer.setAnimationLoop((now) => {
-    const dt = Math.min(100, now - last)
-    last = now
+  function syncLoop() {
+    if (disposed) return
     if (spinning) {
-      theta = (theta + dt * 0.21) % 360
-      pose()
+      last = performance.now()
+      renderer.setAnimationLoop((now) => {
+        const dt = Math.min(100, now - last)
+        last = now
+        theta = (theta + dt * 0.21) % 360
+        pose()
+        if (!flat && orbit) orbit.update()
+        renderer.render(scene, flat ? ortho : persp)
+      })
+    } else {
+      renderer.setAnimationLoop(null)
+      renderOnce()
     }
-    if (!flat && orbit) orbit.update()
-    renderer.render(scene, flat ? ortho : persp)
-  })
+  }
+
+  if (initial?.palette) applyPalette(initial.palette)
+  if (!flat) void ensureOrbit()
+  resize()
+  rebuild()
+  syncLoop()
 
   return {
     update(next: SceneInput) { input = next; rebuild() },
     setPalette,
     setFlat(f: boolean) {
+      if (flat === f) return
       flat = f
       if (!f) void ensureOrbit()
       if (orbit) orbit.enabled = !f
       renderer.domElement.style.touchAction = f ? 'pan-y' : 'none'
       rebuild()
     },
-    setSpinning(s: boolean) { spinning = s },
+    setSpinning(s: boolean) {
+      if (spinning === s) return
+      spinning = s
+      syncLoop()
+    },
     dispose() {
       disposed = true
       renderer.setAnimationLoop(null)
       watcher.disconnect()
+      orbit?.removeEventListener('change', onOrbitChange)
       orbit?.dispose()
       clear(group)
       clear(moving)

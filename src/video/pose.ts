@@ -7,6 +7,14 @@ const FPS = 30
 export const MAX_SECONDS = 20
 const IDLE_RELEASE_MS = 5 * 60_000
 
+/**
+ * Compute a strictly monotonic MediaPipe VIDEO timestamp in ms while preserving real inter-frame
+ * timing (`dt ≈ 33 ms`) across sequential clips sharing a cached landmarker.
+ */
+export function frameTimestampMs(clipBaseMs: number, elapsedSec: number, lastTimestampMs: number): number {
+  return Math.max(lastTimestampMs + 1, clipBaseMs + Math.round(Math.max(0, elapsedSec) * 1000))
+}
+
 const once = (el: HTMLVideoElement, event: string, signal?: AbortSignal) =>
   new Promise<void>((ok, fail) => {
     if (signal?.aborted) { fail(signal.reason ?? new DOMException('Aborted', 'AbortError')); return }
@@ -91,13 +99,20 @@ async function acquireModel(): Promise<{ entry: PooledModel; owned: boolean }> {
  */
 export async function trackVideo(
   file: File,
-  opts: { start: number; onProgress: (share: number, video: HTMLVideoElement, frame?: Frame) => void; signal: AbortSignal },
+  opts: {
+    start: number
+    onPhase?: (phase: 'model' | 'video') => void
+    onProgress: (share: number, video: HTMLVideoElement, frame?: Frame) => void
+    signal: AbortSignal
+  },
 ): Promise<Frame[]> {
   opts.signal.throwIfAborted()
+  opts.onPhase?.('model')
   const { entry, owned } = await acquireModel()
   const video = document.createElement('video')
   const url = URL.createObjectURL(file)
   try {
+    opts.onPhase?.('video')
     video.muted = true
     video.playsInline = true
     video.preload = 'auto'
@@ -108,13 +123,16 @@ export async function trackVideo(
     if (!video.videoWidth || !video.videoHeight) throw new Error('unreadable')
 
     const finiteDuration = Number.isFinite(video.duration) && video.duration > 0
-    const end = finiteDuration ? Math.min(video.duration, opts.start + MAX_SECONDS) : opts.start + MAX_SECONDS
-    const span = end - opts.start
+    const startSec = Math.max(0, opts.start)
+    const end = finiteDuration ? Math.min(video.duration, startSec + MAX_SECONDS) : startSec + MAX_SECONDS
+    const span = end - startSec
     if (span <= 1 / FPS) return []
 
+    // Anchor each clip cleanly past the last timestamp so frame deltas stay ~33 ms.
+    const clipBaseMs = entry.lastTimestampMs > 0 ? entry.lastTimestampMs + 1000 : 0
     const frames: Frame[] = []
     let prevActualTime = -1
-    for (let t = opts.start; t < end - 1 / FPS; t += 1 / FPS) {
+    for (let t = startSec; t < end - 1 / FPS; t += 1 / FPS) {
       opts.signal.throwIfAborted()
       const seeked = once(video, 'seeked', opts.signal)
       video.currentTime = t
@@ -123,7 +141,7 @@ export async function trackVideo(
         break
       }
       prevActualTime = video.currentTime
-      const nextTs = Math.max(entry.lastTimestampMs + 1, Math.round((t - opts.start) * 1000) + entry.lastTimestampMs + 33)
+      const nextTs = frameTimestampMs(clipBaseMs, t - startSec, entry.lastTimestampMs)
       entry.lastTimestampMs = nextTs
       const pose = entry.model.detectForVideo(video, nextTs).landmarks[0]
       const frame = pose && {
@@ -131,7 +149,7 @@ export async function trackVideo(
         points: pose.map((p) => ({ x: p.x * video.videoWidth, y: p.y * video.videoHeight, visibility: p.visibility })),
       }
       if (frame) frames.push(frame)
-      opts.onProgress(Math.min(1, Math.max(0, (t - opts.start) / span)), video, frame)
+      opts.onProgress(Math.min(1, Math.max(0, (t - startSec) / span)), video, frame)
     }
     return frames
   } finally {

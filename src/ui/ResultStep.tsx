@@ -1,16 +1,39 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { frontalAdvice, kneeRange, trunkRange, type Advice } from '../core/fit.ts'
 import SOURCES from '../core/sources.json'
-import { askAboutFit, getKey } from '../import/claude.ts'
+import { askAboutFit, getKey, type AiError } from '../import/claude.ts'
 import { useTr, type Lang } from './i18n.ts'
 import {
-  defaultProfileName, exportProfileJson, loadProfiles, parseProfileJson,
+  defaultProfileName, exportProfileJson, loadProfiles, MAX_PROFILE_BYTES, parseProfileJson,
   removeProfile, upsertProfile, type SavedProfile,
 } from './profiles.ts'
 import { derive, type Derived, type SetState, type State } from './state.ts'
 
 export function ResultStep({ s, d, lang, go, set }: { s: State; d: Derived; lang: Lang; go: (step: number) => void; set: SetState }) {
   const tr = useTr()
+
+  // Temporarily expand all advice cards when printing to PDF, then restore original state.
+  useEffect(() => {
+    const prev = new Map<HTMLDetailsElement, boolean>()
+    const onBeforePrint = () => {
+      prev.clear()
+      document.querySelectorAll<HTMLDetailsElement>('details.card').forEach((el) => {
+        prev.set(el, el.open)
+        el.open = true
+      })
+    }
+    const onAfterPrint = () => {
+      prev.forEach((wasOpen, el) => { el.open = wasOpen })
+      prev.clear()
+    }
+    window.addEventListener('beforeprint', onBeforePrint)
+    window.addEventListener('afterprint', onAfterPrint)
+    return () => {
+      window.removeEventListener('beforeprint', onBeforePrint)
+      window.removeEventListener('afterprint', onAfterPrint)
+    }
+  }, [])
+
   if (!d.ready) return <Missing text={tr('Für ein Ergebnis fehlen noch Körpergröße und Schrittlänge.', 'Height and inseam are still missing for a result.')} button={tr('Maße eingeben', 'Enter measurements')} onClick={() => go(0)} />
   if (s.rider.redFlag) return (
     <section className="refer" role="alert">
@@ -138,12 +161,18 @@ function Profiles({ s, d, set }: { s: State; d: Derived; set: SetState }) {
   }
 
   async function onImport(file: File) {
+    if (file.size > MAX_PROFILE_BYTES) {
+      setStatus(tr('Die Profil-Datei ist zu groß (max. 512 kB).', 'The profile file is too large (max. 512 kB).'))
+      return
+    }
     const parsed = parseProfileJson(await file.text())
     if (!parsed.ok) {
       setStatus(
         parsed.reason === 'version'
           ? tr('Unbekannte Profil-Version.', 'Unsupported profile version.')
-          : tr('Die Datei ist kein gültiges Fit-My-Bike-Profil.', 'This file is not a valid Fit My Bike profile.'),
+          : parsed.reason === 'tooLarge'
+            ? tr('Die Profil-Datei ist zu groß.', 'The profile file is too large.')
+            : tr('Die Datei ist kein gültiges Fit-My-Bike-Profil.', 'This file is not a valid Fit My Bike profile.'),
       )
       return
     }
@@ -255,25 +284,42 @@ function Card({ a, open }: { a: Advice; open: boolean }) {
 
 function Ask({ advice, d, lang }: { advice: Advice[]; d: Derived; lang: Lang }) {
   const tr = useTr()
+  const abortRef = useRef<AbortController | null>(null)
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState('')
-  const [state, setState] = useState<'idle' | 'busy' | 'error'>('idle')
+  const [state, setState] = useState<'idle' | 'busy' | AiError>('idle')
+
+  useEffect(() => () => { abortRef.current?.abort() }, [])
+
   async function send() {
+    abortRef.current?.abort()
+    const ctrl = new AbortController()
+    abortRef.current = ctrl
     setAnswer(''); setState('busy')
     // Only the calculated report leaves the browser, no name and no video.
     const report = JSON.stringify({ bikeType: d.rider.discipline, goal: d.rider.goal, body_mm: d.rider.body, pains: d.rider.pains, setup: d.setup, advice: advice.map((a) => ({ ...a, title: a.title[lang], target: a.target[lang], why: a.why[lang], reason: a.reason[lang], how: a.how?.[lang] })) })
-    const error = await askAboutFit(question, report, lang, (t) => setAnswer((x) => x + t))
-    setState(error ? 'error' : 'idle')
+    const error = await askAboutFit(question, report, lang, (t) => setAnswer((x) => x + t), ctrl.signal)
+    setState(error ?? 'idle')
   }
   return (
     <section className="ask">
       <h3>{tr('Frag nach', 'Ask about it')}</h3>
       <form onSubmit={(e) => { e.preventDefault(); if (question.trim()) void send() }}>
         <span className="input"><input value={question} onChange={(e) => setQuestion(e.target.value)} aria-label={tr('Frage zum Ergebnis', 'Question about the result')} placeholder={tr('Warum nicht gleich 10 mm höher?', 'Why not 10 mm at once?')} /></span>
-        <button className="primary" disabled={state === 'busy' || !question.trim()}>{tr('Fragen', 'Ask')}</button>
+        {state === 'busy' ? (
+          <button type="button" onClick={() => abortRef.current?.abort()}>{tr('Abbrechen', 'Cancel')}</button>
+        ) : (
+          <button className="primary" disabled={!question.trim()}>{tr('Fragen', 'Ask')}</button>
+        )}
       </form>
       {answer && <p className="answer" aria-live="polite">{answer}</p>}
-      {state === 'error' && <p className="error" role="alert">{tr('Keine Antwort von der Claude-API. Prüfe Key und Verbindung.', 'No reply from the Claude API. Check key and connection.')}</p>}
+      {state !== 'idle' && state !== 'busy' && (
+        <p className="error" role="alert">
+          {state === 'timeout'
+            ? tr('Die Claude-API hat nicht rechtzeitig geantwortet.', 'The Claude API timed out.')
+            : tr('Keine Antwort von der Claude-API. Prüfe Key und Verbindung.', 'No reply from the Claude API. Check key and connection.')}
+        </p>
+      )}
       <p className="hint">{tr('Claude erklärt dein Ergebnis. Die Werte kommen aus den Regeln, nicht aus der Antwort.', 'Claude explains your result. The values come from the rules, not from the answer.')}</p>
     </section>
   )

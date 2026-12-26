@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <!-- MediaPipe reports usage to Google. This CSP blocks external connections except our own files and, if used, the Claude API. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: data: https://api.anthropic.com; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: data: https://api.anthropic.com; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Open-source bike fitting for road, gravel and triathlon bikes. Every recommendation comes with its reason and source. Runs entirely in your browser." />

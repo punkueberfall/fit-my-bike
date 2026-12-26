@@ -48,7 +48,6 @@ describe('rider', () => {
       const h = b.inseam * 0.883
       const hp = hipPoint(sg, saddleSeat({ saddleHeight: h, saddleSetback: setbackFor(h, 73.5) }))
       const s = stroke(sg, hp, { x: 0, y: 9999 }, b.inseam * 0.207)
-      console.log(b.height, s.kneeFlexionMin.toFixed(1), s.kneeFlexionMax.toFixed(1), s.kneeOverSpindle.toFixed(0))
       expect(s.kneeFlexionMin).toBeGreaterThan(32)
       expect(s.kneeFlexionMin).toBeLessThan(38)
     }
@@ -68,7 +67,6 @@ describe('rider', () => {
   it('gives a plausible position on a real size M road bike', () => {
     const p = bikePoints(frame, setup, 'road')
     const u = upperBody(seg, hip, p.hoods, 20, false)
-    console.log('trunk', u.trunkAngle.toFixed(1), 'shoulder', u.shoulderAngle.toFixed(1), 'hip', stroke(seg, hip, u.shoulder, 170).hipAngleMin.toFixed(1), 'hoods', p.hoods)
     expect(u.trunkAngle).toBeGreaterThan(30)
     expect(u.trunkAngle).toBeLessThan(55)
   })

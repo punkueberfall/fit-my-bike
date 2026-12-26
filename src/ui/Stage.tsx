@@ -44,22 +44,24 @@ export function Stage({ d, compare, example }: { d: Derived; compare: boolean; e
       .then(({ createScene: initScene }) => {
         if (cancelled || !host.current) return
         try {
-          const s = initScene(host.current, (fn) => setProject(() => fn))
-          scene.current = s
-          const paint = () => {
+          const readPalette = () => {
             const css = getComputedStyle(document.documentElement)
             const c = (n: string) => css.getPropertyValue(n).trim()
-            s.setPalette({ frame: c('--frame'), part: c('--part'), rider: c('--rider'), target: c('--giro'), ground: c('--muted') })
+            return { frame: c('--frame'), part: c('--part'), rider: c('--rider'), target: c('--giro'), ground: c('--muted') }
           }
-          paint()
           const cur = latestRef.current
-          s.update({
-            bike: cur.view.bike, seg: cur.view.seg, type: cur.rider.discipline,
-            crank: cur.setup.crank, barWidth: cur.setup.barWidth, elbowFlexion: ELBOW,
-            targets: cur.after ? [] : cur.moved,
+          const s = initScene(host.current, (fn) => setProject(() => fn), {
+            palette: readPalette(),
+            input: {
+              bike: cur.view.bike, seg: cur.view.seg, type: cur.rider.discipline,
+              crank: cur.setup.crank, barWidth: cur.setup.barWidth, elbowFlexion: ELBOW,
+              targets: cur.after ? [] : cur.moved,
+            },
+            flat: cur.flat,
+            spinning: cur.spin,
           })
-          s.setFlat(cur.flat)
-          s.setSpinning(cur.spin)
+          scene.current = s
+          const paint = () => s.setPalette(readPalette())
 
           const dark = matchMedia('(prefers-color-scheme: dark)')
           dark.addEventListener('change', paint)

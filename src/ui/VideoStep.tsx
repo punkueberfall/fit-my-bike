@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Text } from '../core/fit.ts'
 import type { Measured, VideoProblem } from '../core/videoTypes.ts'
 import { analyseFrontalAsync, analyseSideAsync } from '../video/analyse.ts'
@@ -8,6 +8,7 @@ import { useTr } from './i18n.ts'
 import type { Derived, SetState, State } from './state.ts'
 
 type View = 'side' | 'front' | 'rear'
+type Phase = 'idle' | 'model' | 'video' | 'analysing'
 
 const BONES = [[11, 13], [13, 15], [11, 23], [23, 25], [25, 27], [27, 29], [29, 31], [27, 31]]
 const PROBLEMS: Record<VideoProblem | 'unreadable', Text> = {
@@ -47,15 +48,31 @@ function deltaText(current: number, prev: number | undefined, unit = '°', decim
   return `${rounded > 0 ? '+' : '−'}${Math.abs(rounded)}${unit}`
 }
 
+interface StagedClip {
+  file: File
+  url: string
+  duration: number
+}
+
 function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; how: string; s: State; d: Derived; set: SetState; stop: AbortSignal }) {
   const tr = useTr()
   const canvas = useRef<HTMLCanvasElement>(null)
+  const previewVideo = useRef<HTMLVideoElement>(null)
   const abort = useRef<AbortController | null>(null)
-  const [progress, setProgress] = useState<number | null>(null)
-  const [analysing, setAnalysing] = useState(false)
+  const [phase, setPhase] = useState<Phase>('idle')
+  const [progress, setProgress] = useState(0)
   const [problem, setProblem] = useState<Text | null>(null)
+  const [staged, setStaged] = useState<StagedClip | null>(null)
+  const [startSec, setStartSec] = useState(0)
   const done = s.video[view]
   const base = s.baseline?.[view]
+
+  // Abort active analysis and clean up preview object URL on unmount.
+  useEffect(() => () => { abort.current?.abort() }, [])
+  useEffect(() => {
+    const url = staged?.url
+    return () => { if (url) URL.revokeObjectURL(url) }
+  }, [staged])
 
   function draw(video: HTMLVideoElement, frame?: Frame) {
     const c = canvas.current
@@ -75,17 +92,47 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
     g.globalAlpha = 1
   }
 
-  async function run(file: File) {
+  function stageFile(file: File) {
+    setProblem(null)
+    setStartSec(0)
+    const url = URL.createObjectURL(file)
+    const probe = document.createElement('video')
+    probe.preload = 'metadata'
+    probe.muted = true
+    probe.onloadedmetadata = () => {
+      const dur = Number.isFinite(probe.duration) && probe.duration > 0 ? probe.duration : 0
+      if (dur > MAX_SECONDS + 2) {
+        setStaged({ file, url, duration: dur })
+      } else {
+        URL.revokeObjectURL(url)
+        setStaged(null)
+        void run(file, 0)
+      }
+    }
+    probe.onerror = () => {
+      URL.revokeObjectURL(url)
+      setStaged(null)
+      void run(file, 0)
+    }
+    probe.src = url
+  }
+
+  async function run(file: File, start: number) {
     const control = new AbortController()
     abort.current = control
     const onStop = () => control.abort()
     stop.addEventListener('abort', onStop, { once: true })
-    setProblem(null); setProgress(0); setAnalysing(false)
+    setProblem(null); setProgress(0); setPhase('model')
     if (canvas.current) canvas.current.width = 0
     try {
-      const frames = await trackVideo(file, { start: 0, signal: control.signal, onProgress: (p, v, f) => { setProgress(p); draw(v, f) } })
+      const frames = await trackVideo(file, {
+        start,
+        signal: control.signal,
+        onPhase: (p) => setPhase(p),
+        onProgress: (p, v, f) => { setProgress(p); draw(v, f) },
+      })
       control.signal.throwIfAborted()
-      setAnalysing(true)
+      setPhase('analysing')
       const result = view === 'side'
         ? await analyseSideAsync(frames, d.setup.crank, control.signal)
         : await analyseFrontalAsync(frames, d.rider.body.height, control.signal)
@@ -106,8 +153,7 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
       if (!control.signal.aborted) { console.error(e); setProblem(PROBLEMS.unreadable) }
     } finally {
       stop.removeEventListener('abort', onStop)
-      setAnalysing(false)
-      setProgress(null)
+      setPhase('idle')
     }
   }
 
@@ -142,15 +188,49 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
     </div>
   )
 
+  const busy = phase !== 'idle'
+  const maxStart = staged ? Math.max(0, Math.floor(staged.duration - 5)) : 0
+
   return (
     <section className="clip">
       <h3>{name}</h3>
       <p className="hint">{how}</p>
-      <canvas ref={canvas} width={0} height={0} hidden={progress === null && !done} />
-      {progress === null ? (
+      <canvas ref={canvas} width={0} height={0} hidden={!busy && !done} />
+
+      {staged && !busy && (
+        <div className="trim-box">
+          <video ref={previewVideo} className="trim-video" src={staged.url} muted playsInline preload="metadata" />
+          <label className="field">
+            <span className="field-label">
+              {tr(`Messung starten ab ${startSec} s (bis ${Math.min(Math.round(staged.duration), startSec + MAX_SECONDS)} s)`, `Start measuring at ${startSec} s (up to ${Math.min(Math.round(staged.duration), startSec + MAX_SECONDS)} s)`)}
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={maxStart}
+              step={1}
+              value={startSec}
+              onChange={(e) => {
+                const sec = Number(e.target.value)
+                setStartSec(sec)
+                if (previewVideo.current) previewVideo.current.currentTime = sec
+              }}
+            />
+            <span className="hint">{tr('Schiebe den Regler auf den Moment, ab dem du gleichmäßig trittst (überspringt Aufsteigen/Einklicken).', 'Move the slider to where steady pedalling begins (skips mounting and clipping in).')}</span>
+          </label>
+          <div className="clip-actions">
+            <button type="button" className="primary" onClick={() => { const f = staged.file; setStaged(null); void run(f, startSec) }}>
+              {tr('Analyse starten', 'Start analysis')}
+            </button>
+            <button type="button" onClick={() => setStaged(null)}>{tr('Abbrechen', 'Cancel')}</button>
+          </div>
+        </div>
+      )}
+
+      {!busy && !staged && (
         <div className="clip-actions">
           <label className={`button ${d.ready ? '' : 'off'}`}>
-            <input type="file" accept="video/*" disabled={!d.ready} onChange={(e) => { if (e.target.files?.[0]) void run(e.target.files[0]); e.target.value = '' }} />
+            <input type="file" accept="video/*" disabled={!d.ready} onChange={(e) => { if (e.target.files?.[0]) stageFile(e.target.files[0]); e.target.value = '' }} />
             {done ? tr('Neues Video wählen (Nachher)', 'Choose new clip (After)') : tr('Video wählen', 'Choose a clip')}
           </label>
           {done && (
@@ -164,19 +244,24 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
             </button>
           )}
         </div>
-      ) : (
+      )}
+
+      {busy && (
         <div className="progress">
-          <progress value={analysing ? undefined : progress} />
+          <progress value={phase === 'video' ? progress : undefined} />
           <span>
-            {analysing
-              ? tr('Tretkurve und Konfidenzintervalle werden berechnet …', 'Calculating stroke curve and confidence intervals …')
-              : `${Math.round(progress * 100)} % · ${tr(`Die ersten ${MAX_SECONDS} Sekunden werden Bild für Bild gemessen.`, `Measuring the first ${MAX_SECONDS} seconds frame by frame.`)}`}
+            {phase === 'model'
+              ? tr('Pose-AI-Modell wird geladen (einmalig ~43 MB, bleibt lokal) …', 'Loading pose AI model (once, ~43 MB, stays local) …')
+              : phase === 'analysing'
+                ? tr('Tretkurve und Konfidenzintervalle werden berechnet …', 'Calculating stroke curve and confidence intervals …')
+                : `${Math.round(progress * 100)} % · ${tr(`Bis zu ${MAX_SECONDS} Sekunden werden Bild für Bild gemessen.`, `Measuring up to ${MAX_SECONDS} seconds frame by frame.`)}`}
           </span>
           <button onClick={() => abort.current?.abort()}>{tr('Abbrechen', 'Cancel')}</button>
         </div>
       )}
+
       {problem && <p className="error" role="alert">{tr(problem)}</p>}
-      {done && progress === null && (
+      {done && !busy && (
         <>
           <dl className="values">
             {'kneeFlexionMin' in done ? <>

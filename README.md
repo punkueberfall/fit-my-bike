@@ -18,13 +18,13 @@
 
 ## Why Fit My Bike?
 
-- **AI Measures, Cited Rules Decide:** MediaPipe Pose Landmarker extracts joint trajectories frame by frame on your device (cached across clips); a Web Worker runs two-state Viterbi leg untangling, Huber-reweighted Fourier stroke fitting, and block-bootstrap 95% confidence intervals. Pure, reproducible rules in [`src/core/fit.ts`](src/core/fit.ts) compare those angles against published literature in [`docs/evidence.md`](docs/evidence.md) — including intensity-based dynamic knee-flexion ranges (`33–43°` comfort vs. `30–40°` performance, Grade A) — and grade every recommendation **A** to **D**.
+- **AI Measures, Cited Rules Decide:** MediaPipe Pose Landmarker extracts joint trajectories frame by frame on your device (cached across clips with monotonic real-time timestamps, explicit model-loading feedback, and a start-time trim slider for longer clips); a Web Worker runs two-state Viterbi leg untangling, Huber-reweighted Fourier stroke fitting, and block-bootstrap 95% confidence intervals. Pure, reproducible rules in [`src/core/fit.ts`](src/core/fit.ts) compare those angles against published literature in [`docs/evidence.md`](docs/evidence.md) — including intensity-based dynamic knee-flexion ranges (`33–43°` comfort vs. `30–40°` performance, Grade A) — and grade every recommendation **A** to **D**.
 - **Before/After Video Comparison:** Save baseline video measurements and see exact angle deltas (`Δ°` / `Δ mm`) after small adjustments — compensating for 2D pose tracking's systematic offset.
-- **Every Recommendation Says Why:** What to change, what the setting does, why it applies to you, how certain the evidence is, and the exact source link — and where research has no answer, the app says so explicitly.
-- **100% Client-Side & Privacy-First:** Static site with no backend, no accounts, and no analytics. Videos are never uploaded; a strict Content-Security-Policy in [`index.html`](index.html) blocks MediaPipe telemetry pings so only your own origin (and optionally `api.anthropic.com` if you supply your own key) is ever contacted.
-- **Single-Source 2D & 3D Biomechanical Model:** One sagittal coordinate model (`src/core/bike.ts`, `src/core/rider.ts`) drives both the rule engine and the zero-allocation interactive Three.js 2D/3D stage (with an automatic 2D SVG fallback if WebGL is unavailable) and Auto / Light / Dark themes.
-- **118 Sourced Bikes Across 16 Brands + Multi-Bike Profiles:** Pick from 64 road, 38 gravel, and 16 triathlon/TT bikes sourced directly from manufacturer charts (see [Bike Database Wiki](https://github.com/punkueberfall/fit-my-bike/wiki/Bike-Database)), import any maker's PDF or pasted table locally, enter four frame values manually, save multiple local bike profiles with side-by-side comparison, and export/import validated JSON backups.
-- **Optional Bring-Your-Own-Key Claude Helper:** Supply your own Anthropic API key (supports session-only mode, selectable models, and 1-click key clear) to OCR geometry screenshots or ask follow-up questions about your finished report. Claude explains results — it never sets or overrides fit numbers.
+- **Every Recommendation Says Why:** What to change, what the setting does, why it applies to you, how certain the evidence is, and the exact source link — and where research has no answer, the app says so explicitly. Printing / PDF export automatically expands all recommendation cards with full sources.
+- **100% Client-Side & Privacy-First:** Static site with no backend, no accounts, and no analytics. Videos are never uploaded; a strict Content-Security-Policy (without `'unsafe-eval'`) and `no-referrer` policy in [`index.html`](index.html) block MediaPipe telemetry pings so only your own origin (and optionally `api.anthropic.com` if you supply your own key) is ever contacted.
+- **Single-Source 2D & 3D Biomechanical Model:** One sagittal coordinate model (`src/core/bike.ts`, `src/core/rider.ts`) drives both the rule engine and the zero-allocation, demand-driven Three.js 2D/3D stage (pauses GPU loop when idle, includes an automatic 2D SVG fallback if WebGL is unavailable, and supports Auto / Light / Dark themes).
+- **118 Sourced Bikes Across 16 Brands + Multi-Bike Profiles:** Filter 64 road, 38 gravel, and 16 triathlon/TT bikes sourced directly from manufacturer charts (see [Bike Database Wiki](https://github.com/punkueberfall/fit-my-bike/wiki/Bike-Database)), import any maker's PDF or pasted table locally, enter four frame values manually, save multiple local bike profiles with side-by-side comparison, and export/import strictly schema-validated JSON backups.
+- **Optional Bring-Your-Own-Key Claude Helper:** Supply your own Anthropic API key (supports session-only mode, selectable models, 5 MB image cap, 45 s timeout/abort, XML report escaping, and 1-click key clear) to OCR geometry screenshots or ask follow-up questions about your finished report. Claude explains results — it never sets or overrides fit numbers.
 
 ### Two Ways to Use It
 
@@ -58,7 +58,7 @@ Open `http://localhost:5173`.
 ```bash
 npm run typecheck  # TypeScript strict typecheck (tsc --noEmit)
 npm run lint       # Oxlint static analysis
-npm test           # Vitest unit, signal-processing, architecture, profile & 118-bike DB tests (162 tests)
+npm test           # Vitest unit, signal-processing, architecture, security/profile & 118-bike DB tests (172 tests)
 npm run build      # Typecheck + code-split Vite static production bundle in dist/
 ```
 
@@ -70,10 +70,10 @@ Kostenloses, datenschutzfreundliches **Open-Source-Bikefitting für Rennrad, Gra
 
 ### Highlights
 
-- **KI misst, belegte Regeln entscheiden:** MediaPipe Pose Landmarker erkennt deine Gelenke direkt auf deinem Gerät (kein Video-Upload, zwischen Clips gecacht). Ein Web Worker berechnet die Tretkurve (Viterbi-Beinentwirrung, robuste Fourier-Kurve, 95-%-Konfidenzintervall); deterministische Regeln in [`src/core/fit.ts`](src/core/fit.ts) leiten daraus die kleinste sinnvolle Änderung ab — inkl. optionaler Rumpflänge, intensitätsabhängiger Kniewinkel (`33–43°` Komfort vs. `30–40°` Tempo, Grad A), Evidenzgrad **A–D** und Quellenlinks aus [`docs/evidence.md`](docs/evidence.md).
+- **KI misst, belegte Regeln entscheiden:** MediaPipe Pose Landmarker erkennt deine Gelenke direkt auf deinem Gerät (kein Video-Upload, zwischen Clips gecacht, mit Startzeit-Schieberegler zum Überspringen von Aufsteigen/Einklicken und expliziter Modell-Ladephase). Ein Web Worker berechnet die Tretkurve (Viterbi-Beinentwirrung, robuste Fourier-Kurve, 95-%-Konfidenzintervall); deterministische Regeln in [`src/core/fit.ts`](src/core/fit.ts) leiten daraus die kleinste sinnvolle Änderung ab — inkl. optionaler Rumpflänge, intensitätsabhängiger Kniewinkel (`33–43°` Komfort vs. `30–40°` Tempo, Grad A), Evidenzgrad **A–D**, Quellenlinks aus [`docs/evidence.md`](docs/evidence.md) und vollständigem PDF-Druck (klappt alle Karten automatisch auf).
 - **Vorher-/Nachher-Video-Vergleich:** Speichere einen Vorher-Clip als Baseline und vergleiche Winkel-Änderungen (`Δ°` / `Δ mm`) direkt nach jeder Einstellung.
-- **Einheitliches 2D-/3D-Modell:** Die Seitenansicht (mit Stack-, Reach-, Sattelhöhen- und Rumpfwinkel-Bemaßung) sowie die drehbare 3D-Ansicht zeichnen exakt dieselben Koordinaten (inkl. 2D-SVG-Fallback ohne WebGL und Auto/Hell/Dunkel-Theme).
-- **118 Räder von 16 Marken + Multi-Bike-Profile:** 64 Rennräder, 38 Gravelbikes und 16 Triathlon-/TT-Räder direkt aus Hersteller-Tabellen ([vollständige Markenliste im Wiki](https://github.com/punkueberfall/fit-my-bike/wiki/Bike-Database)), lokaler PDF-/Tabellen-Import, manuelle Eingabe (4 Werte), Multi-Bike-Vergleich sowie lokaler JSON-Export/Import.
+- **Einheitliches 2D-/3D-Modell:** Die Seitenansicht (mit Stack-, Reach-, Sattelhöhen- und Rumpfwinkel-Bemaßung) sowie die drehbare 3D-Ansicht zeichnen exakt dieselben Koordinaten (Zero-Allocation, Demand-Driven GPU-Rendering im Leerlauf, 2D-SVG-Fallback ohne WebGL, Auto/Hell/Dunkel-Theme).
+- **118 Räder von 16 Marken + Multi-Bike-Profile:** 64 Rennräder, 38 Gravelbikes und 16 Triathlon-/TT-Räder mit Kategorie-Filter direkt aus Hersteller-Tabellen ([vollständige Markenliste im Wiki](https://github.com/punkueberfall/fit-my-bike/wiki/Bike-Database)), lokaler PDF-/Tabellen-Import, manuelle Eingabe (4 Werte), Multi-Bike-Vergleich sowie streng validierter lokaler JSON-Export/Import.
 - **Ehrliche Grenzen & Red-Flag-Schutz:** Bei medizinischen Warnzeichen (z. B. bleibende Taubheit, geschwollenes/blockiertes Knie, Wadenschwellung) zeigt die App bewusst keine Millimeter-Werte, sondern verweist auf ärztliche Abklärung.
 
 ### Lokal starten & testen
@@ -85,7 +85,7 @@ npm install
 npm run dev        # Entwicklungsserver auf http://localhost:5173
 npm run typecheck  # TypeScript-Prüfung
 npm run lint       # Oxlint-Prüfung
-npm test           # 162 Vitest-Tests (Modell, Regeln, Architektur, Video-Signal, Profile, 118 Bikes)
+npm test           # 172 Vitest-Tests (Modell, Regeln, Architektur, Video-Signal, Sicherheit/Profile, 118 Bikes)
 npm run build      # Typecheck + Code-Splitting-Build in dist/
 ```
 
@@ -108,7 +108,7 @@ All biomechanical ranges and citations live in [`docs/evidence.md`](docs/evidenc
 
 | Mechanism | Purpose & Privacy Boundary |
 | --- | --- |
-| **CSP (`index.html`)** | `default-src 'self'`, `connect-src 'self' blob: data: https://api.anthropic.com`, `object-src 'none'`, `base-uri 'self'` — blocks MediaPipe usage telemetry to Google while allowing local WASM/model loading and optional user-initiated Claude calls. |
+| **CSP & Referrer (`index.html`)** | `default-src 'self'`, `script-src 'self' 'wasm-unsafe-eval'`, `connect-src 'self' blob: data: https://api.anthropic.com`, `object-src 'none'`, `base-uri 'self'`, and `referrer=no-referrer` — blocks MediaPipe usage telemetry to Google while allowing local WASM/model loading and optional user-initiated Claude calls. |
 | **`fitmybike.v1` (`localStorage`)** | Stores your rider measurements, selected bike/setup, video summary, and saved baseline clips locally in your browser. Clear anytime via **Clear my entries**. |
 | **`fitmybike.profiles.v1` (`localStorage`)** | Stores optional named multi-bike profiles locally for switching, side-by-side comparison, and JSON export/import. |
 | **`fitmybike.lang` & `fitmybike.theme` (`localStorage`)** | Stores your selected UI language (`de` / `en`) and optional Light / Dark / Auto theme preference. |

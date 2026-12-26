@@ -1,6 +1,6 @@
 # Fit My Bike — Architecture Review & Engineering Roadmap
 
-> **Audit Date:** 2026-12-26 · **Status:** All Phase 1–3 findings (`#1`–`#10`) implemented in `v0.2` · **Test Suite:** 8 files / 162 tests passing (Vitest 5.1.2) · **Main Entry Bundle:** 271.9 kB (`89.9 kB` gzip, down 73% from 1,007.5 kB)
+> **Audit Date:** 2026-12-26 · **Status:** All `v0.2` (`#1`–`#10`) and `v0.3` excellence audit findings (`#11`–`#16`) implemented · **Test Suite:** 11 files / 172 tests passing (Vitest 5.1.2) · **Main Entry Bundle:** 273.5 kB (`90.6 kB` gzip, down 73% from 1,007.5 kB) · **Lint:** 0 errors, 0 warnings (`oxlint`)
 
 ---
 
@@ -57,9 +57,9 @@ flowchart LR
 ### Architecture Highlights
 - **Strict "AI measures, cited rules decide" boundary:** MediaPipe extracts raw 2D joint coordinates locally; pure deterministic rules in [`src/core/fit.ts`](../src/core/fit.ts) produce identical, citable, evidence-graded (**A–D**) recommendations. Optional Claude calls (`src/import/claude.ts`) never alter numerical targets.
 - **Zero-dependency domain core:** [`src/architecture.test.ts`](../src/architecture.test.ts) guarantees `src/core/` has zero imports from `ui/`, `video/`, or `import/`, and zero circular imports exist across `src/`.
-- **Zero-allocation 3D rendering & graceful fallback:** [`src/ui/scene.ts`](../src/ui/scene.ts) pre-allocates the moving leg/crank rig once per setup change and updates only transforms per animation frame, disposes all materials cleanly, lazy-loads `OrbitControls` in 3D mode, and falls back to a 2D SVG projection in [`src/ui/Stage.tsx`](../src/ui/Stage.tsx) if WebGL is unavailable.
-- **Non-blocking video pipeline:** [`src/video/pose.ts`](../src/video/pose.ts) caches `PoseLandmarker` across sequential clips with monotonic timestamps and idle release, while [`src/video/worker.ts`](../src/video/worker.ts) runs Huber-IRLS harmonic fitting and 100-draw block bootstrap off the main thread.
-- **Privacy-by-design CSP & storage:** [`index.html`](../index.html) enforces `default-src 'self'`, `connect-src 'self' blob: data: https://api.anthropic.com`, `object-src 'none'`, and `base-uri 'self'`; all `localStorage`/`sessionStorage` calls are wrapped safely in `try/catch`.
+- **Zero-allocation, demand-driven 3D rendering & graceful fallback:** [`src/ui/scene.ts`](../src/ui/scene.ts) pre-allocates the moving leg/crank rig once per setup change, builds once on mount via initial state, pauses the WebGL animation loop completely when not pedalling (demand-driven rendering on update/resize/palette/orbit change), disposes all materials cleanly, lazy-loads `OrbitControls` in 3D mode, and falls back to a 2D SVG projection in [`src/ui/Stage.tsx`](../src/ui/Stage.tsx) if WebGL is unavailable.
+- **Non-blocking, timestamp-accurate video pipeline:** [`src/video/pose.ts`](../src/video/pose.ts) caches `PoseLandmarker` across sequential clips with anchored real-time `~33 ms` monotonic timestamps (`frameTimestampMs`), explicit `model`/`video` phase callbacks, and idle release; [`src/video/worker.ts`](../src/video/worker.ts) runs Huber-IRLS harmonic fitting and 100-draw block bootstrap off the main thread.
+- **Defense-in-depth CSP, validation & supply chain:** [`index.html`](../index.html) enforces `default-src 'self'`, `script-src 'self' 'wasm-unsafe-eval'` (no `'unsafe-eval'`), `connect-src 'self' blob: data: https://api.anthropic.com`, `object-src 'none'`, `base-uri 'self'`, and `referrer=no-referrer`; [`src/ui/profiles.ts`](../src/ui/profiles.ts) validates every imported field, bound, URL scheme, and video snapshot; [`src/import/claude.ts`](../src/import/claude.ts) enforces `5 MB` image limits, `45 s` timeouts, abort signals, and `<report>` XML escaping; `.github/workflows/pages.yml` pins every GitHub Action to an immutable commit SHA.
 
 ---
 
@@ -77,3 +77,16 @@ flowchart LR
 | **Biomechanics Alignment** | `torso` unused in UI; single `[30, 40]` knee range instead of intensity split. | Exposed optional `torso` input and implemented Grade-A `kneeRange()` (`33–43°` comfort vs. `30–40°` performance). | [#8](https://github.com/punkueberfall/fit-my-bike/issues/8) ✅ |
 | **Video Before/After & Frontal** | Overwrote single video slot; limited frontal edge-case tests. | Baseline video snapshots with `Δ` diffs in `VideoStep` & `ResultStep` + expanded frontal occlusion/edge-case tests. | [#9](https://github.com/punkueberfall/fit-my-bike/issues/9) ✅ |
 | **Multi-Bike & Portability** | Single `localStorage` state; no export/import or side-by-side bike comparison. | Schema-versioned JSON export/import, local saved profiles, and side-by-side two-bike comparison table. | [#10](https://github.com/punkueberfall/fit-my-bike/issues/10) ✅ |
+
+---
+
+## 3. Delivered Excellence Audit Findings (`v0.3`)
+
+| Area | Finding | Resolution | Issue |
+| --- | --- | --- | :---: |
+| **Video Timestamps & Lifecycle** | Per-frame timestamp accumulation caused quadratic drift across 600 frames; active clip tracking lacked unmount abort. | Anchored `clipBaseMs` + pure `frameTimestampMs()` preserving `~33 ms` deltas (`pose.test.ts`), plus unmount `AbortController` cleanup. | [#11](https://github.com/punkueberfall/fit-my-bike/issues/11) ✅ |
+| **Security, Validation & CI Supply Chain** | JSON import didn't validate `video`/`baseline`/`setup`/`bike.source`; CSP kept `'unsafe-eval'`; Claude lacked size/timeout/XML guards; CI actions used floating tags. | Deep schema/bound/URL validation + `512 kB` cap (`profiles.test.ts`), `5 MB` image cap + `45 s` timeout + XML escaping (`claude.test.ts`), tightened CSP + `no-referrer`, SHA-pinned GitHub Actions. | [#12](https://github.com/punkueberfall/fit-my-bike/issues/12) ✅ |
+| **Form State & Fault Tolerance** | `NumberField` wiped lone `-` while typing negative setback; `Review` used uncontrolled `defaultValue`; no React `ErrorBoundary`. | Focus-aware `NumberField` + `parseNumberInput()` (`fields.test.ts`), controlled `Review` + `key={importGen}`, bilingual `ErrorBoundary` with Reload/Reset recovery. | [#13](https://github.com/punkueberfall/fit-my-bike/issues/13) ✅ |
+| **Video Workflow UX** | Always analysed from `t = 0` (capturing mount/clip-in); no distinction between 43 MB model download and frame tracking. | Interactive preview + start-time scrubber for clips > `22 s` and explicit `model` / `video` / `analysing` status phases. | [#14](https://github.com/punkueberfall/fit-my-bike/issues/14) ✅ |
+| **Bike Search, Stepper & PDF Print** | No discipline filter pills; silent `loadBike` error; no step completion badges; collapsed cards omitted from print/PDF. | Filter pills + live hit counter, `loadBike()` error alert, header `✓` badges, `10 MB` doc cap, `beforeprint`/`afterprint` auto-expand of all cards. | [#15](https://github.com/punkueberfall/fit-my-bike/issues/15) ✅ |
+| **3D GPU Idle & Test Coverage** | Continuous 60 FPS loop even when paused; triple initial `rebuild()` on mount; missing `state`/`fields`/`pose` unit tests. | Demand-driven rendering when paused, single initial `rebuild()` via `SceneInit`, cleaned stray test logs, expanded to **11 files / 172 tests**. | [#16](https://github.com/punkueberfall/fit-my-bike/issues/16) ✅ |
