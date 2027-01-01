@@ -10,7 +10,7 @@ import type { Derived } from './state.ts'
 type SceneHandle = ReturnType<typeof createScene>
 
 /** The model: exactly the points the rules work with, as a drawing (2D) or a figure to turn (3D). */
-export function Stage({ d, compare, example }: { d: Derived; compare: boolean; example: boolean }) {
+export function Stage({ d, compare, example, bikeBadge }: { d: Derived; compare: boolean; example: boolean; bikeBadge?: string }) {
   const tr = useTr()
   const host = useRef<HTMLDivElement>(null)
   const scene = useRef<SceneHandle | null>(null)
@@ -23,7 +23,9 @@ export function Stage({ d, compare, example }: { d: Derived; compare: boolean; e
   const contacts = (s: typeof d.setup) => { const b = bikePoints(frame, s, rider.discipline); return [b.seat, handPoint(b, rider.discipline)] }
   const now = contacts(d.setup)
   const moved = compare ? contacts(result.recommended).filter((p, i) => dist(p, now[i]) > 1) : []
-  const setup = after && moved.length ? result.recommended : d.setup
+  const showingAdvice = after && moved.length > 0
+  const setup = showingAdvice ? result.recommended : d.setup
+  const metrics = showingAdvice ? result.after : result.before
 
   const view = useMemo(() => {
     const seg = segments(rider.body)
@@ -92,33 +94,65 @@ export function Stage({ d, compare, example }: { d: Derived; compare: boolean; e
   useEffect(() => scene.current?.setSpinning(spin), [spin])
 
   return (
-    <section className="stage" aria-label={tr('Modell von Rad und Fahrer', 'Model of bike and rider')}>
-      {fallback ? (
-        <SvgFallback v={view} crank={setup.crank} type={rider.discipline} targets={after ? [] : moved} />
-      ) : (
-        <div className="canvas" ref={host} role="img" aria-label={tr(
-          `Seitenansicht: Rumpfwinkel ${Math.round(view.upper.trunkAngle)} Grad, Sattelhöhe ${Math.round(setup.saddleHeight)} Millimeter`,
-          `Side view: trunk angle ${Math.round(view.upper.trunkAngle)} degrees, saddle height ${Math.round(setup.saddleHeight)} millimetres`)} />
-      )}
-      {!fallback && flat && project && <Dimensions project={project} v={view} stack={frame.stack} reach={frame.reach} saddle={setup.saddleHeight} />}
+    <section className={`stage ${showingAdvice ? 'is-advice' : ''}`} aria-label={tr('Modell von Rad und Fahrer', 'Model of bike and rider')}>
+      <div className="stage-hud">
+        <div className="stage-metrics" aria-label={tr('Aktuelle Modellwerte', 'Live model values')}>
+          <div className="hud-stat">
+            <span className="hud-k">{tr('Rumpf', 'Trunk')}</span>
+            <span className="hud-v">{Math.round(view.upper.trunkAngle)}°</span>
+          </div>
+          <div className="hud-stat">
+            <span className="hud-k">{tr('Knie min', 'Knee min')}</span>
+            <span className="hud-v">{Math.round(metrics.kneeMin)}°</span>
+          </div>
+          <div className="hud-stat">
+            <span className="hud-k">{tr('Sattel', 'Saddle')}</span>
+            <span className="hud-v">{Math.round(setup.saddleHeight)}<small> mm</small></span>
+          </div>
+          <div className="hud-stat">
+            <span className="hud-k">{tr('Überhöhung', 'Drop')}</span>
+            <span className="hud-v">{Math.round(metrics.drop)}<small> mm</small></span>
+          </div>
+        </div>
+        <div className={`stage-status ${example ? 'is-example' : 'is-live'}`}>
+          <span className="status-dot" aria-hidden="true" />
+          <span>{example ? tr('Beispielwerte', 'Example model') : (bikeBadge ?? tr('Live-Modell', 'Live model'))}</span>
+        </div>
+      </div>
+      <div className="stage-viewport">
+        {fallback ? (
+          <SvgFallback v={view} crank={setup.crank} type={rider.discipline} targets={after ? [] : moved} />
+        ) : (
+          <div className="canvas" ref={host} role="img" aria-label={tr(
+            `Seitenansicht: Rumpfwinkel ${Math.round(view.upper.trunkAngle)} Grad, Sattelhöhe ${Math.round(setup.saddleHeight)} Millimeter`,
+            `Side view: trunk angle ${Math.round(view.upper.trunkAngle)} degrees, saddle height ${Math.round(setup.saddleHeight)} millimetres`)} />
+        )}
+        {!fallback && flat && project && <Dimensions project={project} v={view} stack={frame.stack} reach={frame.reach} saddle={setup.saddleHeight} />}
+      </div>
       <div className="stage-bar">
         {!fallback && (
           <>
             <div className="switch" role="group" aria-label={tr('Ansicht', 'View')}>
-              <button aria-pressed={flat} onClick={() => setFlat(true)}>2D</button>
-              <button aria-pressed={!flat} onClick={() => setFlat(false)}>3D</button>
+              <button type="button" aria-pressed={flat} onClick={() => setFlat(true)}>2D</button>
+              <button type="button" aria-pressed={!flat} onClick={() => setFlat(false)}>3D</button>
             </div>
-            <button aria-pressed={spin} onClick={() => setSpin(!spin)}>{spin ? tr('Anhalten', 'Pause') : tr('Treten', 'Pedal')}</button>
+            <button type="button" className="spin-btn" aria-pressed={spin} onClick={() => setSpin(!spin)}>
+              {spin ? (
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.8" /><rect x="7" y="1.5" width="3" height="9" rx="0.8" /></svg>
+              ) : (
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.8 10.5 6 2.5 10.2V1.8Z" /></svg>
+              )}
+              <span>{spin ? tr('Anhalten', 'Pause') : tr('Treten', 'Pedal')}</span>
+            </button>
           </>
         )}
         {moved.length > 0 && (
-          <div className="switch" role="group" aria-label={tr('Vergleich', 'Compare')}>
-            <button aria-pressed={!after} onClick={() => setAfter(false)}>{tr('Jetzt', 'Now')}</button>
-            <button aria-pressed={after} onClick={() => setAfter(true)}>{tr('Empfehlung', 'Advice')}</button>
+          <div className="switch compare-switch" role="group" aria-label={tr('Vergleich', 'Compare')}>
+            <button type="button" aria-pressed={!after} onClick={() => setAfter(false)}>{tr('Jetzt', 'Now')}</button>
+            <button type="button" className="advice-toggle" aria-pressed={after} onClick={() => setAfter(true)}>{tr('Empfehlung', 'Advice')}</button>
           </div>
         )}
       </div>
-      {example && <p className="stage-note">{tr('Noch mit Beispielwerten', 'Example values for now')}</p>}
     </section>
   )
 }

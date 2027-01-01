@@ -65,13 +65,18 @@ export function ResultStep({ s, d, lang, go, set }: { s: State; d: Derived; lang
 
   return (
     <>
-      <h2 className="verdict">{todo.length
-        ? <>{tr('Zuerst: ', 'First: ')}<mark>{tr(todo[0].title)}</mark> {tr(todo[0].target)}</>
-        : measured && toCheck ? tr('Noch nichts ändern, erst prüfen.', 'Change nothing yet, check first.')
-        : measured ? tr('Keine Änderung nötig.', 'Nothing needs changing.') : tr('Deine Startwerte', 'Your starting values')}</h2>
-      <p>{todo.length > 1 ? tr('Immer nur eine Sache ändern, zwei Ausfahrten testen, dann die nächste. Sonst weißt du nicht, was geholfen hat.', 'Change one thing at a time, test it on two rides, then take the next. Otherwise you will not know what helped.')
-        : !measured ? tr('Stell das Rad so ein und fahr zwei, drei Runden. Trag danach die echten Werte ein, dann bekommst du Korrekturen.', 'Set the bike up like this and ride it two or three times. Then enter the real values to get corrections.')
-        : tr('Fühlt sich etwas trotzdem falsch an, zählt dein Gefühl mehr als der Zielbereich.', 'If something still feels wrong, your feeling counts more than the target range.')}</p>
+      <div className={`verdict-card ${todo.length ? 'has-changes' : 'is-dialed'}`}>
+        <span className="step-kicker">
+          {tr('Schritt 04 / 04 · Auswertung', 'Step 04 / 04 · Verdict')}
+        </span>
+        <h2 className="verdict">{todo.length
+          ? <>{tr('Zuerst: ', 'First: ')}<mark>{tr(todo[0].title)}</mark> {tr(todo[0].target)}</>
+          : measured && toCheck ? tr('Noch nichts ändern, erst prüfen.', 'Change nothing yet, check first.')
+          : measured ? tr('Keine Änderung nötig.', 'Nothing needs changing.') : tr('Deine Startwerte', 'Your starting values')}</h2>
+        <p>{todo.length > 1 ? tr('Immer nur eine Sache ändern, zwei Ausfahrten testen, dann die nächste. Sonst weißt du nicht, was geholfen hat.', 'Change one thing at a time, test it on two rides, then take the next. Otherwise you will not know what helped.')
+          : !measured ? tr('Stell das Rad so ein und fahr zwei, drei Runden. Trag danach die echten Werte ein, dann bekommst du Korrekturen.', 'Set the bike up like this and ride it two or three times. Then enter the real values to get corrections.')
+          : tr('Fühlt sich etwas trotzdem falsch an, zählt dein Gefühl mehr als der Zielbereich.', 'If something still feels wrong, your feeling counts more than the target range.')}</p>
+      </div>
       {!s.frame && <p className="note">{tr('Ohne Rahmendaten fehlen Lenker und Rahmengröße. ', 'Without frame data, handlebar and frame size are missing. ')}<button className="link" onClick={() => go(1)}>{tr('Rad wählen', 'Choose a bike')}</button></p>}
       {!s.video.side && <p className="note">{tr('Berechnet aus deinen Maßen, nicht gemessen. ', 'Calculated from your measurements, not measured. ')}<button className="link" onClick={() => go(2)}>{tr('Mit Video genauer machen', 'Make it more precise with video')}</button></p>}
 

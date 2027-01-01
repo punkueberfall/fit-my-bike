@@ -35,7 +35,7 @@ export function VideoStep({ s, d, set, stop }: { s: State; d: Derived; set: SetS
         <li>{tr('Hände an den Bremsgriffen, beim Triathlonrad auf dem Auflieger.', 'Hands on the brake hoods, or on the aero bars on a triathlon bike.')}</li>
       </ul>
       {!d.ready && <p className="error" role="alert">{tr('Bitte zuerst in Schritt 1 Größe und Schrittlänge eingeben. Daraus entsteht der Maßstab.', 'Please enter height and inseam in step 1 first. They set the scale.')}</p>}
-      {views.map(([view, name, how]) => <Clip key={view} view={view} name={name} how={how} s={s} d={d} set={set} stop={stop} />)}
+      {views.map(([view, name, how], idx) => <Clip key={view} index={idx + 1} view={view} name={name} how={how} s={s} d={d} set={set} stop={stop} />)}
     </>
   )
 }
@@ -54,7 +54,7 @@ interface StagedClip {
   duration: number
 }
 
-function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; how: string; s: State; d: Derived; set: SetState; stop: AbortSignal }) {
+function Clip({ index, view, name, how, s, d, set, stop }: { index: number; view: View; name: string; how: string; s: State; d: Derived; set: SetState; stop: AbortSignal }) {
   const tr = useTr()
   const canvas = useRef<HTMLCanvasElement>(null)
   const previewVideo = useRef<HTMLVideoElement>(null)
@@ -192,8 +192,12 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
   const maxStart = staged ? Math.max(0, Math.floor(staged.duration - 5)) : 0
 
   return (
-    <section className="clip">
-      <h3>{name}</h3>
+    <section className={`clip ${done ? 'is-measured' : ''}`}>
+      <div className="clip-head">
+        <span className="clip-index" aria-hidden="true">0{index}</span>
+        <h3>{name}</h3>
+        {done && <span className="clip-badge">{tr('Gemessen', 'Measured')}</span>}
+      </div>
       <p className="hint">{how}</p>
       <canvas ref={canvas} width={0} height={0} hidden={!busy && !done} />
 
@@ -248,7 +252,18 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
 
       {busy && (
         <div className="progress">
-          <progress value={phase === 'video' ? progress : undefined} />
+          <div
+            className={`progress-track ${phase !== 'video' ? 'is-indeterminate' : ''}`}
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={phase === 'video' ? Math.round(progress * 100) : undefined}
+          >
+            <div
+              className="progress-fill"
+              style={phase === 'video' ? { transform: `scaleX(${Math.max(0.02, Math.min(1, progress)).toFixed(4)})` } : undefined}
+            />
+          </div>
           <span>
             {phase === 'model'
               ? tr('Pose-AI-Modell wird geladen (einmalig ~43 MB, bleibt lokal) …', 'Loading pose AI model (once, ~43 MB, stays local) …')
@@ -256,7 +271,7 @@ function Clip({ view, name, how, s, d, set, stop }: { view: View; name: string; 
                 ? tr('Tretkurve und Konfidenzintervalle werden berechnet …', 'Calculating stroke curve and confidence intervals …')
                 : `${Math.round(progress * 100)} % · ${tr(`Bis zu ${MAX_SECONDS} Sekunden werden Bild für Bild gemessen.`, `Measuring up to ${MAX_SECONDS} seconds frame by frame.`)}`}
           </span>
-          <button onClick={() => abort.current?.abort()}>{tr('Abbrechen', 'Cancel')}</button>
+          <button type="button" onClick={() => abort.current?.abort()}>{tr('Abbrechen', 'Cancel')}</button>
         </div>
       )}
 

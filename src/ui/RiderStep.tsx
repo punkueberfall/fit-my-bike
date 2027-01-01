@@ -44,7 +44,7 @@ export function RiderStep({ rider: r, set }: { rider: RiderForm; set: (p: Partia
 
       <fieldset className="choice">
         <legend>{tr('Tut beim Fahren etwas weh?', 'Does anything hurt when you ride?')}</legend>
-        <div className="options chips">
+        <div className="options chips pain-chips">
           {pains.map(([id, name]) => (
             <label key={id} className={r.pains.includes(id) ? 'on' : ''}>
               <input type="checkbox" checked={r.pains.includes(id)} onChange={(e) => set({ pains: e.target.checked ? [...r.pains, id] : r.pains.filter((x) => x !== id) })} /><b>{name}</b>

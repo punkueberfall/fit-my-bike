@@ -150,8 +150,9 @@ function Sizes({ s, d, set }: { s: State; d: Derived; set: (p: Partial<State>) =
           const rank = ranked.findIndex((r) => r.size === size)
           const fits = ranked[rank]?.fits
           const close = fits && rank === 1 && ranked[rank].score - ranked[0].score < 3
+          const fitClass = !d.ready ? '' : rank === 0 && fits ? 'fit-best' : close ? 'fit-good' : fits ? 'fit-ok' : 'fit-bad'
           return (
-            <label key={size.label} className={s.frame?.label === size.label ? 'on' : ''}>
+            <label key={size.label} className={`${s.frame?.label === size.label ? 'on' : ''} ${fitClass}`.trim()}>
               <input type="radio" name={sizeGroup} value={size.label} checked={s.frame?.label === size.label} onChange={() => set({ frame: size })} />
               <b>{size.label}</b>
               <small>{!d.ready ? `${size.stack} / ${size.reach}` : rank === 0 && fits ? tr('passt am besten', 'best match') : close ? tr('auch gut', 'also good') : fits ? tr('Kompromiss', 'compromise') : tr('passt nicht', 'does not fit')}</small>
